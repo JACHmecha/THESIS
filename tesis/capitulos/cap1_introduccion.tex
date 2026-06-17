@@ -1,0 +1,26 @@
+% ============================================================
+%  capitulos/cap1_introduccion.tex
+% ============================================================
+\chapter{Introducción}
+\markboth{I. INTRODUCCIÓN}{}
+
+El proyecto \textit{``Modelado y construcción de prototipo de semi-ala hueca para avión''}, llevado a cabo en las instalaciones del \textit{Instituto Tecnológico de la Laguna}, está enfocado en proponer una herramienta para diseño y modelado estructural temprano de alas de avión.
+
+La herramienta estándar para la validación de diseño de un ala de avión es, además de las pruebas de campo, el \textit{Análisis de Elementos Finitos (FEA)}, que, aunque su funcionalidad y uso ya se encuentran bastante explorados, carece de fluidez y velocidad para la validación de propuestas tempranas de diseño debido al tiempo de mallado de la estructura interna de un ala. Por ello, se propone un software que pueda estimar el rendimiento estructural del ala usando parámetros como el perfil alar, material, distancia entre costillares, posición y geometría de los largueros, entre otros, evitando así el coste computacional y de tiempo de usar un modelo 3D completo y mallarlo para realizar un FEA.
+
+El software que compone la herramienta está basado en MATLAB, ya que este lenguaje posee mejores capacidades tanto de modelado como de rendimiento para la naturaleza del proyecto. Asimismo, se realizarán pruebas con un prototipo y FEA para validar la correlación y error que posea el software.
+
+% ── 1.1 ─────────────────────────────────────────────────────
+\section{Descripción de la empresa}
+
+El proyecto de residencia se realizó en el Tecnológico de la Laguna, concretamente en el departamento Metalmecánico bajo la supervisión del Dr.\ Víctor Martínez Calzada.
+
+% ── 1.2 ─────────────────────────────────────────────────────
+\section{Problemas a resolver}
+
+La resolución del proyecto tiene como objetivo la creación de una herramienta capaz de simular con un grado de exactitud competente el comportamiento estructural de un ala de avión, acelerando el proceso de diseño de cualquier producto de esta índole.
+
+% ── 1.3 ─────────────────────────────────────────────────────
+\section{Justificación}
+
+El Análisis de Elementos Finitos (FEA) es la herramienta estándar para la validación estructural de alas de avión; sin embargo, su aplicación en fases tempranas de diseño presenta una limitación práctica significativa: el proceso de mallado de la geometría interna del ala consume un tiempo considerable que ralentiza la iteración entre propuestas de diseño. Esta demora es especialmente crítica cuando se evalúan múltiples configuraciones de perfil alar, material, posición de larguerillos o separación entre costillas. Ante esta problemática, se justifica el desarrollo de una herramienta alternativa que, a partir de parámetros geométricos básicos, proporcione estimaciones rápidas y suficientemente precisas del comportamiento estructural, habilitando un ciclo de diseño conceptual más ágil sin sacrificar rigor en la etapa de validación final.

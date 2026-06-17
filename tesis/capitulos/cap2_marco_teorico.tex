@@ -1,0 +1,85 @@
+% ============================================================
+%  capitulos/cap2_marco_teorico.tex
+% ============================================================
+\chapter{Marco Teórico}
+\markboth{II. MARCO TEÓRICO}{}
+
+El ala de una aeronave constituye un elemento estructural y aerodinámico fundamental, cuya función principal es generar la fuerza de sustentación necesaria para contrarrestar el peso del sistema, al mismo tiempo que mantiene una configuración estructural capaz de resistir las cargas inducidas durante la operación. En el análisis ingenieril, una semi-ala puede idealizarse como una viga en voladizo empotrada en la raíz y libre en la punta, sometida a una distribución de carga a lo largo de su envergadura. Esta aproximación permite emplear herramientas de la teoría clásica de vigas para estimar su comportamiento mecánico bajo condiciones de carga aerodinámica.
+
+% ── 2.1 ─────────────────────────────────────────────────────
+\section{Teoría de Euler–Bernoulli}
+
+La teoría de Euler–Bernoulli establece una relación directa entre la carga aplicada, el momento flector y la deformación de la viga. La ecuación diferencial que gobierna la flexión está dada por:
+
+\begin{equation}
+  \frac{d^{2}}{dx^{2}}\!\left[EI(x)\,\frac{d^{2}w(x)}{dx^{2}}\right] = q(x)
+  \label{eq:euler_bernoulli}
+\end{equation}
+
+donde $E$ representa el módulo de elasticidad del material, $I$ el segundo momento de área de la sección transversal, $w(x)$ la deflexión y $q(x)$ la carga distribuida. Esta formulación implica que la rigidez a la flexión está determinada por el producto $EI$, de modo que incrementos en cualquiera de estos parámetros reducen la deformación bajo una misma carga. El modelo se basa en hipótesis de pequeñas deformaciones, comportamiento lineal del material, y que las secciones transversales permanecen planas y perpendiculares al eje neutro.
+
+% ── 2.2 ─────────────────────────────────────────────────────
+\section{Segundo momento de área}
+
+{\color{black} El segundo momento de área, también conocido como momento de inercia, es fundamental en el análisis estructural porque cuantifica la capacidad de una sección transversal para resistir esfuerzos de flexión. A diferencia del área bruta, que solo mide la cantidad de material, el segundo momento de área considera cómo se distribuye geométricamente ese material respecto al eje neutro. En la fórmula de la flexión de Navier $(\sigma=\frac{Mc}{I})$ el valor de $I$ aparece en el denominador, lo que significa que, para un momento flector $M$ dado, cuanto mayor sea el momento de inercia, menores serán las tensiones normales internas.  \\
+Más allá de la resistencia, el segundo momento de área dicta la rigidez y la estabilidad de los elementos estructurales. La flecha y deformación en vigas dependen inversamente de la rigidez a flexión $EI$, por lo que un valor elevado de $I$ es esencial para controlar desplazamientos y garantizar condiciones de servicio. De igual forma, en el pandeo por flexión de columnas, la carga crítica de Euler es directamente proporcional al menor momento de inercia de la sección transversal, convirtiendo a esta propiedad geométrica en el factor determinante para evitar el colapso por inestabilidad. Así, el diseño estructural óptimo busca siempre maximizar el radio de giro y el segundo momento de área con la menor cantidad de material posible. \\
+Como se mencionó anteriormente, el momento de inercia depende exclusivamente de la distribución del material respecto al eje neutro, esto es:}
+
+\begin{equation}
+  I = \int_{A} y^{2}\,dA
+  \label{eq:inercia}
+\end{equation}
+
+El material ubicado a mayor distancia del eje neutro contribuye de manera más significativa a la rigidez estructural. Esta característica es particularmente relevante en el diseño de estructuras huecas, donde se busca maximizar la eficiencia estructural concentrando el material en las regiones más alejadas del eje neutro.
+
+% ── 2.3 ─────────────────────────────────────────────────────
+\section{Teorema de ejes paralelos}
+
+Para secciones compuestas o con geometrías complejas, el cálculo del momento de inercia requiere el teorema de ejes paralelos:
+
+\begin{equation}
+  I = I_c + A d^{2}
+  \label{eq:steiner}
+\end{equation}
+
+donde $I_c$ es el momento de inercia centroidal, $A$ el área y $d$ la distancia entre ejes. {\color{black}
+Este teorema, expresado como \ref{eq:steiner}, es crucial porque la resistencia a flexión depende del momento de inercia referido al eje neutro global de la sección, no a los ejes centroidales de cada parte. Los valores tabulados $I_c$ solo son válidos alrededor del centroide de una figura simple; si se suma directamente $I_c$ de varios elementos, se ignora que el material alejado aporta una rigidez adicional proporcional al cuadrado de la distancia $d$. El término $Ad^2$ corrige esta traslación al eje común, reflejando fielmente cómo la distribución de área incrementa la oposición al giro por flexión. Sin esta corrección, las tensiones calculadas con la fórmula de Navier ($\sigma=\frac{Mc}{I}$ serían erróneas, subestimando la capacidad real de perfiles compuestos o con cavidades, y comprometiendo la seguridad estructural. }
+
+{\color{black} Así, este teorema} permite descomponer la sección en elementos simples, sumar sus contribuciones individuales y considerar cavidades internas mediante la sustracción de áreas equivalentes.
+
+% ── 2.4 ─────────────────────────────────────────────────────
+\section{Distribución de esfuerzos en flexión}
+
+La aplicación de un momento flector genera una distribución de esfuerzos normales descrita por:
+
+\begin{equation}
+  \sigma = \frac{My}{I}
+  \label{eq:flexion}
+\end{equation}
+
+donde $\sigma$ es el esfuerzo, $M$ el momento flector, $y$ la distancia al eje neutro e $I$ el momento de inercia. Los esfuerzos máximos se presentan en las fibras más alejadas del eje neutro.
+
+% ── 2.5 ─────────────────────────────────────────────────────
+\section{Sustentación aerodinámica}
+
+La sustentación es la fuerza que permite a una aeronave contrarrestar su peso y mantenerse en vuelo, actuando perpendicularmente a la dirección del flujo de aire relativo. La sustentación total generada por un ala se expresa mediante:
+
+\begin{equation}
+  L = \frac{1}{2}\,\rho\,V^{2}\,S\,C_{L}
+  \label{eq:sustentacion}
+\end{equation}
+
+donde $\rho$ es la densidad del aire, $V$ la velocidad del flujo relativo, $S$ el área alar y $C_{L}$ el coeficiente de sustentación. Esta expresión refleja que la sustentación depende cuadráticamente de la velocidad, lo cual implica que pequeñas variaciones en la velocidad de operación pueden producir cambios significativos en la fuerza generada.
+
+El ángulo de ataque, definido como el ángulo entre la cuerda del perfil alar y la dirección del flujo incidente, es uno de los parámetros más influyentes. Para valores pequeños y moderados existe una relación aproximadamente lineal entre el ángulo de ataque y el coeficiente de sustentación. Al alcanzar un ángulo crítico, el flujo sobre la superficie superior se separa, dando lugar a una pérdida abrupta de sustentación conocida como \textit{stall}.
+
+En un ala finita, la sustentación no se distribuye uniformemente a lo largo de la envergadura. Esta variación espacial puede representarse mediante una carga distribuida $q(x)$, que describe la fuerza por unidad de longitud a lo largo del ala. Un aspecto relevante es la presencia de vórtices en las puntas de ala, los cuales generan un flujo descendente conocido como \textit{downwash} y una componente de resistencia inducida.
+
+% ── 2.6 ─────────────────────────────────────────────────────
+\section{Centro de presión y modelo de viga}
+
+El \textbf{centro de presión} se define como el punto sobre la cuerda del perfil alar en el cual puede considerarse aplicada la resultante de todas las fuerzas aerodinámicas, de tal forma que el momento aerodinámico respecto a ese punto es nulo. Su posición depende del ángulo de ataque y de las condiciones de flujo.
+
+Al trasladar este concepto al modelo de viga, la sustentación total no se aplica como una fuerza puntual única, sino como una carga distribuida a lo largo de la envergadura $q(x)$, donde cada sección transversal del ala tiene su propio centro de presión local. La excentricidad entre la línea de acción de la carga y el eje estructural principal genera, además de flexión, momentos torsionales que en el modelo de Euler–Bernoulli puro suelen despreciarse en una primera aproximación.
+
+El centro de presión actúa como un puente conceptual entre la aerodinámica y la mecánica estructural, permitiendo transformar una distribución compleja de presiones en un sistema de cargas manejable dentro del análisis de vigas. Su correcta interpretación garantiza que el modelo estructural represente adecuadamente las condiciones reales de carga.

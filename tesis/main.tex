@@ -1,0 +1,194 @@
+% ============================================================
+%  TESIS – Instituto Tecnológico de la Laguna
+%  Formato: FORMATO PARA LA ESCRITURA DEL DOCUMENTO DE TESIS
+%  Autor  : Javier Alejandro Castañeda Hernández
+%
+%  ARCHIVO PRINCIPAL – Solo preámbulo e inclusión de capítulos.
+%  Para compilar un capítulo en particular, descomenta \includeonly
+%  con la ruta del archivo deseado.
+% ============================================================
+
+\documentclass[12pt, oneside]{report}
+
+% ── Paquetes ────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage{newunicodechar}
+\newunicodechar{─}{\textemdash{}}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+  top=3cm, bottom=3cm,
+  left=3cm, right=2.5cm
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{grffile}
+\graphicspath{{./}{Imagenes miscelaneas/}{Resultados de casos de perfiles/}}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{babel}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{hanging}
+\usepackage{listings}
+\usepackage{xcolor}
+\spanishdecimal{.}
+
+% ── Nombres de índices (ES) ─────────────────────────────────
+\addto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice general}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\listtablename}{Índice de cuadros}%
+  \renewcommand{\tablename}{Cuadro}%
+}
+
+% ── Estilo de código (MATLAB) ────────────────────────────────
+\definecolor{codegreen}{rgb}{0.13,0.55,0.13}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.0,0.0,0.7}
+\definecolor{codered}{rgb}{0.7,0.0,0.0}
+\definecolor{backcolor}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{matlab}{
+  backgroundcolor=\color{backcolor},
+  commentstyle=\color{codegreen}\itshape,
+  keywordstyle=\color{codeblue}\bfseries,
+  stringstyle=\color{codered},
+  basicstyle=\ttfamily\footnotesize\singlespacing,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=8pt,
+  numberstyle=\tiny\color{codegray},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{codegray},
+  xleftmargin=15pt,
+  framexleftmargin=15pt,
+  language=Matlab,
+  morekeywords={function, end, for, if, elseif, else, while, return, true, false},
+}
+\lstset{style=matlab}
+\AtBeginDocument{\counterwithin{lstlisting}{chapter}}
+
+% ── Datos de portada ────────────────────────────────────────
+\newcommand{\PortadaNombreProyecto}{Modelado y construcción de prototipo de semi-ala hueca para avión}
+\newcommand{\PortadaOpcion}{OPCI\'ON T.I.}
+\newcommand{\PortadaTipo}{TESIS}
+\newcommand{\PortadaTitulo}{INGENIERO MECATRONICO}
+\newcommand{\PortadaNombre}{JAVIER ALEJANDRO CASTAÑEDA HERNANDEZ}
+\newcommand{\PortadaNoControl}{21131158}
+\newcommand{\PortadaLugar}{TORRE\'ON, COAH}
+\newcommand{\PortadaFecha}{AGOSTO 2026}
+
+% ── Paginación romana para preliminares ─────────────────────
+\pagenumbering{roman}
+
+% ── Cornisa ─────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Formato de capítulos y secciones ────────────────────────
+\titleformat{\chapter}[block]
+  {\normalfont\large\bfseries\MakeUppercase}
+  {\Roman{chapter}.}{1em}{}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% ── Numeración por capítulo ──────────────────────────────────
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ============================================================
+%  COMPILACIÓN PARCIAL – descomenta el capítulo que necesites
+%  editar y la compilación solo incluirá ese archivo.
+%  La numeración global se preserva igual.
+% ============================================================
+%\includeonly{preliminares/agradecimientos}
+%\includeonly{preliminares/resumen}
+%\includeonly{preliminares/abstract}
+%\includeonly{preliminares/objetivos}
+%\includeonly{capitulos/cap1_introduccion}
+%\includeonly{capitulos/cap2_marco_teorico}
+%\includeonly{capitulos/cap3_procedimiento}
+%\includeonly{capitulos/cap4_resultados}
+%\includeonly{finales/conclusiones}
+%\includeonly{finales/competencias}
+%\includeonly{finales/fuentes}
+%\includeonly{finales/declaracion_ia}
+%\includeonly{finales/cesion_derechos}
+%\includeonly{anexos/anexo_a_codigos}
+
+% ============================================================
+\begin{document}
+
+% ── Portada (no usa \include porque no necesita .aux propio) ─
+\input{portada}
+
+% ── Secciones preliminares ───────────────────────────────────
+\include{preliminares/agradecimientos}
+\include{preliminares/resumen}
+\include{preliminares/abstract}
+\include{preliminares/objetivos}
+% ── Índices ─────────────────────────────────────────────────
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\contentsname}
+\tableofcontents
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+
+% ── Paginación arábiga ───────────────────────────────────────
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ── Capítulos ────────────────────────────────────────────────
+\include{capitulos/cap1_introduccion}
+\include{capitulos/cap2_marco_teorico}
+\include{capitulos/cap3_procedimiento}
+\include{capitulos/cap4_resultados}
+
+% ── Secciones finales ────────────────────────────────────────
+\include{finales/conclusiones}
+\include{finales/competencias}
+\include{finales/fuentes}
+
+% ── Anexos ───────────────────────────────────────────────────
+\appendix
+\include{anexos/anexo_a_codigos}
+
+% ── Declaraciones finales ────────────────────────────────────
+\include{finales/declaracion_ia}
+\include{finales/cesion_derechos}
+
+\end{document}

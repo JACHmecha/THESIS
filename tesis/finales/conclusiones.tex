@@ -1,0 +1,14 @@
+% ============================================================
+%  finales/conclusiones.tex
+% ============================================================
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+\markboth{CONCLUSIONES}{}
+
+El objetivo general del proyecto se cumplió satisfactoriamente: se desarrolló una herramienta de software en MATLAB capaz de estimar el comportamiento estructural de una semi-ala hueca de avión mediante la teoría de Euler–Bernoulli, con un costo computacional significativamente menor al del Análisis de Elementos Finitos convencional. La herramienta fue validada en sus distintos niveles de complejidad, obteniendo resultados concordantes con MDSolid para casos simples y con FEA para geometrías compuestas.
+
+La arquitectura modular adoptada —con funciones independientes para el cálculo de propiedades inerciales, la solución de la ecuación de viga y la visualización de resultados— resultó ser una decisión de diseño acertada, ya que facilita la extensión de la herramienta, la detección de errores y la reutilización de componentes en proyectos futuros.
+
+Se concluye que el modelo de rigidez distribuida $I(x)$, construido como superposición de las contribuciones de la piel, los larguerillos y las costillas, constituye una representación adecuada de la estructura interna de un ala ligera para fines de diseño conceptual. La incorporación del teorema de ejes paralelos en \texttt{section\_inertia\_composite} y el uso de funciones gaussianas para modelar la aportación local de las costillas son aspectos metodológicos que agregan realismo al modelo sin incrementar de manera prohibitiva la complejidad computacional.
+
+Como experiencia profesional, la residencia permitió aplicar de forma integrada conocimientos de mecánica de materiales, cálculo numérico, aerodinámica y programación en un problema de ingeniería real, con la responsabilidad de definir la metodología, estructurar el código y documentar los resultados de manera formal.

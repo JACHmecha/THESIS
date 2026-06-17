@@ -1,0 +1,36 @@
+% ============================================================
+%  portada.tex
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+{\Large\bfseries INSTITUTO TECNOLOGICO}\\[-0.1cm]
+{\Large\bfseries de la laguna}\\[0.8cm]
+
+{\large\bfseries ``\PortadaNombreProyecto''}\\[0.8cm]
+
+\IfFileExists{Imagenes miscelaneas/ITL LOGO.png}{%
+  \includegraphics[width=0.38\textwidth]{Imagenes miscelaneas/ITL LOGO.png}\\[0.8cm]
+}{%
+  \vspace*{0.8cm}\rule{0.38\textwidth}{0.38\textwidth}\\[0.8cm]
+}
+
+\begin{tikzpicture}
+  \node[draw, rounded corners=10pt, line width=1pt, inner sep=14pt,
+        text width=0.75\textwidth, align=center] {
+    {\bfseries \PortadaOpcion}\\[0.35cm]
+    {\bfseries \PortadaTipo}
+  };
+\end{tikzpicture}\\[1.2cm]
+
+{\bfseries PARA OBTENER EL TITULO DE:}\\[0.5cm]
+{\bfseries \PortadaTitulo}\\[0.25cm]
+
+{\bfseries PRESENTA:}\\[0.6cm]
+{\bfseries \PortadaNombre}\\[0.6cm]
+{\PortadaNoControl}\\[1.2cm]
+
+\vfill
+\noindent\PortadaLugar\hfill\PortadaFecha
+\end{titlepage}

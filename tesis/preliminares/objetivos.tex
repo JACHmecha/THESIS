@@ -1,0 +1,21 @@
+% ============================================================
+%  preliminares/objetivos.tex
+% ============================================================
+\newpage
+\chapter*{Objetivos}
+\addcontentsline{toc}{chapter}{Objetivos}
+\markboth{OBJETIVOS}{}
+
+\subsection*{Objetivo General}
+
+Desarrollar una herramienta de software basada en la teoría de Euler–Bernoulli capaz de estimar el comportamiento estructural de un ala de avión —deflexiones, cortantes y momentos flectores— a partir de parámetros geométricos y de material, reduciendo el costo computacional y de tiempo asociado al uso de modelos de elemento finito convencionales en etapas tempranas de diseño, y validar dicha herramienta mediante la construcción y ensayo de un prototipo físico de semi-ala hueca.
+
+\subsection*{Objetivos Específicos}
+
+\begin{enumerate}[leftmargin=1.5cm]
+  \item Implementar un solucionador numérico de la ecuación de Euler–Bernoulli en MATLAB que acepte rigidez variable $EI(x)$ y carga distribuida no uniforme $q(x)$, y que retorne las distribuciones de cortante, momento flector, pendiente y deflexiones a lo largo de la envergadura.
+  \item Desarrollar funciones modulares para el cálculo del segundo momento de área de perfiles aerodinámicos (\texttt{section\_inertia}) y de secciones compuestas con refuerzos internos (\texttt{section\_inertia\_composite}), aplicando el teorema de ejes paralelos.
+  \item Construir un modelo de rigidez distribuida $I(x)$ que integre las contribuciones de la piel del aerofolo, los larguerillos y las costillas, escalando geométricamente con la cuerda local a lo largo de la envergadura.
+  \item Validar el modelo numérico comparando sus resultados contra los obtenidos mediante software MDSolid (para casos simples) y mediante Análisis de Elemento Finito (para casos de geometría compleja y carga variable).
+  \item Diseñar y fabricar un prototipo físico de semi-ala hueca con materiales representativos que permita medir deflexiones bajo carga controlada, para cuantificar la correlación y el error del modelo respecto a resultados experimentales.
+\end{enumerate}

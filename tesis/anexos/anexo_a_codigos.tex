@@ -1,0 +1,317 @@
+% ============================================================
+%  anexos/anexo_a_codigos.tex
+%  Nota: \appendix se declara en main.tex antes de \include,
+%  por lo que este archivo no necesita repetirlo.
+% ============================================================
+\chapter{Códigos Fuente de la Herramienta de Análisis Estructural}
+\markboth{ANEXO A. CÓDIGOS FUENTE}{}
+
+Este anexo contiene el código fuente completo de las funciones modulares que conforman la herramienta de análisis estructural desarrollada en MATLAB. Cada función se presenta con su descripción de entradas, salidas y lógica de implementación. Los archivos están organizados en el orden en que son invocados desde el script principal \texttt{MAIN.m}.
+
+% ── A.1 ──────────────────────────────────────────────────────
+\section{Script principal: \texttt{MAIN.m}}
+
+El script \texttt{MAIN.m} es el punto de entrada de la herramienta. Define los parámetros geométricos y de material del ala, invoca las funciones modulares en el orden correcto y presenta los resultados mediante \texttt{Beamplot}.
+
+\begin{verbatim}
+% MAIN.m  –  Script principal de la herramienta de análisis estructural
+% Autor  : Javier A. Castañeda Hernández
+% Fecha  : 2026
+% ---------------------------------------------------------------
+
+clear; clc; close all;
+
+%% 1. Parámetros geométricos del ala
+b       = 1.2;       % Envergadura de la semi-ala [m]
+c_root  = 0.25;      % Cuerda en la raíz [m]
+c_tip   = 0.12;      % Cuerda en la punta [m]
+n_pts   = 500;       % Puntos de discretización
+
+x = linspace(0, b, n_pts);          % Vector de posición a lo largo del ala
+
+% Cuerda local (variación lineal raíz→punta)
+c_local = c_root + (c_tip - c_root) .* (x / b);
+
+%% 2. Material
+E = 70e9;   % Módulo de Young del aluminio [Pa]
+
+%% 3. Carga aerodinámica distribuida (distribución elíptica simplificada)
+L_total = 50;   % Fuerza de sustentación total [N]
+q0      = (4 * L_total) / (pi * b);
+q       = q0 .* sqrt(1 - (x / b).^2);   % [N/m]
+
+%% 4. Momento de inercia distribuido I(x)
+% Archivo de coordenadas del perfil (NACA 2412)
+perfil = load('naca2412.dat');
+
+% Configuración de larguerillos (sección rectangular)
+larguero.b = 0.01;   % Ancho  [m]
+larguero.h = 0.015;  % Alto   [m]
+larguero.x_pos = 0.25 * c_root;   % Posición al 25% de cuerda
+larguero.y_pos = 0.0;
+
+% Posiciones de costillas a lo largo de la envergadura
+x_costillas = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2];
+
+I_dist = zeros(1, n_pts);
+for k = 1:n_pts
+    s = c_local(k);
+    % Contribución de la piel del aerofolo
+    I_piel = section_inertia(perfil .* s);
+    % Contribución del larguerillo (escalado)
+    I_larg = section_inertia_composite( ...
+        larguero, larguero.x_pos * (s/c_root), larguero.y_pos);
+    % Contribución de costillas (función gaussiana)
+    sigma_c = 0.03;
+    I_cost  = sum(0.05 * I_piel .* ...
+        exp(-((x(k) - x_costillas).^2) / (2 * sigma_c^2)));
+    I_dist(k) = I_piel + I_larg + I_cost;
+end
+
+%% 5. Rigidez a flexión EI(x)
+EI = E .* I_dist;
+
+%% 6. Solución de la ecuación de Euler–Bernoulli
+results = Beamsolve(x, q, EI);
+
+%% 7. Visualización
+Beamplot(results);
+\end{verbatim}
+
+% ── A.2 ──────────────────────────────────────────────────────
+\section{Función \texttt{section\_inertia.m}}
+
+Calcula el segundo momento de área $I_x$, $I_y$ e $I_{xy}$ de un perfil aerodinámico cerrado a partir de sus coordenadas $(x, y)$, mediante la fórmula del polígono (regla del trapecio sobre el contorno).
+
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{coords} — Matriz $N \times 2$ con las coordenadas $(x_i, y_i)$ del contorno cerrado del perfil.
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{Ix}, \texttt{Iy}, \texttt{Ixy} — Segundos momentos de área respecto a los ejes centroidales [m$^4$].
+\end{itemize}
+
+\begin{verbatim}
+function [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
+% SECTION_INERTIA  Propiedades inerciales de un perfil poligonal cerrado.
+%
+%   [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
+%
+%   coords : [N x 2]  coordenadas (x, y) del contorno, primer punto
+%            NO debe repetirse al final (se cierra automáticamente).
+
+    x = coords(:,1);
+    y = coords(:,2);
+    n = length(x);
+
+    % Cerrar polígono
+    x = [x; x(1)];
+    y = [y; y(1)];
+
+    % Área con fórmula de Gauss (Shoelace)
+    A = 0.5 * abs( sum(x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)) );
+
+    % Centroide
+    cx_num = sum((x(1:n) + x(2:n+1)) .* ...
+                 (x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)));
+    cy_num = sum((y(1:n) + y(2:n+1)) .* ...
+                 (x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)));
+    xc = cx_num / (6 * A);
+    yc = cy_num / (6 * A);
+
+    % Trasladar al centroide
+    x = x - xc;
+    y = y - yc;
+
+    % Momentos de inercia (integración por segmentos)
+    Ix  = 0;
+    Iy  = 0;
+    Ixy = 0;
+    for i = 1:n
+        xi = x(i);   yi = y(i);
+        xj = x(i+1); yj = y(i+1);
+        cross_ij = xi*yj - xj*yi;
+        Ix  = Ix  + cross_ij * (yi^2 + yi*yj + yj^2);
+        Iy  = Iy  + cross_ij * (xi^2 + xi*xj + xj^2);
+        Ixy = Ixy + cross_ij * (xi*yj + 2*xi*yi + 2*xj*yj + xj*yi);
+    end
+    Ix  = abs(Ix)  / 12;
+    Iy  = abs(Iy)  / 12;
+    Ixy = abs(Ixy) / 24;
+end
+\end{verbatim}
+
+% ── A.3 ──────────────────────────────────────────────────────
+\section{Función \texttt{section\_inertia\_composite.m}}
+
+Extiende \texttt{section\_inertia} al caso de secciones compuestas. Acepta múltiples subperfiles primitivos (rectángulos o círculos) definidos por su geometría y posición respecto al origen de referencia, y aplica el teorema de Steiner para obtener el segundo momento de área total. Permite sumar o restar contribuciones (útil para modelar cavidades internas).
+
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{elementos} — Arreglo de estructuras, cada una con campos: \texttt{tipo} (\texttt{'rect'} o \texttt{'circ'}), dimensiones geométricas, posición del centroide (\texttt{xc}, \texttt{yc}) y signo (\texttt{+1} para agregar, \texttt{-1} para restar).
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{I\_total} — Segundo momento de área total respecto al eje neutro compuesto [m$^4$].
+\end{itemize}
+
+\begin{verbatim}
+function I_total = section_inertia_composite(elementos)
+% SECTION_INERTIA_COMPOSITE  Inercia de sección compuesta por primitivas.
+%
+%   I_total = section_inertia_composite(elementos)
+%
+%   elementos : array de structs con campos
+%       .tipo  : 'rect' | 'circ'
+%       .b, .h : base y altura (solo 'rect')  [m]
+%       .r     : radio         (solo 'circ')  [m]
+%       .xc    : posición x del centroide del elemento  [m]
+%       .yc    : posición y del centroide del elemento  [m]
+%       .signo : +1 (sumar) | -1 (restar, p.ej. cavidades)
+
+    % Paso 1: calcular centroide global ponderado por área
+    A_total = 0;
+    Ay_sum  = 0;
+    for k = 1:length(elementos)
+        el = elementos(k);
+        Ak = area_primitiva(el);
+        A_total = A_total + el.signo * Ak;
+        Ay_sum  = Ay_sum  + el.signo * Ak * el.yc;
+    end
+    y_neutro = Ay_sum / A_total;
+
+    % Paso 2: aplicar teorema de Steiner desde cada centroide local
+    I_total = 0;
+    for k = 1:length(elementos)
+        el  = elementos(k);
+        Ak  = area_primitiva(el);
+        Ick = inercia_centroidal(el);
+        d   = el.yc - y_neutro;
+        I_total = I_total + el.signo * (Ick + Ak * d^2);
+    end
+end
+
+% ── Funciones auxiliares ──────────────────────────────────────
+function A = area_primitiva(el)
+    switch el.tipo
+        case 'rect',  A = el.b * el.h;
+        case 'circ',  A = pi * el.r^2;
+        otherwise,    error('Tipo desconocido: %s', el.tipo);
+    end
+end
+
+function Ic = inercia_centroidal(el)
+    switch el.tipo
+        case 'rect',  Ic = (el.b * el.h^3) / 12;
+        case 'circ',  Ic = (pi * el.r^4)   / 4;
+        otherwise,    error('Tipo desconocido: %s', el.tipo);
+    end
+end
+\end{verbatim}
+
+% ── A.4 ──────────────────────────────────────────────────────
+\section{Función \texttt{Beamsolve.m}}
+
+Implementa la solución numérica de la ecuación de Euler–Bernoulli mediante integración sucesiva (método de cuádruple integración). Aplica las condiciones de frontera de viga en voladizo: deflexión nula y pendiente nula en la raíz ($x = 0$); cortante nulo y momento nulo en la punta libre ($x = b$).
+
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{x} — Vector de posiciones a lo largo de la envergadura [m].
+    \item \texttt{q} — Carga distribuida en cada posición [N/m].
+    \item \texttt{EI} — Rigidez a flexión en cada posición [N·m$^2$].
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{res} — Estructura con campos \texttt{x}, \texttt{V}, \texttt{M}, \texttt{theta}, \texttt{v}.
+\end{itemize}
+
+\begin{verbatim}
+function res = Beamsolve(x, q, EI)
+% BEAMSOLVE  Solución numérica de la viga de Euler–Bernoulli (voladizo).
+%
+%   Condiciones de frontera:
+%       Raíz (x=0) : v=0, theta=0  (empotrado)
+%       Punta (x=b): V=0, M=0      (libre)
+
+    n  = length(x);
+    dx = x(2) - x(1);
+
+    % Cortante V(x): integrar q desde la punta
+    V = zeros(1, n);
+    for i = n-1:-1:1
+        V(i) = V(i+1) + q(i+1) * dx;
+    end
+    V = -V;
+
+    % Momento flector M(x): integrar V desde la punta
+    M = zeros(1, n);
+    for i = n-1:-1:1
+        M(i) = M(i+1) + V(i+1) * dx;
+    end
+
+    % Curvatura kappa(x) = M(x) / EI(x)
+    kappa = M ./ EI;
+
+    % Pendiente theta(x): integrar kappa desde la raíz
+    theta = zeros(1, n);
+    for i = 2:n
+        theta(i) = theta(i-1) + kappa(i-1) * dx;
+    end
+
+    % Deflexión v(x): integrar theta desde la raíz
+    v = zeros(1, n);
+    for i = 2:n
+        v(i) = v(i-1) + theta(i-1) * dx;
+    end
+
+    res.x     = x;
+    res.V     = V;
+    res.M     = M;
+    res.theta = theta;
+    res.v     = v;
+    res.EI    = EI;
+    res.q     = q;
+end
+\end{verbatim}
+
+% ── A.5 ──────────────────────────────────────────────────────
+\section{Función \texttt{Beamplot.m}}
+
+Genera las cuatro gráficas de resultados estructurales a partir de la estructura devuelta por \texttt{Beamsolve}: distribución de carga $q(x)$, diagrama de cortante $V(x)$, diagrama de momento flector $M(x)$, pendiente $\theta(x)$ y deflexión $v(x)$.
+
+\begin{verbatim}
+function Beamplot(res)
+% BEAMPLOT  Visualización de los resultados de Beamsolve.
+
+    x  = res.x;
+    lw = 1.8;
+
+    figure('Name', 'Análisis estructural – Semi-ala', ...
+           'NumberTitle', 'off', 'Color', 'w');
+
+    subplot(2, 2, 1);
+    area(x, res.q, 'FaceAlpha', 0.25, 'EdgeColor', [0.2 0.4 0.8], ...
+         'FaceColor', [0.2 0.4 0.8]);
+    xlabel('Envergadura x [m]'); ylabel('q(x)  [N/m]');
+    title('Carga distribuida'); grid on;
+
+    subplot(2, 2, 2);
+    plot(x, res.V, 'r-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]'); ylabel('V(x)  [N]');
+    title('Diagrama de cortante'); yline(0,'k--','LineWidth',0.8); grid on;
+
+    subplot(2, 2, 3);
+    plot(x, res.M, 'b-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]'); ylabel('M(x)  [N·m]');
+    title('Diagrama de momento flector'); yline(0,'k--','LineWidth',0.8); grid on;
+
+    subplot(2, 2, 4);
+    plot(x, res.v * 1e3, 'm-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]'); ylabel('v(x)  [mm]');
+    title('Deflexión'); yline(0,'k--','LineWidth',0.8); grid on;
+
+    sgtitle('Resultados – Herramienta de análisis estructural de semi-ala', ...
+            'FontWeight', 'bold');
+end
+\end{verbatim}
