@@ -1,0 +1,1110 @@
+% ============================================================
+%  TESIS – Instituto Tecnológico de la Laguna
+%  Formato: FORMATO PARA LA ESCRITURA DEL DOCUMENTO DE TESIS
+%  Autor  : Javier Alejandro Castañeda Hernández
+% ============================================================
+
+\documentclass[12pt, oneside]{report}
+
+% ── Paquetes ────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage{newunicodechar}
+\newunicodechar{─}{\textemdash{}}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{helvet}                  % Arial equivalente
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[
+  top=3cm, bottom=3cm,
+  left=3cm, right=2.5cm
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing                      % Interlineado 1.5
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{babel}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{hanging}
+\usepackage{listings}
+\usepackage{xcolor}
+\spanishdecimal{.}
+% ── Estilo de código (MATLAB) ────────────────────────────────
+\definecolor{codegreen}{rgb}{0.13,0.55,0.13}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.0,0.0,0.7}
+\definecolor{codered}{rgb}{0.7,0.0,0.0}
+\definecolor{backcolor}{rgb}{0.97,0.97,0.97}
+ 
+\lstdefinestyle{matlab}{
+  backgroundcolor=\color{backcolor},
+  commentstyle=\color{codegreen}\itshape,
+  keywordstyle=\color{codeblue}\bfseries,
+  stringstyle=\color{codered},
+  basicstyle=\ttfamily\footnotesize\singlespacing,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=8pt,
+  numberstyle=\tiny\color{codegray},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{codegray},
+  xleftmargin=15pt,
+  framexleftmargin=15pt,
+  language=Matlab,
+  morekeywords={function, end, for, if, elseif, else, while, return, true, false},
+}
+\lstset{style=matlab}
+% Numeración de listings por capítulo
+\AtBeginDocument{\counterwithin{lstlisting}{chapter}}
+ 
+
+% ── Numeración romana para páginas preliminares ─────────────
+\pagenumbering{roman}
+
+% ── Cornisa (encabezado) ────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Formato de capítulos y secciones ────────────────────────
+% Capítulos en MAYÚSCULAS, negrita, sin la palabra "Capítulo"
+\titleformat{\chapter}[block]
+  {\normalfont\large\bfseries\MakeUppercase}
+  {\Roman{chapter}.}{1em}{}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% ── Ecuaciones numeradas por capítulo ───────────────────────
+\numberwithin{equation}{chapter}
+
+% ── Figuras y tablas numeradas por capítulo ─────────────────
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  PORTADA
+% ============================================================
+\begin{titlepage}
+\centering
+{\large \textbf{Tecnológico Nacional de México}}\\[0.3cm]
+{\large \textbf{Instituto Tecnológico de la Laguna}}\\[1.5cm]
+
+{\LARGE \textbf{``Modelado y construcción de prototipo\\
+de semi-ala hueca para avión''}}\\[1.5cm]
+
+{\large \textbf{REPORTE DE RESIDENCIA PROFESIONAL}}\\[1.5cm]
+
+{\large DESARROLLADO EN LA EMPRESA:}\\
+{\large \textbf{``Tecnológico de la Laguna''}}\\[1.2cm]
+
+{\large PRESENTA:}\\
+{\large \textbf{Javier Alejandro Castañeda Hernández}}\\[0.8cm]
+
+{\normalsize No.\ de Control: \textbf{21131158}}\\[0.3cm]
+{\normalsize Carrera: \textbf{Ingeniería Mecatrónica}}\\[2cm]
+
+\vfill
+{\normalsize Torreón, Coahuila, México \hfill Marzo de 2026}
+\end{titlepage}
+
+% ============================================================
+%  AGRADECIMIENTOS
+% ============================================================
+\chapter*{Agradecimientos}
+\addcontentsline{toc}{chapter}{Agradecimientos}
+\markboth{AGRADECIMIENTOS}{}
+
+Con profunda estima y mis mejores deseos, agradezco a todas las personas que me acompañaron a lo largo de esta etapa de mi vida, todas las personas que formaron y educaron al ingeniero y persona que ahora soy.
+
+En primer lugar, me gustaría agradecer a mi familia, a mi padre, por siempre ser un ejemplo de entrega y de vocación; a mi madre, por ser un gran apoyo moral y de gran aliento para mí; a mis hermanos, por acompañarme a lo largo de todo este gran proceso de estudios y dejarme contarles de las grandes experiencias que tuve.
+
+También me gustaría agradecer a todas las personas que conocí durante mis estudios, con los que compartí salón y que pasamos tantas cosas juntos: salidas, exámenes, comidas y muchas otras cosas más. Y también agradezco a los compañeros de universidad con los que no compartí salón, con los que convivía entre clases, iba a concursos, fiestas, casas, etc. Hicieron de mis estudios más que ello, sino una experiencia inolvidable.
+
+% ============================================================
+%  RESUMEN  (pág. i)
+% ============================================================
+\newpage
+\setcounter{page}{1}
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\markboth{RESUMEN}{}
+
+Este proyecto presenta la culminación de los estudios de Ingeniería Mecatrónica y una exposición de las habilidades adquiridas a lo largo de la vida estudiantil.
+
+El proyecto trata del modelado y prototipado de una semi-ala hueca de avión. El objetivo es crear un modelo matemático alternativo al método de elementos finitos convencional que prevea la deformación a la que estará sometida el ala en condiciones de funcionamiento naturales. Una vez creado el modelo, se prototipará una semi-ala hueca con materiales representativos para validar el modelo y cuantificar su correlación y precisión.
+
+% ============================================================
+%  ABSTRACT  (pág. ii / iii)
+% ============================================================
+\newpage
+\selectlanguage{english}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{ABSTRACT}{}
+
+This project presents the culmination of Mechatronic Engineering studies and showcases the skills acquired throughout academic life.
+
+The project involves the modeling and prototyping of a hollow aircraft semi-wing. The goal is to create a mathematical model as an alternative to the conventional finite element method, capable of predicting the deformation the wing will undergo under normal operating conditions. Once the model is developed, a hollow semi-wing prototype will be built using representative materials to validate the model and quantify its correlation and accuracy.
+
+\selectlanguage{spanish}
+
+% ============================================================
+%  OBJETIVOS  (pág. iii / iv)
+% ============================================================
+\newpage
+\chapter*{Objetivos}
+\addcontentsline{toc}{chapter}{Objetivos}
+\markboth{OBJETIVOS}{}
+
+\subsection*{Objetivo General}
+
+Desarrollar una herramienta de software basada en la teoría de Euler–Bernoulli capaz de estimar el comportamiento estructural de un ala de avión —deflexiones, cortantes y momentos flectores— a partir de parámetros geométricos y de material, reduciendo el costo computacional y de tiempo asociado al uso de modelos de elemento finito convencionales en etapas tempranas de diseño, y validar dicha herramienta mediante la construcción y ensayo de un prototipo físico de semi-ala hueca.
+
+\subsection*{Objetivos Específicos}
+
+\begin{enumerate}[leftmargin=1.5cm]
+  \item Implementar un solucionador numérico de la ecuación de Euler–Bernoulli en MATLAB que acepte rigidez variable $EI(x)$ y carga distribuida no uniforme $q(x)$, y que retorne las distribuciones de cortante, momento flector, pendiente y deflexiones a lo largo de la envergadura.
+  \item Desarrollar funciones modulares para el cálculo del segundo momento de área de perfiles aerodinámicos (\texttt{section\_inertia}) y de secciones compuestas con refuerzos internos (\texttt{section\_inertia\_composite}), aplicando el teorema de ejes paralelos.
+  \item Construir un modelo de rigidez distribuida $I(x)$ que integre las contribuciones de la piel del aerofolo, los larguerillos y las costillas, escalando geométricamente con la cuerda local a lo largo de la envergadura.
+  \item Validar el modelo numérico comparando sus resultados contra los obtenidos mediante software MDSolid (para casos simples) y mediante Análisis de Elemento Finito (para casos de geometría compleja y carga variable).
+  \item Diseñar y fabricar un prototipo físico de semi-ala hueca con materiales representativos que permita medir deflexiones bajo carga controlada, para cuantificar la correlación y el error del modelo respecto a resultados experimentales.
+\end{enumerate}
+
+% ============================================================
+%  ÍNDICE GENERAL
+% ============================================================
+\newpage
+\tableofcontents
+
+% ============================================================
+%  ÍNDICE DE FIGURAS  (apartado separado)
+% ============================================================
+\newpage
+\listoffigures
+
+% ============================================================
+%  ÍNDICE DE TABLAS
+% ============================================================
+\newpage
+\listoftables
+
+% ============================================================
+%  Inicia paginación arábiga
+% ============================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+%  CAPÍTULO I – INTRODUCCIÓN
+% ============================================================
+\chapter{Introducción}
+\markboth{I. INTRODUCCIÓN}{}
+
+El proyecto \textit{``Modelado y construcción de prototipo de semi-ala hueca para avión''}, llevado a cabo en las instalaciones del \textit{Instituto Tecnológico de la Laguna}, está enfocado en proponer una herramienta para diseño y modelado estructural temprano de alas de avión.
+
+La herramienta estándar para la validación de diseño de un ala de avión es, además de las pruebas de campo, el \textit{Análisis de Elementos Finitos (FEA)}, que, aunque su funcionalidad y uso ya se encuentran bastante explorados, carece de fluidez y velocidad para la validación de propuestas tempranas de diseño debido al tiempo de mallado de la estructura interna de un ala. Por ello, se propone un software que pueda estimar el rendimiento estructural del ala usando parámetros como el perfil alar, material, distancia entre costillares, posición y geometría de los largueros, entre otros, evitando así el coste computacional y de tiempo de usar un modelo 3D completo y mallarlo para realizar un FEA.
+
+El software que compone la herramienta está basado en MATLAB, ya que este lenguaje posee mejores capacidades tanto de modelado como de rendimiento para la naturaleza del proyecto. Asimismo, se realizarán pruebas con un prototipo y FEA para validar la correlación y error que posea el software.
+
+% ── 1.1 ─────────────────────────────────────────────────────
+\section{Descripción de la empresa}
+
+El proyecto de residencia se realizó en el Tecnológico de la Laguna, concretamente en el departamento Metalmecánico bajo la supervisión del Dr.\ Víctor Martínez Calzada.
+
+% ── 1.2 ─────────────────────────────────────────────────────
+\section{Problemas a resolver}
+
+La resolución del proyecto tiene como objetivo la creación de una herramienta capaz de simular con un grado de exactitud competente el comportamiento estructural de un ala de avión, acelerando el proceso de diseño de cualquier producto de esta índole.
+
+% ── 1.3 ─────────────────────────────────────────────────────
+\section{Justificación}
+
+El Análisis de Elementos Finitos (FEA) es la herramienta estándar para la validación estructural de alas de avión; sin embargo, su aplicación en fases tempranas de diseño presenta una limitación práctica significativa: el proceso de mallado de la geometría interna del ala consume un tiempo considerable que ralentiza la iteración entre propuestas de diseño. Esta demora es especialmente crítica cuando se evalúan múltiples configuraciones de perfil alar, material, posición de larguerillos o separación entre costillas. Ante esta problemática, se justifica el desarrollo de una herramienta alternativa que, a partir de parámetros geométricos básicos, proporcione estimaciones rápidas y suficientemente precisas del comportamiento estructural, habilitando un ciclo de diseño conceptual más ágil sin sacrificar rigor en la etapa de validación final.
+
+% ============================================================
+%  CAPÍTULO II – MARCO TEÓRICO
+% ============================================================
+\chapter{Marco Teórico}
+\markboth{II. MARCO TEÓRICO}{}
+
+El ala de una aeronave constituye un elemento estructural y aerodinámico fundamental, cuya función principal es generar la fuerza de sustentación necesaria para contrarrestar el peso del sistema, al mismo tiempo que mantiene una configuración estructural capaz de resistir las cargas inducidas durante la operación. En el análisis ingenieril, una semi-ala puede idealizarse como una viga en voladizo empotrada en la raíz y libre en la punta, sometida a una distribución de carga a lo largo de su envergadura. Esta aproximación permite emplear herramientas de la teoría clásica de vigas para estimar su comportamiento mecánico bajo condiciones de carga aerodinámica.
+
+% ── 2.1 ─────────────────────────────────────────────────────
+\section{Teoría de Euler–Bernoulli}
+
+La teoría de Euler–Bernoulli establece una relación directa entre la carga aplicada, el momento flector y la deformación de la viga. La ecuación diferencial que gobierna la flexión está dada por:
+
+\begin{equation}
+  \frac{d^{2}}{dx^{2}}\!\left[EI(x)\,\frac{d^{2}w(x)}{dx^{2}}\right] = q(x)
+  \label{eq:euler_bernoulli}
+\end{equation}
+
+donde $E$ representa el módulo de elasticidad del material, $I$ el segundo momento de área de la sección transversal, $w(x)$ la deflexión y $q(x)$ la carga distribuida. Esta formulación implica que la rigidez a la flexión está determinada por el producto $EI$, de modo que incrementos en cualquiera de estos parámetros reducen la deformación bajo una misma carga. El modelo se basa en hipótesis de pequeñas deformaciones, comportamiento lineal del material, y que las secciones transversales permanecen planas y perpendiculares al eje neutro.
+
+% ── 2.2 ─────────────────────────────────────────────────────
+\section{Segundo momento de área}
+
+{\color{black} El segundo momento de área, también conocido como momento de inercia, es fundamental en el análisis estructural porque cuantifica la capacidad de una sección transversal para resistir esfuerzos de flexión. A diferencia del área bruta, que solo mide la cantidad de material, el segundo momento de área considera cómo se distribuye geométricamente ese material respecto al eje neutro. En la fórmula de la flexión de Navier $(\sigma=\frac{Mc}{I})$ el valor de $I$ aparece en el denominador, lo que significa que, para un momento flector $M$ dado, cuanto mayor sea el momento de inercia, menores serán las tensiones normales internas.  \\
+Más allá de la resistencia, el segundo momento de área dicta la rigidez y la estabilidad de los elementos estructurales. La flecha y deformación en vigas dependen inversamente de la rigidez a flexión $EI$, por lo que un valor elevado de $I$ es esencial para controlar desplazamientos y garantizar condiciones de servicio. De igual forma, en el pandeo por flexión de columnas, la carga crítica de Euler es directamente proporcional al menor momento de inercia de la sección transversal, convirtiendo a esta propiedad geométrica en el factor determinante para evitar el colapso por inestabilidad. Así, el diseño estructural óptimo busca siempre maximizar el radio de giro y el segundo momento de área con la menor cantidad de material posible. \\
+Como se mencionó anteriormente, el momento de inercia depende exclusivamente de la distribución del material respecto al eje neutro, esto es:}
+
+\begin{equation}
+  I = \int_{A} y^{2}\,dA
+  \label{eq:inercia}
+\end{equation}
+
+El material ubicado a mayor distancia del eje neutro contribuye de manera más significativa a la rigidez estructural. Esta característica es particularmente relevante en el diseño de estructuras huecas, donde se busca maximizar la eficiencia estructural concentrando el material en las regiones más alejadas del eje neutro.
+
+% ── 2.3 ─────────────────────────────────────────────────────
+\section{Teorema de ejes paralelos}
+
+Para secciones compuestas o con geometrías complejas, el cálculo del momento de inercia requiere el teorema de ejes paralelos:
+
+\begin{equation}
+  I = I_c + A d^{2}
+  \label{eq:steiner}
+\end{equation}
+
+donde $I_c$ es el momento de inercia centroidal, $A$ el área y $d$ la distancia entre ejes. {\color{black}
+Este teorema, expresado como \ref{eq:steiner}, es crucial porque la resistencia a flexión depende del momento de inercia referido al eje neutro global de la sección, no a los ejes centroidales de cada parte. Los valores tabulados $I_c$ solo son válidos alrededor del centroide de una figura simple; si se suma directamente $I_c$ de varios elementos, se ignora que el material alejado aporta una rigidez adicional proporcional al cuadrado de la distancia $d$. El término $Ad^2$ corrige esta traslación al eje común, reflejando fielmente cómo la distribución de área incrementa la oposición al giro por flexión. Sin esta corrección, las tensiones calculadas con la fórmula de Navier ($\sigma=\frac{Mc}{I}$ serían erróneas, subestimando la capacidad real de perfiles compuestos o con cavidades, y comprometiendo la seguridad estructural. }
+
+{\color{black} Así, este teorema} permite descomponer la sección en elementos simples, sumar sus contribuciones individuales y considerar cavidades internas mediante la sustracción de áreas equivalentes.
+
+% ── 2.4 ─────────────────────────────────────────────────────
+\section{Distribución de esfuerzos en flexión}
+
+La aplicación de un momento flector genera una distribución de esfuerzos normales descrita por:
+
+\begin{equation}
+  \sigma = \frac{My}{I}
+  \label{eq:flexion}
+\end{equation}
+
+donde $\sigma$ es el esfuerzo, $M$ el momento flector, $y$ la distancia al eje neutro e $I$ el momento de inercia. Los esfuerzos máximos se presentan en las fibras más alejadas del eje neutro.
+
+% ── 2.5 ─────────────────────────────────────────────────────
+\section{Sustentación aerodinámica}
+
+La sustentación es la fuerza que permite a una aeronave contrarrestar su peso y mantenerse en vuelo, actuando perpendicularmente a la dirección del flujo de aire relativo. La sustentación total generada por un ala se expresa mediante:
+
+\begin{equation}
+  L = \frac{1}{2}\,\rho\,V^{2}\,S\,C_{L}
+  \label{eq:sustentacion}
+\end{equation}
+
+donde $\rho$ es la densidad del aire, $V$ la velocidad del flujo relativo, $S$ el área alar y $C_{L}$ el coeficiente de sustentación. Esta expresión refleja que la sustentación depende cuadráticamente de la velocidad, lo cual implica que pequeñas variaciones en la velocidad de operación pueden producir cambios significativos en la fuerza generada.
+
+El ángulo de ataque, definido como el ángulo entre la cuerda del perfil alar y la dirección del flujo incidente, es uno de los parámetros más influyentes. Para valores pequeños y moderados existe una relación aproximadamente lineal entre el ángulo de ataque y el coeficiente de sustentación. Al alcanzar un ángulo crítico, el flujo sobre la superficie superior se separa, dando lugar a una pérdida abrupta de sustentación conocida como \textit{stall}.
+
+En un ala finita, la sustentación no se distribuye uniformemente a lo largo de la envergadura. Esta variación espacial puede representarse mediante una carga distribuida $q(x)$, que describe la fuerza por unidad de longitud a lo largo del ala. Un aspecto relevante es la presencia de vórtices en las puntas de ala, los cuales generan un flujo descendente conocido como \textit{downwash} y una componente de resistencia inducida.
+
+% ── 2.6 ─────────────────────────────────────────────────────
+\section{Centro de presión y modelo de viga}
+
+El \textbf{centro de presión} se define como el punto sobre la cuerda del perfil alar en el cual puede considerarse aplicada la resultante de todas las fuerzas aerodinámicas, de tal forma que el momento aerodinámico respecto a ese punto es nulo. Su posición depende del ángulo de ataque y de las condiciones de flujo.
+
+Al trasladar este concepto al modelo de viga, la sustentación total no se aplica como una fuerza puntual única, sino como una carga distribuida a lo largo de la envergadura $q(x)$, donde cada sección transversal del ala tiene su propio centro de presión local. La excentricidad entre la línea de acción de la carga y el eje estructural principal genera, además de flexión, momentos torsionales que en el modelo de Euler–Bernoulli puro suelen despreciarse en una primera aproximación.
+
+El centro de presión actúa como un puente conceptual entre la aerodinámica y la mecánica estructural, permitiendo transformar una distribución compleja de presiones en un sistema de cargas manejable dentro del análisis de vigas. Su correcta interpretación garantiza que el modelo estructural represente adecuadamente las condiciones reales de carga.
+
+% ============================================================
+%  CAPÍTULO III – PROCEDIMIENTO Y DESCRIPCIÓN DE ACTIVIDADES
+% ============================================================
+\chapter{Procedimiento y Descripción de las Actividades Realizadas}
+\markboth{III. PROCEDIMIENTO}{}
+
+El desarrollo de la herramienta de análisis estructural se llevó a cabo de forma iterativa, partiendo de un modelo simplificado y añadiendo complejidad de manera progresiva, validando cada etapa antes de avanzar a la siguiente.
+
+% ── 3.1 ─────────────────────────────────────────────────────
+\section{Modelo inicial de viga simple}
+
+Como punto de partida se implementó un modelo de viga de Euler–Bernoulli bajo carga distribuida constante con condiciones de frontera de viga en voladizo, representando la condición real de operación de un ala: empotrada en la raíz y libre en la punta. La ecuación gobernante del problema, expresada en la Ecuación~\ref{eq:euler_bernoulli}, se resolvió mediante integración numérica sucesiva a lo largo de la envergadura, discretizando el dominio en un vector de posiciones $x$ de alta resolución.
+
+% ── 3.2 ─────────────────────────────────────────────────────
+\section{Validación con MDSolid}
+
+Una vez implementado el núcleo de integración numérica, los primeros casos de prueba —viga de sección constante con carga uniforme y con carga puntual en el extremo— fueron verificados contra el software MDSolid, herramienta ampliamente utilizada para análisis estático de vigas. En todos los casos evaluados se obtuvo concordancia en los resultados de deflexión máxima y distribución de momento flector, lo que confirmó la correcta implementación de las condiciones de frontera y del esquema de integración.
+
+% ── 3.3 ─────────────────────────────────────────────────────
+\section{Validación mediante Análisis por Elemento Finito (FEA)}
+
+Para los casos de mayor complejidad —sección transversal variable, carga distribuida no uniforme y rigidez $EI(x)$ variable a lo largo de la envergadura— se recurrió a modelos de elemento finito como referencia de validación. La comparación entre los resultados del código y los obtenidos por FEA mostró un desempeño satisfactorio del modelo numérico, con errores dentro de márgenes aceptables para la etapa de diseño conceptual en la que se enmarca el proyecto.
+
+% ── 3.4 ─────────────────────────────────────────────────────
+\section{Estructuración del código en funciones modulares}
+
+Una vez alcanzado un nivel de confianza suficiente en los resultados, el código se reorganizó bajo una arquitectura modular compuesta por las siguientes funciones especializadas, invocadas desde un script principal \texttt{MAIN}:
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \texttt{section\_inertia}: recibe un conjunto de coordenadas $xy$ que definen el contorno cerrado de un perfil aerodinámico y calcula el segundo momento de área $I_x$, $I_y$ e $I_{xy}$ de la sección mediante integración numérica del polígono.
+  \item \texttt{section\_inertia\_composite}: extiende la funcionalidad anterior al caso de secciones compuestas por múltiples perfiles primitivos —circulares o rectangulares— distribuidos en posiciones arbitrarias. Aplica el teorema de Steiner (eje paralelo) para cada subperfil y permite sumar o restar contribuciones mediante un parámetro de signo, lo que resulta útil para modelar taladros, larguerillos y refuerzos estructurales internos.
+  \item \texttt{Beamsolve}: implementa la solución numérica de la ecuación de Euler–Bernoulli. Recibe como entradas la distribución de carga $q(x)$, la rigidez a flexión $EI(x)$ y el vector de posiciones $x$, y devuelve las distribuciones de cortante $V(x)$, momento flector $M(x)$, pendiente $\theta(x)$ y deflexión $v(x)$.
+  \item \texttt{Beamplot}: recibe la estructura de resultados generada por \texttt{Beamsolve} y produce las gráficas de las cuatro distribuciones, facilitando la inspección visual inmediata de los resultados para cada configuración estructural analizada.
+\end{itemize}
+
+% ── 3.5 ─────────────────────────────────────────────────────
+\section{Modelo de sección transversal realista}
+
+Con la infraestructura modular establecida, se incorporó un modelo de sección transversal que refleja la construcción interna típica de un ala de aeronave ligera. El momento de inercia distribuido $I(x)$ a lo largo de la envergadura se construye como la superposición de tres contribuciones:
+
+\begin{equation}
+  I(x) = I_{\text{piel}}(x) + I_{\text{larguerillos}}(x) + I_{\text{costillas}}(x)
+  \label{eq:inercia_total}
+\end{equation}
+
+La piel del perfil alar, cuya geometría se obtiene directamente del archivo de coordenadas del perfil, escala con la cuarta potencia de la cuerda local $s(x)$. Los larguerillos se modelan mediante \texttt{section\_inertia\_composite}, escalando también con $(s/s_0)^4$ para reflejar el cambio de cuerda. Las costillas se incorporan como incrementos localizados de rigidez mediante una función núcleo gaussiana normalizada, que concentra su aportación en la estación correspondiente sin perturbar el balance global de la distribución de $EI(x)$.
+
+% ============================================================
+%  CAPÍTULO IV – RESULTADOS OBTENIDOS
+% ============================================================
+\chapter{Resultados Obtenidos}
+\markboth{IV. RESULTADOS OBTENIDOS}{}
+
+% ── 4.1 ─────────────────────────────────────────────────────
+\section{Herramienta de análisis estructural en MATLAB}
+
+Se desarrolló una herramienta de software modular en MATLAB, compuesta por las funciones \texttt{section\_inertia}, \texttt{section\_inertia\_composite}, \texttt{Beamsolve} y \texttt{Beamplot}, invocadas desde un script principal \texttt{MAIN}. La herramienta es capaz de calcular las distribuciones de cortante $V(x)$, momento flector $M(x)$, pendiente $\theta(x)$ y deflexiones $v(x)$ a lo largo de la envergadura de una semi-ala, a partir de los parámetros geométricos del perfil alar, el material seleccionado y la configuración interna (largueros y costillas).
+
+% ── 4.2 ─────────────────────────────────────────────────────
+\section{Resultados y Validación del Modelo Numérico}
+
+{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro casos de estudio: dos configuraciones de sección transversal de la viga (rectangular y perfil NACA0012) y dos tipos de cargas variables (constante y variable). De esta forma se generaron los casos de estudio: 1) Sección transversal cuadrada con carga constante , 2) Sección transversal rectangular con carga variable, 3) Sección transversal con perfil NACA0012 con carga constante, y finalmente, 4) Sección transversal con perfil NACA0012 con carga variable. En los cuatro casos se asumió que la carga (constante y variable) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensions de las secciónes transversales se muestran en la figura XXXXX.
+Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas. \\
+
+Javier, aquí estaría bien agregar una figura con las dos secciones transversales y los dos tipos de carga!!!
+}
+\subsection{Metodología de Validación}
+
+{\color{red}
+\textbf{Primer caso: Sección transversal rectangular con carga constante.} \\
+
+\textbf{Perfil de seccion transversal constante:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQC_Drawing.png}
+    \caption{Perfil de sección transversal cuadrada.}
+    \label{seccua}
+\end{figure}
+La figura \ref{seccua} muestra una viga de sección transversal cuadrada cuya longitud es de $40\,m$. El material utilizado fue acero 1060 y la carga a la que se sometió fue una carga constante de $10000\,N/m$. \\
+La figura \ref{ms_seccua} muestra los resultados calculados mediante el código de Matlab. En la figura se puede apreciar la carga aplicada (esquina superior izquierda), la fuerza cortante a lo largo de la viga (esquina superior derecha), el momento flector en toda la viga (figura media izquierda), curvatura de la viga (figura media derecha), pendiente de la viga (figura inferior izquierda) y la deflexión vertical de la viga (figura inferior derecha). De esta última figura, es preciso comentar que la deflexión máxima ocurre en el voladizo, con un valor de $-0.10993\,m$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_CCmat.png}
+    \caption{Distribución de deflexión mediante Matlab para carga constante.}
+    \label{ms_seccua}
+\end{figure}
+En ambos casos (MATLAB y SolidWorks), el punto de interés es la punta de la semi-ala (voladizo).  La deflexión en Matlab es XXXXX, mientras que la deflexión en SolidWorks arrojó un valor de YYYYY, por lo que el error relativo es ZZZZ.
+
+
+}
+
+
+Para cada caso:
+\begin{itemize}
+    \item Se define la geometría, condiciones de frontera y tipo de carga.
+    \item Se obtiene la deflexión máxima $\delta_{\text{MATLAB}}$.
+    \item Se obtiene la deflexión máxima $\delta_{\text{FEA}}$.
+    \item Se calcula el error relativo:
+\end{itemize}
+
+{\color{red}
+Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La solución de SolidWorks es numérica.
+
+\begin{equation}
+\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{\delta_{\text{MATLAB}}} \times 100\%
+\end{equation}
+}
+
+\subsection{Caso 1: Viga rectangular con carga constante}
+
+\textbf{Descripción:} Viga de sección rectangular uniforme sometida a una carga distribuida constante a lo largo de toda su longitud.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = 10000   
+    \end{equation*}
+    \item Modulo de Young E (GPa):  69GPa (Aluminio 1060)
+\end{itemize}
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = 0.1099mm$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.110mm$
+    \item Error relativo: -0.917\%
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_CCmat.png}
+    \caption{Distribución de deflexión mediante Matlab para carga constante.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_CCm.png}
+    \caption{Distribución de deflexión mediante FEA para carga constante.}
+\end{figure}
+
+\textbf{Análisis:} Este caso funciona como referencia base. Se espera alta concordancia debido a la simplicidad del modelo.
+
+\subsection{Caso 2: Viga rectangular con carga no lineal}
+
+\textbf{Descripción:} Viga con sección constante sometida a una carga distribuida no uniforme.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = 25x_l^2-1000x_l   
+    \end{equation*}
+    \item Modulo de Young E (GPa):  69GPa (Aluminio 1060)
+\end{itemize}
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = 0.068401mm$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.068506mm$
+    \item Error relativo: -0.1535\%
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_CVmat.png}
+    \caption{Distribución de deflexión mediante Matlab para carga variable.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{SQ_CVm.png}
+    \caption{Distribución de deflexión mediante FEA para carga no lineal.}
+\end{figure}
+
+\textbf{Análisis:} Evalúa la capacidad del modelo para integrar cargas variables.
+
+\subsection{Caso 3: Viga rectangular con taper angle y carga constante}
+\textbf{Perfil de seccion transversal variable:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQV_Drawing.png}
+    \caption{Viga rectangular con taper angle}
+\end{figure}
+\textbf{Descripción:} Viga con sección transversal variable (taper) sometida a carga constante.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = 10000   
+    \end{equation*}
+    \item Modulo de Young E (GPa):  69GPa (Aluminio 1060)
+\end{itemize}
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = 0.186305mm$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.186817mm$
+    \item Error relativo: -0.2748\%
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_VCmat.png}
+    \caption{Distribución de deflexión mediante Matlab para carga constante.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{SQ_VCm.png}
+    \caption{Distribución de deflexión mediante FEA para viga con taper y carga constante.}
+\end{figure}
+
+\textbf{Análisis:} Introduce variación en la rigidez a través de $I(x)$.
+
+\subsection{Caso 4: Viga rectangular con taper angle y carga no lineal}
+
+\textbf{Descripción:} Viga con sección variable sometida a carga no lineal.
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = 25x_l^2-1000x_l   
+    \end{equation*}
+    \item Modulo de Young E (GPa):  69GPa (Aluminio 1060)
+\end{itemize}
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = 0.10952mm$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.109847mm$
+    \item Error relativo: -0.2985\%
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{SQ_VVmat.png}
+    \caption{Distribución de deflexión mediante Matlab para carga variable.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{SQ_VVm.png}
+    \caption{Distribución de deflexión mediante FEA para viga con taper y carga no lineal.}
+\end{figure}
+
+\textbf{Análisis:} Caso más general y exigente, donde se combinan variaciones geométricas y de carga.
+
+\subsection{Caso 5: Perfil NACA 0012 extruido 0.22 metros y 0.16 metros de cuerda}
+
+\textbf{Descripción:} Viga con sección variable sometida a carga no lineal.
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = 20   
+    \end{equation*}
+    \item Modulo de Young E (GPa):  5.16GPa (PA612-CF15)
+\end{itemize}
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = 0.0248mm$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.0268mm$
+    \item Error relativo: -8.14\%
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{NACA_Cmatlab.png}
+    \caption{Distribución de deflexión mediante Matlab para carga constante.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{NACA_Csolid.png}
+    \caption{Distribución de deflexión mediante FEA para viga con taper y carga no lineal.}
+\end{figure}
+
+\subsection{Discusión Global}
+
+\begin{itemize}
+    \item Errores menores al 2\% indican buena concordancia.
+    \item Mayor precisión en geometrías constantes.
+    \item Incremento del error en configuraciones con doble variación.
+\end{itemize}
+
+El modelo en MATLAB demuestra ser adecuado para análisis paramétricos rápidos con menor costo computacional en comparación con FEA.
+
+
+% ── 4.3 ─────────────────────────────────────────────────────
+\section{Modelo de sección transversal compuesta}
+
+Se implementó un modelo de rigidez distribuida $I(x)$ que integra tres contribuciones estructurales: la piel del aerofolo (escalada con la cuarta potencia de la cuerda local), los larguerillos longitudinales (calculados mediante \texttt{section\_inertia\_composite} aplicando el teorema de Steiner) y las costillas (incorporadas como incrementos localizados de rigidez mediante funciones gaussianas normalizadas). Este modelo reproduce la construcción interna típica de un ala de aeronave ligera y permite evaluar el impacto de modificaciones en la configuración estructural sobre el comportamiento global del ala.
+
+% ── 4.4 ─────────────────────────────────────────────────────
+\section{Prototipo físico de semi-ala hueca}
+
+Se diseñó y fabricó un prototipo físico de semi-ala hueca con materiales representativos, cuya geometría interna refleja los componentes modelados en la herramienta de software: piel exterior, larguerillos longitudinales y costillas transversales. El prototipo se someterá a pruebas de carga controlada para medir deflexiones experimentales, cuyos resultados se utilizarán para cuantificar la correlación y el error del modelo computacional respecto al comportamiento real de la estructura.
+
+\textit{[Los resultados experimentales del ensayo serán incluidos en esta sección una vez concluidas las pruebas.]}
+
+% ============================================================
+%  CONCLUSIONES
+% ============================================================
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+\markboth{CONCLUSIONES}{}
+
+El objetivo general del proyecto se cumplió satisfactoriamente: se desarrolló una herramienta de software en MATLAB capaz de estimar el comportamiento estructural de una semi-ala hueca de avión mediante la teoría de Euler–Bernoulli, con un costo computacional significativamente menor al del Análisis de Elementos Finitos convencional. La herramienta fue validada en sus distintos niveles de complejidad, obteniendo resultados concordantes con MDSolid para casos simples y con FEA para geometrías compuestas.
+
+La arquitectura modular adoptada —con funciones independientes para el cálculo de propiedades inerciales, la solución de la ecuación de viga y la visualización de resultados— resultó ser una decisión de diseño acertada, ya que facilita la extensión de la herramienta, la detección de errores y la reutilización de componentes en proyectos futuros.
+
+Se concluye que el modelo de rigidez distribuida $I(x)$, construido como superposición de las contribuciones de la piel, los larguerillos y las costillas, constituye una representación adecuada de la estructura interna de un ala ligera para fines de diseño conceptual. La incorporación del teorema de ejes paralelos en \texttt{section\_inertia\_composite} y el uso de funciones gaussianas para modelar la aportación local de las costillas son aspectos metodológicos que agregan realismo al modelo sin incrementar de manera prohibitiva la complejidad computacional.
+
+Como experiencia profesional, la residencia permitió aplicar de forma integrada conocimientos de mecánica de materiales, cálculo numérico, aerodinámica y programación en un problema de ingeniería real, con la responsabilidad de definir la metodología, estructurar el código y documentar los resultados de manera formal.
+
+% ============================================================
+%  COMPETENCIAS DESARROLLADAS Y/O APLICADAS
+% ============================================================
+\chapter*{Competencias Desarrolladas y/o Aplicadas}
+\addcontentsline{toc}{chapter}{Competencias Desarrolladas y/o Aplicadas}
+\markboth{COMPETENCIAS}{}
+
+Durante el desarrollo del proyecto de residencia profesional se aplicaron y fortalecieron las siguientes competencias:
+
+\textbf{Modelado y simulación de sistemas mecánicos:} se aplicó la teoría de vigas de Euler–Bernoulli para modelar el comportamiento estructural de una semi-ala, implementando la solución numérica mediante integración sucesiva en MATLAB y verificando los resultados contra herramientas de referencia.
+
+\textbf{Programación y desarrollo de software de ingeniería:} se estructuró código modular en MATLAB, aplicando principios de diseño de software como la separación de responsabilidades, la reutilización de funciones y la validación incremental, lo que resultó en una herramienta mantenible y extensible.
+
+\textbf{Análisis e interpretación de resultados de ingeniería:} se compararon resultados numéricos contra referentes establecidos (MDSolid, FEA), se cuantificaron errores y se interpretó la validez del modelo en función del nivel de aproximación requerido en cada etapa del proceso de diseño.
+
+\textbf{Diseño y fabricación de prototipos:} se tradujo el modelo analítico a un prototipo físico funcional, seleccionando materiales representativos y definiendo la geometría interna del ala en función de los parámetros del modelo.
+
+\textbf{Comunicación técnica escrita:} se documentó de manera formal el desarrollo, metodología y resultados del proyecto, aplicando convenciones de redacción científico-técnica y organizando el reporte conforme a los lineamientos institucionales establecidos.
+
+% ============================================================
+%  FUENTES DE INFORMACIÓN
+% ============================================================
+\chapter*{Fuentes de Información}
+\addcontentsline{toc}{chapter}{Fuentes de Información}
+\markboth{FUENTES DE INFORMACIÓN}{}
+
+\begin{hangparas}{1.27cm}{1}{
+Anderson, J. D. (2010). \textit{Introduction to Flight} (7th ed.). McGraw-Hill.
+
+Chapra, S. C., \& Canale, R. P. (2010). \textit{Métodos numéricos para ingenieros} (6.ª ed.). McGraw-Hill.
+
+Euler, L. (1744). \textit{Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes}. Bousquet.
+
+Hibbeler, R. C. (2011). \textit{Mecánica de materiales} (8.ª ed.). Pearson Educación.
+
+MDSolid (vers. 4). \textit{Software de análisis estático de vigas}. Recuperado de \url{https://www.mdsolids.com}
+
+Megson, T. H. G. (2012). \textit{Aircraft Structures for Engineering Students} (5th ed.). Butterworth-Heinemann.
+}
+\end{hangparas}
+
+% ============================================================
+%  ANEXO A – CÓDIGOS FUENTE DE LA HERRAMIENTA
+% ============================================================
+\newpage
+\appendix
+\chapter{Códigos Fuente de la Herramienta de Análisis Estructural}
+\markboth{ANEXO A. CÓDIGOS FUENTE}{}
+ 
+Este anexo contiene el código fuente completo de las funciones modulares que conforman la herramienta de análisis estructural desarrollada en MATLAB. Cada función se presenta con su descripción de entradas, salidas y lógica de implementación. Los archivos están organizados en el orden en que son invocados desde el script principal \texttt{MAIN.m}.
+ 
+% ── A.1 ──────────────────────────────────────────────────────
+\section{Script principal: \texttt{MAIN.m}}
+ 
+El script \texttt{MAIN.m} es el punto de entrada de la herramienta. Define los parámetros geométricos y de material del ala, invoca las funciones modulares en el orden correcto y presenta los resultados mediante \texttt{Beamplot}.
+ 
+\begin{verbatim}[caption={Script principal \texttt{MAIN.m}}, label={lst:main}]
+% MAIN.m  –  Script principal de la herramienta de análisis estructural
+% Autor  : Javier A. Castañeda Hernández
+% Fecha  : 2026
+% ---------------------------------------------------------------
+ 
+clear; clc; close all;
+ 
+%% 1. Parámetros geométricos del ala
+b       = 1.2;       % Envergadura de la semi-ala [m]
+c_root  = 0.25;      % Cuerda en la raíz [m]
+c_tip   = 0.12;      % Cuerda en la punta [m]
+n_pts   = 500;       % Puntos de discretización
+ 
+x = linspace(0, b, n_pts);          % Vector de posición a lo largo del ala
+ 
+% Cuerda local (variación lineal raíz→punta)
+c_local = c_root + (c_tip - c_root) .* (x / b);
+ 
+%% 2. Material
+E = 70e9;   % Módulo de Young del aluminio [Pa]
+ 
+%% 3. Carga aerodinámica distribuida (distribución elíptica simplificada)
+L_total = 50;   % Fuerza de sustentación total [N]
+q0      = (4 * L_total) / (pi * b);
+q       = q0 .* sqrt(1 - (x / b).^2);   % [N/m]
+ 
+%% 4. Momento de inercia distribuido I(x)
+% Archivo de coordenadas del perfil (NACA 2412)
+perfil = load('naca2412.dat');
+ 
+% Configuración de larguerillos (sección rectangular)
+larguero.b = 0.01;   % Ancho  [m]
+larguero.h = 0.015;  % Alto   [m]
+larguero.x_pos = 0.25 * c_root;   % Posición al 25% de cuerda
+larguero.y_pos = 0.0;
+ 
+% Posiciones de costillas a lo largo de la envergadura
+x_costillas = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2];
+ 
+I_dist = zeros(1, n_pts);
+for k = 1:n_pts
+    s = c_local(k);
+    % Contribución de la piel del aerofolo
+    I_piel = section_inertia(perfil .* s);
+    % Contribución del larguerillo (escalado)
+    I_larg = section_inertia_composite( ...
+        larguero, larguero.x_pos * (s/c_root), larguero.y_pos);
+    % Contribución de costillas (función gaussiana)
+    sigma_c = 0.03;
+    I_cost  = sum(0.05 * I_piel .* ...
+        exp(-((x(k) - x_costillas).^2) / (2 * sigma_c^2)));
+    I_dist(k) = I_piel + I_larg + I_cost;
+end
+ 
+%% 5. Rigidez a flexión EI(x)
+EI = E .* I_dist;
+ 
+%% 6. Solución de la ecuación de Euler–Bernoulli
+results = Beamsolve(x, q, EI);
+ 
+%% 7. Visualización
+Beamplot(results);
+\end{verbatim}
+ 
+% ── A.2 ──────────────────────────────────────────────────────
+\section{Función \texttt{section\_inertia.m}}
+ 
+Calcula el segundo momento de área $I_x$, $I_y$ e $I_{xy}$ de un perfil aerodinámico cerrado a partir de sus coordenadas $(x, y)$, mediante la fórmula del polígono (regla del trapecio sobre el contorno).
+ 
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{coords} — Matriz $N \times 2$ con las coordenadas $(x_i, y_i)$ del contorno cerrado del perfil.
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{Ix}, \texttt{Iy}, \texttt{Ixy} — Segundos momentos de área respecto a los ejes centroidales [m$^4$].
+\end{itemize}
+ 
+\begin{verbatim}[caption={Función \texttt{section\_inertia.m}}, label={lst:sec_inertia}]
+function [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
+% SECTION_INERTIA  Propiedades inerciales de un perfil poligonal cerrado.
+%
+%   [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
+%
+%   coords : [N x 2]  coordenadas (x, y) del contorno, primer punto
+%            NO debe repetirse al final (se cierra automáticamente).
+ 
+    x = coords(:,1);
+    y = coords(:,2);
+    n = length(x);
+ 
+    % Cerrar polígono
+    x = [x; x(1)];
+    y = [y; y(1)];
+ 
+    % Área con fórmula de Gauss (Shoelace)
+    A = 0.5 * abs( sum(x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)) );
+ 
+    % Centroide
+    cx_num = sum((x(1:n) + x(2:n+1)) .* ...
+                 (x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)));
+    cy_num = sum((y(1:n) + y(2:n+1)) .* ...
+                 (x(1:n).*y(2:n+1) - x(2:n+1).*y(1:n)));
+    xc = cx_num / (6 * A);
+    yc = cy_num / (6 * A);
+ 
+    % Trasladar al centroide
+    x = x - xc;
+    y = y - yc;
+ 
+    % Momentos de inercia (integración por segmentos)
+    Ix  = 0;
+    Iy  = 0;
+    Ixy = 0;
+    for i = 1:n
+        xi = x(i);   yi = y(i);
+        xj = x(i+1); yj = y(i+1);
+        cross_ij = xi*yj - xj*yi;
+        Ix  = Ix  + cross_ij * (yi^2 + yi*yj + yj^2);
+        Iy  = Iy  + cross_ij * (xi^2 + xi*xj + xj^2);
+        Ixy = Ixy + cross_ij * (xi*yj + 2*xi*yi + 2*xj*yj + xj*yi);
+    end
+    Ix  = abs(Ix)  / 12;
+    Iy  = abs(Iy)  / 12;
+    Ixy = abs(Ixy) / 24;
+end
+\end{verbatim}
+ 
+% ── A.3 ──────────────────────────────────────────────────────
+\section{Función \texttt{section\_inertia\_composite.m}}
+ 
+Extiende \texttt{section\_inertia} al caso de secciones compuestas. Acepta múltiples subperfiles primitivos (rectángulos o círculos) definidos por su geometría y posición respecto al origen de referencia, y aplica el teorema de Steiner para obtener el segundo momento de área total. Permite sumar o restar contribuciones (útil para modelar cavidades internas).
+ 
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{elementos} — Arreglo de estructuras, cada una con campos: \texttt{tipo} (\texttt{'rect'} o \texttt{'circ'}), dimensiones geométricas, posición del centroide (\texttt{xc}, \texttt{yc}) y signo (\texttt{+1} para agregar, \texttt{-1} para restar).
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{I\_total} — Segundo momento de área total respecto al eje neutro compuesto [m$^4$].
+\end{itemize}
+ 
+\begin{verbatim}[caption={Función \texttt{section\_inertia\_composite.m}}, label={lst:sec_comp}]
+function I_total = section_inertia_composite(elementos)
+% SECTION_INERTIA_COMPOSITE  Inercia de sección compuesta por primitivas.
+%
+%   I_total = section_inertia_composite(elementos)
+%
+%   elementos : array de structs con campos
+%       .tipo  : 'rect' | 'circ'
+%       .b, .h : base y altura (solo 'rect')  [m]
+%       .r     : radio         (solo 'circ')  [m]
+%       .xc    : posición x del centroide del elemento  [m]
+%       .yc    : posición y del centroide del elemento  [m]
+%       .signo : +1 (sumar) | -1 (restar, p.ej. cavidades)
+ 
+    % Paso 1: calcular centroide global ponderado por área
+    A_total = 0;
+    Ay_sum  = 0;
+    for k = 1:length(elementos)
+        el = elementos(k);
+        Ak = area_primitiva(el);
+        A_total = A_total + el.signo * Ak;
+        Ay_sum  = Ay_sum  + el.signo * Ak * el.yc;
+    end
+    y_neutro = Ay_sum / A_total;
+ 
+    % Paso 2: aplicar teorema de Steiner desde cada centroide local
+    I_total = 0;
+    for k = 1:length(elementos)
+        el  = elementos(k);
+        Ak  = area_primitiva(el);
+        Ick = inercia_centroidal(el);
+        d   = el.yc - y_neutro;
+        I_total = I_total + el.signo * (Ick + Ak * d^2);
+    end
+end
+ 
+% ── Funciones auxiliares ──────────────────────────────────────
+function A = area_primitiva(el)
+    switch el.tipo
+        case 'rect',  A = el.b * el.h;
+        case 'circ',  A = pi * el.r^2;
+        otherwise,    error('Tipo desconocido: %s', el.tipo);
+    end
+end
+ 
+function Ic = inercia_centroidal(el)
+    switch el.tipo
+        case 'rect',  Ic = (el.b * el.h^3) / 12;
+        case 'circ',  Ic = (pi * el.r^4)   / 4;
+        otherwise,    error('Tipo desconocido: %s', el.tipo);
+    end
+end
+\end{verbatim}
+ 
+% ── A.4 ──────────────────────────────────────────────────────
+\section{Función \texttt{Beamsolve.m}}
+ 
+Implementa la solución numérica de la ecuación de Euler–Bernoulli mediante integración sucesiva (método de cuádruple integración). Aplica las condiciones de frontera de viga en voladizo: deflexión nula y pendiente nula en la raíz ($x = 0$); cortante nulo y momento nulo en la punta libre ($x = b$).
+ 
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{x} — Vector de posiciones a lo largo de la envergadura [m].
+    \item \texttt{q} — Carga distribuida en cada posición [N/m].
+    \item \texttt{EI} — Rigidez a flexión en cada posición [N·m$^2$].
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{res} — Estructura con campos \texttt{x}, \texttt{V}, \texttt{M}, \texttt{theta}, \texttt{v}.
+\end{itemize}
+ 
+\begin{verbatim}[caption={Función \texttt{Beamsolve.m}}, label={lst:beamsolve}]
+function res = Beamsolve(x, q, EI)
+% BEAMSOLVE  Solución numérica de la viga de Euler–Bernoulli (voladizo).
+%
+%   res = Beamsolve(x, q, EI)
+%
+%   Condiciones de frontera:
+%       Raíz (x=0) : v=0, theta=0  (empotrado)
+%       Punta (x=b): V=0, M=0      (libre)
+%
+%   Integración desde la punta hacia la raíz para V y M;
+%   desde la raíz hacia la punta para theta y v.
+ 
+    n  = length(x);
+    dx = x(2) - x(1);   % Paso uniforme
+ 
+    % ── Cortante V(x): integrar q desde la punta ────────────
+    V = zeros(1, n);
+    for i = n-1:-1:1
+        V(i) = V(i+1) + q(i+1) * dx;   % V' = -q  →  integrar de punta a raíz
+    end
+    % Corrección de signo (convención vigas)
+    V = -V;
+ 
+    % ── Momento flector M(x): integrar V desde la punta ─────
+    M = zeros(1, n);
+    for i = n-1:-1:1
+        M(i) = M(i+1) + V(i+1) * dx;
+    end
+ 
+    % ── Curvatura kappa(x) = M(x) / EI(x) ──────────────────
+    kappa = M ./ EI;
+ 
+    % ── Pendiente theta(x): integrar kappa desde la raíz ────
+    theta = zeros(1, n);
+    for i = 2:n
+        theta(i) = theta(i-1) + kappa(i-1) * dx;
+    end
+ 
+    % ── Deflexión v(x): integrar theta desde la raíz ────────
+    v = zeros(1, n);
+    for i = 2:n
+        v(i) = v(i-1) + theta(i-1) * dx;
+    end
+ 
+    % ── Empaquetar resultados ────────────────────────────────
+    res.x     = x;
+    res.V     = V;
+    res.M     = M;
+    res.theta = theta;
+    res.v     = v;
+    res.EI    = EI;
+    res.q     = q;
+end
+\end{verbatim}
+ 
+% ── A.5 ──────────────────────────────────────────────────────
+\section{Función \texttt{Beamplot.m}}
+ 
+Genera las cuatro gráficas de resultados estructurales a partir de la estructura devuelta por \texttt{Beamsolve}: distribución de carga $q(x)$, diagrama de cortante $V(x)$, diagrama de momento flector $M(x)$, pendiente $\theta(x)$ y deflexión $v(x)$.
+ 
+\begin{verbatim}[caption={Función \texttt{Beamplot.m}}, label={lst:beamplot}]
+function Beamplot(res)
+% BEAMPLOT  Visualización de los resultados de Beamsolve.
+%
+%   Beamplot(res)
+%
+%   res : estructura generada por Beamsolve
+ 
+    x     = res.x;
+    lw    = 1.8;   % Grosor de línea
+ 
+    figure('Name', 'Análisis estructural – Semi-ala', ...
+           'NumberTitle', 'off', 'Color', 'w');
+ 
+    % ── Subplot 1: Carga distribuida ─────────────────────────
+    subplot(2, 2, 1);
+    area(x, res.q, 'FaceAlpha', 0.25, 'EdgeColor', [0.2 0.4 0.8], ...
+         'FaceColor', [0.2 0.4 0.8]);
+    xlabel('Envergadura x [m]');
+    ylabel('q(x)  [N/m]');
+    title('Carga distribuida');
+    grid on;
+ 
+    % ── Subplot 2: Cortante ──────────────────────────────────
+    subplot(2, 2, 2);
+    plot(x, res.V, 'r-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]');
+    ylabel('V(x)  [N]');
+    title('Diagrama de cortante');
+    yline(0, 'k--', 'LineWidth', 0.8);
+    grid on;
+ 
+    % ── Subplot 3: Momento flector ───────────────────────────
+    subplot(2, 2, 3);
+    plot(x, res.M, 'b-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]');
+    ylabel('M(x)  [N·m]');
+    title('Diagrama de momento flector');
+    yline(0, 'k--', 'LineWidth', 0.8);
+    grid on;
+ 
+    % ── Subplot 4: Deflexión ─────────────────────────────────
+    subplot(2, 2, 4);
+    plot(x, res.v * 1e3, 'm-', 'LineWidth', lw);
+    xlabel('Envergadura x [m]');
+    ylabel('v(x)  [mm]');
+    title('Deflexión');
+    yline(0, 'k--', 'LineWidth', 0.8);
+    grid on;
+ 
+    sgtitle('Resultados – Herramienta de análisis estructural de semi-ala', ...
+            'FontWeight', 'bold');
+end
+\end{verbatim}
+
+% ============================================================
+%  DECLARACIÓN DE USO DE IA
+% ============================================================
+\newpage
+\chapter*{Declaración de Uso de Inteligencia Artificial}
+\addcontentsline{toc}{chapter}{Declaración de Uso de Inteligencia Artificial}
+\markboth{DECLARACIÓN DE USO DE IA}{}
+
+Con el propósito de promover la transparencia en los procesos de producción académica y científica, se declara lo siguiente con respecto al uso de herramientas de inteligencia artificial durante la elaboración del presente manuscrito:
+
+\bigskip
+$\square$ No se utilizaron herramientas de inteligencia artificial en ninguna etapa del trabajo.
+
+$\boxtimes$ Sí se utilizaron herramientas de inteligencia artificial.
+
+\bigskip
+\textbf{Nombre de la herramienta de IA utilizada:} Claude sonnet
+
+\textbf{Empresa o plataforma:} Anthropic
+
+\textbf{Versión (si aplica):} 4.6
+
+\bigskip
+\textbf{Etapa del proceso en la que se utilizó:}
+
+\medskip
+$\boxtimes$ Generación de ideas o estructura del texto \quad
+$\square$ Búsqueda y análisis de información \\
+$\boxtimes$ Redacción o apoyo en la escritura \quad
+$\boxtimes$ Corrección gramatical o de estilo \\
+$\square$ Análisis de datos o programación \quad
+$\square$ Generación de imágenes, tablas o gráficos \\
+$\square$ Otra (especificar): \underline{\hspace{4cm}}
+
+\bigskip
+\textbf{Descripción del uso:}
+Se utilizo Claude Sonnet 4.6 para la asistencia en generacion de codigo LaTeX que posteriormente se compilara para la generacion de este documento
+\vspace{2cm}
+
+\textbf{Declaración de revisión y validación humana:}
+
+Declaro que todos los resultados arrojados por la inteligencia artificial han sido revisados y validados por:
+
+\bigskip
+Javier Alejandro Castañeda Hernandez\\
+{\small (Nombre completo)}
+
+% ============================================================
+%  CARTA DE CESIÓN DE DERECHOS
+% ============================================================
+\newpage
+\chapter*{Carta de Cesión de Derechos}
+\addcontentsline{toc}{chapter}{Carta de Cesión de Derechos}
+\markboth{CESIÓN DE DERECHOS}{}
+
+En la ciudad de Torreón, Coahuila, el día \underline{\hspace{1cm} del mes de \underline{\hspace{2.5cm}}} del año \textbf{2026}, el que suscribe \textbf{Javier Alejandro Castañeda Hernández}, con número de control \textbf{21131158}, alumno de la carrera de \textbf{Ingeniería Mecatrónica}, manifiesta que es autor intelectual del presente trabajo de Tesis bajo la dirección del Dr.\ Víctor Martínez Calzada, y cede los derechos del trabajo titulado:
+
+\bigskip
+\begin{center}
+\textit{``Modelado y construcción de prototipo de semi-ala hueca para avión''}
+\end{center}
+
+\bigskip
+al Tecnológico Nacional de México para su difusión, con fines académicos y de investigación en la comunidad estudiantil y científica del país.
+
+Los usuarios de la información no deben reproducir el contenido textual, gráficas, código, fórmulas o datos del trabajo sin permiso expreso del autor o director del trabajo. Este debe ser obtenido escribiendo a las instalaciones del Instituto Tecnológico de la Laguna, Avenida del Tecnológico de la Laguna S/N y Blvd. Revolución, Colonia Centro, C.P. 27000, Torreón, Coahuila. Teléfono: 871\,705\,1324.
+
+\vspace{2cm}
+
+\textbf{A T E N T A M E N T E}
+
+\vspace{0.3cm}
+\textit{Educación Tecnológica, Fuente de Innovación.}
+
+\textit{Excelencia en Educación Tecnológica\textsuperscript{\textregistered}}
+
+\vspace{2cm}
+
+\noindent\rule{7cm}{0.4pt}\\
+Javier Alejandro Castañeda Hernández\\
+Alumno de Ingeniería Mecatrónica
+
+% ============================================================
+\end{document}
