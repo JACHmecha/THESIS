@@ -25,6 +25,9 @@
 \usepackage{tocloft}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
+\usepackage{grffile} % permite nombres de archivo con espacios
+\graphicspath{{./}{Imagenes miscelaneas/}{Resultados de casos de perfiles/}}
+\usepackage{tikz}
 \usepackage{hyperref}
 \usepackage{csquotes}
 \usepackage{babel}
@@ -71,7 +74,16 @@
 \lstset{style=matlab}
 % Numeración de listings por capítulo
 \AtBeginDocument{\counterwithin{lstlisting}{chapter}}
- 
+
+% ── Datos para la portada (edita estos campos) ──────────────
+\newcommand{\PortadaNombreProyecto}{Modelado y construcción de prototipo de semi-ala hueca para avión}
+\newcommand{\PortadaOpcion}{OPCI\'ON T.I.}
+\newcommand{\PortadaTipo}{TESIS}
+\newcommand{\PortadaTitulo}{INGENIERO MECATRONICO} % si eres mujer: INGENIERA INDUSTRIAL
+\newcommand{\PortadaNombre}{JAVIER ALEJANDRO CASTAÑEDA HERNANDEZ}
+\newcommand{\PortadaNoControl}{21131158}
+\newcommand{\PortadaLugar}{TORRE\'ON, COAH}
+\newcommand{\PortadaFecha}{AGOSTO 2026}
 
 % ── Numeración romana para páginas preliminares ─────────────
 \pagenumbering{roman}
@@ -105,26 +117,45 @@
 %  PORTADA
 % ============================================================
 \begin{titlepage}
+\thispagestyle{empty}
 \centering
-{\large \textbf{Tecnológico Nacional de México}}\\[0.3cm]
-{\large \textbf{Instituto Tecnológico de la Laguna}}\\[1.5cm]
 
-{\LARGE \textbf{``Modelado y construcción de prototipo\\
-de semi-ala hueca para avión''}}\\[1.5cm]
+% Encabezado
+{\Large\bfseries INSTITUTO TECNOLOGICO}\\[-0.1cm]
+{\Large\bfseries de la laguna}\\[0.8cm]
 
-{\large \textbf{REPORTE DE RESIDENCIA PROFESIONAL}}\\[1.5cm]
+% Nombre del proyecto
+{\large\bfseries ``\PortadaNombreProyecto''}\\[0.8cm]
 
-{\large DESARROLLADO EN LA EMPRESA:}\\
-{\large \textbf{``Tecnológico de la Laguna''}}\\[1.2cm]
+% Logo (archivo en el proyecto)
+\IfFileExists{Imagenes miscelaneas/ITL LOGO.png}{%
+  \includegraphics[width=0.38\textwidth]{Imagenes miscelaneas/ITL LOGO.png}\\[0.8cm]
+}{%
+  % Marcador si el logo no existe (para que no falle la compilación)
+  \vspace*{0.8cm}\rule{0.38\textwidth}{0.38\textwidth}\\[0.8cm]
+}
 
-{\large PRESENTA:}\\
-{\large \textbf{Javier Alejandro Castañeda Hernández}}\\[0.8cm]
+% Recuadro de opción / tipo de documento
+\begin{tikzpicture}
+  \node[draw, rounded corners=10pt, line width=1pt, inner sep=14pt,
+        text width=0.75\textwidth, align=center] {
+    {\bfseries \PortadaOpcion}\\[0.35cm]
+    {\bfseries \PortadaTipo}
+  };
+\end{tikzpicture}\\[1.2cm]
 
-{\normalsize No.\ de Control: \textbf{21131158}}\\[0.3cm]
-{\normalsize Carrera: \textbf{Ingeniería Mecatrónica}}\\[2cm]
+% Grado
+{\bfseries PARA OBTENER EL TITULO DE:}\\[0.5cm]
+{\bfseries \PortadaTitulo}\\[0.25cm]
+
+
+% Autor
+{\bfseries PRESENTA:}\\[0.6cm]
+{\bfseries \PortadaNombre}\\[0.6cm]
+{\PortadaNoControl}\\[1.2cm]
 
 \vfill
-{\normalsize Torreón, Coahuila, México \hfill Marzo de 2026}
+\noindent\PortadaLugar\hfill\PortadaFecha
 \end{titlepage}
 
 % ============================================================
@@ -389,7 +420,7 @@ Se desarrolló una herramienta de software modular en MATLAB, compuesta por las 
 % ── 4.2 ─────────────────────────────────────────────────────
 \section{Resultados y Validación del Modelo Numérico}
 
-{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro casos de estudio: dos configuraciones de sección transversal de la viga (rectangular y perfil NACA0012) y dos tipos de cargas variables (constante y variable). De esta forma se generaron los casos de estudio: 1) Sección transversal cuadrada con carga constante , 2) Sección transversal rectangular con carga variable, 3) Sección transversal con perfil NACA0012 con carga constante, y finalmente, 4) Sección transversal con perfil NACA0012 con carga variable. En los cuatro casos se asumió que la carga (constante y variable) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensions de las secciónes transversales se muestran en la figura XXXXX.
+{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro casos de estudio: dos configuraciones de sección transversal de la viga (rectangular y perfil NACA0012) y dos tipos de cargas variables (constante y variable). De esta forma se generaron los casos de estudio: 1) Sección transversal cuadrada con carga constante , 2) Sección transversal rectangular con carga variable, 3) Sección transversal con perfil NACA0012 con carga constante, y finalmente, 4) Sección transversal con perfil NACA0012 con carga variable. En los cuatro casos se asumió que la carga (constante y variable) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de las secciónes transversales se muestran en la figura XXXXX.
 Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas. \\
 
 Javier, aquí estaría bien agregar una figura con las dos secciones transversales y los dos tipos de carga!!!
