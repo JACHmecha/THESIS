@@ -12,36 +12,13 @@ Se desarrolló una herramienta de software modular en MATLAB, compuesta por las 
 % ── 4.2 ─────────────────────────────────────────────────────
 \section{Resultados y Validación del Modelo Numérico}
 
-{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro casos de estudio: dos configuraciones de sección transversal de la viga (rectangular y perfil NACA0012) y dos tipos de cargas variables (constante y variable). De esta forma se generaron los casos de estudio: 1) Sección transversal cuadrada con carga constante , 2) Sección transversal rectangular con carga variable, 3) Sección transversal con perfil NACA0012 con carga constante, y finalmente, 4) Sección transversal con perfil NACA0012 con carga variable. En los cuatro casos se asumió que la carga (constante y variable) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de las secciónes transversales se muestran en la figura XXXXX.
-Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas. \\
-
-Javier, aquí estaría bien agregar una figura con las dos secciones transversales y los dos tipos de carga!!!
+{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro piezas representativas, cada una sometida a dos tipos de carga (constante y no lineal), generando un total de ocho casos de estudio. Las piezas analizadas fueron: 1) perfil rectangular constante, 2) perfil rectangular con ahusamiento (taper), 3) perfil NACA 0012 sólido, y 4) perfil NACA 0012 estructural (con costillares y largueros). En todos los casos se asumió que la carga (constante y no lineal) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de cada sección transversal se muestran en la figura del modelo 3D al inicio de cada subsección de pieza.
+Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas.
 }
 
 \subsection{Metodología de Validación}
 
-{\color{red}
-\textbf{Primer caso: Sección transversal rectangular con carga constante.} \\
-
-\textbf{Perfil de seccion transversal constante:}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{SQC_Drawing.png}
-    \caption{Perfil de sección transversal cuadrada.}
-    \label{seccua}
-\end{figure}
-La figura \ref{seccua} muestra una viga de sección transversal cuadrada cuya longitud es de $40\,m$. El material utilizado fue acero 1060 y la carga a la que se sometió fue una carga constante de $10000\,N/m$. \\
-La figura \ref{ms_seccua} muestra los resultados calculados mediante el código de Matlab. En la figura se puede apreciar la carga aplicada (esquina superior izquierda), la fuerza cortante a lo largo de la viga (esquina superior derecha), el momento flector en toda la viga (figura media izquierda), curvatura de la viga (figura media derecha), pendiente de la viga (figura inferior izquierda) y la deflexión vertical de la viga (figura inferior derecha). De esta última figura, es preciso comentar que la deflexión máxima ocurre en el voladizo, con un valor de $-0.10993\,m$.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{SQ_CCmat.png}
-    \caption{Distribución de deflexión mediante Matlab para carga constante.}
-    \label{ms_seccua}
-\end{figure}
-En ambos casos (MATLAB y SolidWorks), el punto de interés es la punta de la semi-ala (voladizo).  La deflexión en Matlab es XXXXX, mientras que la deflexión en SolidWorks arrojó un valor de YYYYY, por lo que el error relativo es ZZZZ.
-}
-
-Para cada caso:
+Para cada uno de los ocho casos (cuatro piezas, dos tipos de carga por pieza) se sigue el mismo procedimiento de validación:
 \begin{itemize}
     \item Se define la geometría, condiciones de frontera y tipo de carga.
     \item Se obtiene la deflexión máxima $\delta_{\text{MATLAB}}$.
@@ -49,16 +26,24 @@ Para cada caso:
     \item Se calcula el error relativo:
 \end{itemize}
 
-{\color{red}
-Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La solución de SolidWorks es numérica.
+La solución obtenida mediante MATLAB es analítica, por lo que se toma como referencia (exacta); la solución de SolidWorks es numérica (FEA):
 
 \begin{equation}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{\delta_{\text{MATLAB}}} \times 100\%
 \end{equation}
-}
+
+% ── Pieza 1 ───────────────────────────────────────────────────
+\subsection{Pieza 1: Perfil rectangular constante}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Drawings/SQC_Drawing.png}
+    \caption{Modelo 3D del perfil rectangular constante.}
+    \label{fig:pieza1_drawing}
+\end{figure}
 
 % ── Caso 1 ──────────────────────────────────────────────────
-\subsection{Caso 1: Viga rectangular con carga constante}
+\subsubsection{Caso 1: Carga constante}
 
 \textbf{Descripción:} Viga de sección rectangular uniforme sometida a una carga distribuida constante a lo largo de toda su longitud.\\
 \textbf{Parametros:}
@@ -80,19 +65,19 @@ Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La so
 \textbf{Graficos de resultados:}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQ_CCmat.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQ_CCm.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCsolid.png}
     \caption{Distribución de deflexión mediante FEA para carga constante.}
 \end{figure}
 
 \textbf{Análisis:} Este caso funciona como referencia base. Se espera alta concordancia debido a la simplicidad del modelo.
 
 % ── Caso 2 ──────────────────────────────────────────────────
-\subsection{Caso 2: Viga rectangular con carga no lineal}
+\subsubsection{Caso 2: Carga no lineal}
 
 \textbf{Descripción:} Viga con sección constante sometida a una carga distribuida no uniforme.\\
 \textbf{Parametros:}
@@ -114,26 +99,29 @@ Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La so
 \textbf{Graficos de resultados:}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQ_CVmat.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CVmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga variable.}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{SQ_CVm.png}
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_CVsolid.png}
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
 \end{figure}
 
 \textbf{Análisis:} Evalúa la capacidad del modelo para integrar cargas variables.
 
-% ── Caso 3 ──────────────────────────────────────────────────
-\subsection{Caso 3: Viga rectangular con taper angle y carga constante}
+% ── Pieza 2 ───────────────────────────────────────────────────
+\subsection{Pieza 2: Perfil rectangular con ahusamiento (taper)}
 
-\textbf{Perfil de seccion transversal variable:}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQV_Drawing.png}
-    \caption{Viga rectangular con taper angle}
+    \includegraphics[width=0.9\textwidth]{Drawings/SQV_Drawing.png}
+    \caption{Modelo 3D del perfil rectangular con ahusamiento (taper).}
+    \label{fig:pieza2_drawing}
 \end{figure}
+
+% ── Caso 3 ──────────────────────────────────────────────────
+\subsubsection{Caso 3: Carga constante}
 
 \textbf{Descripción:} Viga con sección transversal variable (taper) sometida a carga constante.\\
 \textbf{Parametros:}
@@ -155,19 +143,19 @@ Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La so
 \textbf{Graficos de resultados:}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQ_VCmat.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_VCmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{SQ_VCm.png}
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_VCm.png}
     \caption{Distribución de deflexión mediante FEA para viga con taper y carga constante.}
 \end{figure}
 
 \textbf{Análisis:} Introduce variación en la rigidez a través de $I(x)$.
 
 % ── Caso 4 ──────────────────────────────────────────────────
-\subsection{Caso 4: Viga rectangular con taper angle y carga no lineal}
+\subsubsection{Caso 4: Carga no lineal}
 
 \textbf{Descripción:} Viga con sección variable sometida a carga no lineal.\\
 \textbf{Parametros:}
@@ -189,21 +177,31 @@ Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La so
 \textbf{Graficos de resultados:}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{SQ_VVmat.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_VVm.png}
     \caption{Distribución de deflexión mediante Matlab para carga variable.}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{SQ_VVm.png}
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_VVm.png}
     \caption{Distribución de deflexión mediante FEA para viga con taper y carga no lineal.}
 \end{figure}
 
 \textbf{Análisis:} Caso más general y exigente, donde se combinan variaciones geométricas y de carga.
 
-% ── Caso 5 ──────────────────────────────────────────────────
-\subsection{Caso 5: Perfil NACA 0012 extruido 0.22 metros y 0.16 metros de cuerda}
+% ── Pieza 3 ───────────────────────────────────────────────────
+\subsection{Pieza 3: Perfil NACA 0012 sólido}
 
-\textbf{Descripción:} Viga con sección variable sometida a carga no lineal.\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Drawings/NACAdrawing.png}
+    \caption{Modelo 3D del perfil NACA 0012 sólido (cuerda de 0.22\,m extruido 0.16\,m).}
+    \label{fig:pieza3_drawing}
+\end{figure}
+
+% ── Caso 5 ──────────────────────────────────────────────────
+\subsubsection{Caso 5: Carga constante}
+
+\textbf{Descripción:} Viga con perfil NACA 0012 sólido (extruido 0.22\,m, 0.16\,m de cuerda) sometida a carga constante.\\
 \textbf{Parametros:}
 \begin{itemize}
     \item Ecuacion de la carga q(x) N/M:
@@ -229,22 +227,152 @@ Javier, la solución por MATLAB es analítica, por tanto se da por exacta. La so
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{NACA_Csolid.png}
-    \caption{Distribución de deflexión mediante FEA para viga con taper y carga no lineal.}
+    \caption{Distribución de deflexión mediante FEA para carga constante.}
 \end{figure}
+
+\textbf{Análisis:} El error relativo es notablemente mayor que en los casos rectangulares (Piezas 1 y 2), atribuible a la discretización del perfil curvo en el cálculo de la inercia de sección.
+
+% ── Caso 6 ──────────────────────────────────────────────────
+\subsubsection{Caso 6: Carga no lineal}
+
+{\color{red}
+\textbf{Pendiente:} resultados del Caso 6 (NACA 0012 sólido, carga no lineal) por completar.
+}
+
+\textbf{Descripción:} Viga con perfil NACA 0012 sólido sometida a una carga distribuida no uniforme.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = \text{XXXXX}
+    \end{equation*}
+    \item Modulo de Young E (GPa):  5.16GPa (PA612-CF15)
+\end{itemize}
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = \text{XXXXX}$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = \text{YYYYY}$
+    \item Error relativo: ZZZZ
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
+    \caption{Distribución de deflexión mediante Matlab para carga no lineal.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \caption{Distribución de deflexión mediante FEA para carga no lineal.}
+\end{figure}
+
+\textbf{Análisis:} {\color{red}Pendiente.}
+
+% ── Pieza 4 ───────────────────────────────────────────────────
+\subsection{Pieza 4: Perfil NACA 0012 estructural (costillares y largueros)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Drawings/NACAdrawing.png}
+    \caption{Modelo 3D del perfil NACA 0012 estructural, con piel, larguerillos y costillas.}
+    \label{fig:pieza4_drawing}
+\end{figure}
+
+Esta pieza corresponde a la sección transversal compuesta descrita en la Sección \ref{sec:seccion_compuesta} (piel, larguerillos y costillas mediante \texttt{section\_inertia\_composite}).
+
+% ── Caso 7 ──────────────────────────────────────────────────
+\subsubsection{Caso 7: Carga constante}
+
+{\color{red}
+\textbf{Pendiente:} resultados del Caso 7 (NACA 0012 estructural, carga constante) por completar.
+}
+
+\textbf{Descripción:} Viga con perfil NACA 0012 estructural (piel, larguerillos y costillas) sometida a carga constante.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = \text{XXXXX}
+    \end{equation*}
+    \item Modulo de Young E (GPa):  XXXXX
+\end{itemize}
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = \text{XXXXX}$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = \text{YYYYY}$
+    \item Error relativo: ZZZZ
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \caption{Distribución de deflexión mediante Matlab para carga constante.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
+    \caption{Distribución de deflexión mediante FEA para carga constante.}
+\end{figure}
+
+\textbf{Análisis:} {\color{red}Pendiente.}
+
+% ── Caso 8 ──────────────────────────────────────────────────
+\subsubsection{Caso 8: Carga no lineal}
+
+{\color{red}
+\textbf{Pendiente:} resultados del Caso 8 (NACA 0012 estructural, carga no lineal) por completar.
+}
+
+\textbf{Descripción:} Viga con perfil NACA 0012 estructural sometida a una carga distribuida no uniforme.\\
+\textbf{Parametros:}
+\begin{itemize}
+    \item Ecuacion de la carga q(x) N/M:
+    \begin{equation*}
+       q(x_l) = \text{XXXXX}
+    \end{equation*}
+    \item Modulo de Young E (GPa):  XXXXX
+\end{itemize}
+
+\textbf{Resultados:}
+\begin{itemize}
+    \item Deflexión máxima (MATLAB): $\delta_{\text{MATLAB}} = \text{XXXXX}$
+    \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = \text{YYYYY}$
+    \item Error relativo: ZZZZ
+\end{itemize}
+
+\textbf{Graficos de resultados:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \caption{Distribución de deflexión mediante Matlab para carga no lineal.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
+    \caption{Distribución de deflexión mediante FEA para carga no lineal.}
+\end{figure}
+
+\textbf{Análisis:} {\color{red}Pendiente.}
 
 % ── Discusión ────────────────────────────────────────────────
 \subsection{Discusión Global}
 
 \begin{itemize}
-    \item Errores menores al 2\% indican buena concordancia.
-    \item Mayor precisión en geometrías constantes.
-    \item Incremento del error en configuraciones con doble variación.
+    \item Errores menores al 2\% indican buena concordancia (Piezas 1 y 2, Casos 1–4).
+    \item Mayor precisión en geometrías constantes que en geometrías con ahusamiento.
+    \item Incremento del error en perfiles curvos (NACA 0012, Pieza 3) frente a perfiles rectangulares, atribuible a la discretización de la sección en el cálculo de la inercia.
+    \item {\color{red}Pendiente: discusión comparativa una vez completados los Casos 6, 7 y 8 (NACA 0012 sólido con carga no lineal, y NACA 0012 estructural en ambas cargas).}
 \end{itemize}
 
 El modelo en MATLAB demuestra ser adecuado para análisis paramétricos rápidos con menor costo computacional en comparación con FEA.
 
 % ── 4.3 ─────────────────────────────────────────────────────
 \section{Modelo de sección transversal compuesta}
+\label{sec:seccion_compuesta}
 
 Se implementó un modelo de rigidez distribuida $I(x)$ que integra tres contribuciones estructurales: la piel del aerofolo (escalada con la cuarta potencia de la cuerda local), los larguerillos longitudinales (calculados mediante \texttt{section\_inertia\_composite} aplicando el teorema de Steiner) y las costillas (incorporadas como incrementos localizados de rigidez mediante funciones gaussianas normalizadas). Este modelo reproduce la construcción interna típica de un ala de aeronave ligera y permite evaluar el impacto de modificaciones en la configuración estructural sobre el comportamiento global del ala.
 
