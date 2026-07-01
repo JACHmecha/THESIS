@@ -1,0 +1,120 @@
+% ============================================================
+%  anexos/anexo_b_repositorio.tex
+%
+%  Sección dedicada exclusivamente a describir el repositorio
+%  de GitHub donde se alberga el código de la herramienta.
+% ============================================================
+\chapter{Repositorio de Código: Instalación y Uso}
+\markboth{ANEXO B. REPOSITORIO DE CÓDIGO}{}
+
+El código fuente completo de la herramienta de análisis estructural, incluyendo las funciones documentadas en el Anexo A, se encuentra públicamente disponible en un repositorio de GitHub. Este anexo describe el contenido del repositorio, los requisitos para su ejecución y los pasos necesarios para instalarlo y utilizarlo.
+
+% ── B.1 ──────────────────────────────────────────────────────
+\section{Ubicación del repositorio}
+
+El repositorio se encuentra alojado en la siguiente dirección:
+
+\begin{center}
+\url{https://github.com/JACHmecha/Preliminary-design-tool-for-semi-hollow-airfoils}
+\end{center}
+
+A la fecha de redacción de este documento, el repositorio no especifica una licencia de uso, por lo que cualquier reutilización o modificación del código queda sujeta a los términos generales de propiedad intelectual establecidos en la \textit{Carta de Cesión de Derechos} de esta tesis.
+
+% ── B.2 ──────────────────────────────────────────────────────
+\section{Requisitos del sistema}
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item MATLAB (cualquier versión con soporte para funciones y \textit{structs}; no se requieren toolboxes adicionales).
+    \item No se documentan dependencias de toolboxes especializados (p.ej. Curve Fitting, Optimization) en el repositorio.
+    \item Sistema operativo: cualquiera compatible con MATLAB (Windows, macOS, Linux), ya que el código es puramente interpretado y no depende de binarios externos.
+\end{itemize}
+
+% ── B.3 ──────────────────────────────────────────────────────
+\section{Estructura del repositorio}
+
+El repositorio está organizado de manera plana, sin subcarpetas, conteniendo los siguientes archivos:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{MAIN.m} — Punto de entrada. Define los parámetros geométricos, de material y de carga, y ejecuta el flujo completo del análisis.
+    \item \texttt{section\_inertia.m} — Calcula el segundo momento de área de una sección poligonal cerrada (p.ej.\ el contorno de un perfil aerodinámico).
+    \item \texttt{section\_inertia\_composite.m} — Calcula la inercia de secciones compuestas (larguerillos, cavidades) mediante el teorema de Steiner.
+    \item \texttt{Beamsolve.m} — Solucionador de la ecuación de Euler–Bernoulli para condiciones de frontera de viga en voladizo.
+    \item \texttt{Beamplot.m} — Genera la visualización de resultados en una figura de cuatro paneles.
+    \item \texttt{naca2412.dat} — Archivo de ejemplo con las coordenadas $(x,y)$ del perfil NACA 2412, usado como caso de prueba.
+\end{itemize}
+
+Las funciones se relacionan entre sí mediante el siguiente flujo de ejecución, orquestado desde \texttt{MAIN.m}:
+
+\begin{verbatim}
+MAIN.m
+  |- define geometria (envergadura, cuerda raiz/punta, modulo E)
+  |- construye q(x)         -> carga aerodinamica distribuida
+  |- construye I(x) = I_piel(x) + I_largueros(x) + I_costillas(x)
+  |     |- section_inertia()            -> contribucion de la piel
+  |     `- section_inertia_composite()  -> largueros (eje paralelo)
+  |- EI(x) = E .* I(x)
+  |- Beamsolve(x, q, EI)  -> V(x), M(x), theta(x), v(x)
+  `- Beamplot(results)    -> figura de 4 paneles
+\end{verbatim}
+
+% ── B.4 ──────────────────────────────────────────────────────
+\section{Instalación}
+
+Para obtener una copia local del repositorio, se puede optar por una de las siguientes alternativas:
+
+\textbf{Opción 1: Clonar mediante Git.}
+\begin{verbatim}
+git clone https://github.com/JACHmecha/Preliminary-design-tool-for-semi-hollow-airfoils.git
+\end{verbatim}
+
+\textbf{Opción 2: Descarga directa.}
+Desde la página principal del repositorio, seleccionar el botón \texttt{Code} y posteriormente \texttt{Download ZIP}, para después extraer el contenido en la carpeta de trabajo deseada.
+
+No se requiere ningún paso adicional de compilación o instalación de dependencias: al ser archivos \texttt{.m} interpretados directamente por MATLAB, basta con tener los archivos accesibles en la ruta de trabajo.
+
+% ── B.5 ──────────────────────────────────────────────────────
+\section{Modo de uso}
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item Abrir MATLAB y establecer la carpeta del repositorio como directorio de trabajo (\textit{Current Folder}), de manera que todos los archivos \texttt{.m} y el archivo \texttt{naca2412.dat} sean visibles para el intérprete.
+    \item Abrir \texttt{MAIN.m} y, si se desea, modificar los parámetros geométricos (envergadura, cuerda en raíz y punta), el módulo de elasticidad del material, la carga total de sustentación y la configuración de larguerillos y costillas, según el caso de estudio a analizar.
+    \item Ejecutar \texttt{MAIN.m}. El script invocará automáticamente \texttt{section\_inertia}, \texttt{section\_inertia\_composite} y \texttt{Beamsolve} en el orden correcto.
+    \item Revisar la figura generada por \texttt{Beamplot}, la cual muestra en cuatro paneles la carga distribuida $q(x)$, el diagrama de cortante $V(x)$, el diagrama de momento flector $M(x)$ y la deflexión $v(x)$.
+\end{enumerate}
+
+Para un uso más simple, sin modelar la sección completa del ala, el repositorio documenta un ejemplo mínimo que omite el cálculo de $I(x)$ mediante las funciones de inercia y en su lugar define una rigidez $EI$ constante:
+
+\begin{verbatim}
+% Ejemplo minimo
+x  = linspace(0, 1.2, 500);           % envergadura [m]
+q  = 50 * ones(size(x));              % carga constante [N/m]
+EI = 70e9 * 5e-7 * ones(size(x));     % EI constante [N*m^2]
+
+results = Beamsolve(x, q, EI);
+Beamplot(results);
+\end{verbatim}
+
+% ── B.6 ──────────────────────────────────────────────────────
+\section{Limitaciones documentadas}
+
+El propio repositorio documenta las siguientes limitaciones del modelo, consistentes con lo discutido en el Capítulo IV de esta tesis:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item No se modela torsión: la carga se asume aplicada en el centroide de la sección, ignorando la excentricidad real entre el centro de presión y el eje estructural.
+    \item Se mantienen las hipótesis estándar de la teoría de Euler–Bernoulli (material linealmente elástico, pequeñas deformaciones).
+    \item La contribución de rigidez de las costillas se modela como un incremento localizado mediante una función gaussiana, y no como elementos estructurales discretos: es una simplificación de modelado, no una representación física de costillas individuales.
+    \item Los resultados de validación física mediante el prototipo aún no están incorporados al repositorio; a la fecha, la validación se limita a la comparación contra FEA en SolidWorks.
+\end{itemize}
+
+% ── B.7 ──────────────────────────────────────────────────────
+\section{Mantenimiento y trabajo futuro}
+
+El repositorio se mantiene activo como parte del desarrollo continuo de la herramienta. Entre las mejoras planeadas y documentadas en el propio repositorio se incluyen:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Incorporación de los datos del ensayo físico del prototipo una vez concluidas las pruebas experimentales.
+    \item Investigación a profundidad de la fuente del error elevado observado en el Caso 5 (perfil NACA 0012).
+    \item Posible extensión del modelo para incluir torsión y el efecto de la excentricidad del centro de presión.
+\end{itemize}
+
+El repositorio cuenta con Licensiamiento tipo MIT
