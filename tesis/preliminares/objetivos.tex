@@ -8,14 +8,14 @@
 
 \subsection*{Objetivo General}
 
-Desarrollar una herramienta de software basada en la teoría de Euler–Bernoulli capaz de estimar el comportamiento estructural de un ala de avión —deflexiones, cortantes y momentos flectores— a partir de parámetros geométricos y de material, reduciendo el costo computacional y de tiempo asociado al uso de modelos de elemento finito convencionales en etapas tempranas de diseño, y validar dicha herramienta mediante la construcción y ensayo de un prototipo físico de semi-ala hueca.
+Desarrollar y validar un modelo numérico basado en la teoría de Euler–Bernoulli para estimar el comportamiento estructural de una semi-ala —deflexiones, cortantes y momentos flectores— a partir de parámetros geométricos y de material, reduciendo el costo computacional asociado al uso de modelos de elemento finito en etapas tempranas, y corroborar sus resultados mediante comparación numérica y ensayos experimentales en un prototipo físico.
 
 \subsection*{Objetivos Específicos}
 
 \begin{enumerate}[leftmargin=1.5cm]
-  \item Implementar un solucionador numérico de la ecuación de Euler–Bernoulli en MATLAB que acepte rigidez variable $EI(x)$ y carga distribuida no uniforme $q(x)$, y que retorne las distribuciones de cortante, momento flector, pendiente y deflexiones a lo largo de la envergadura.
-  \item Desarrollar funciones modulares para el cálculo del segundo momento de área de perfiles aerodinámicos (\texttt{section\_inertia}) y de secciones compuestas con refuerzos internos (\texttt{section\_inertia\_composite}), aplicando el teorema de ejes paralelos.
-  \item Construir un modelo de rigidez distribuida $I(x)$ que integre las contribuciones de la piel del aerofolo, los larguerillos y las costillas, escalando geométricamente con la cuerda local a lo largo de la envergadura.
-  \item Validar el modelo numérico comparando sus resultados contra los obtenidos mediante software MDSolid (para casos simples) y mediante Análisis de Elemento Finito (para casos de geometría compleja y carga variable).
-  \item Diseñar y fabricar un prototipo físico de semi-ala hueca con materiales representativos que permita medir deflexiones bajo carga controlada, para cuantificar la correlación y el error del modelo respecto a resultados experimentales.
+  \item Programar una herramienta en MATLAB para el análisis del comportamiento estrucural de una semi ala de avión a través dela ecuación de Euler–Bernoulli, considerando rigidez variable $EI(x)$ y carga distribuida no uniforme $q(x)$, esperando como resultado las distribuciones de cortante, momento flector, pendiente y deflexiones a lo largo de la envergadura.
+  \item Desarrollar un programa de solución de ecuaciones de momentos de inercia con respecto a un marco de referencia para la obtención del segundo momento de área de perfiles aerodinámicos (\texttt{section\_inertia}) y de secciones compuestas con refuerzos internos (\texttt{section\_inertia\_composite}), aplicando el teorema de ejes paralelos.
+  \item Construir un modelo de rigidez distribuida $EI(x)$ que integre las contribuciones de la piel del perfil alar, los larguerillos y las costillas, escalando geométricamente con la cuerda local a lo largo de la envergadura.
+  \item Validar el modelo numérico comparando sus resultados contra simulaciones (para casos simples) y contra Análisis de Elemento Finito de software comercial (para geometría compleja y carga variable).
+  \item Diseñar, ensamblar y ensayar un prototipo físico de semi-ala hueca con impresión 3D (FDM) para medir deflexiones bajo cargas puntuales controladas, y cuantificar la correlación y el error del modelo respecto a los resultados de las simulaciones.
 \end{enumerate}

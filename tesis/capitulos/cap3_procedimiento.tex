@@ -4,7 +4,7 @@
 \chapter{Procedimiento y Descripción de las Actividades Realizadas}
 \markboth{III. PROCEDIMIENTO}{}
 
-El desarrollo de la herramienta de análisis estructural se llevó a cabo de forma iterativa, partiendo de un modelo simplificado y añadiendo complejidad de manera progresiva, validando cada etapa antes de avanzar a la siguiente.
+El desarrollo del modelo numérico y del flujo de análisis estructural se llevó a cabo de forma iterativa, partiendo de un planteamiento simplificado y añadiendo complejidad de manera progresiva, validando cada etapa antes de avanzar a la siguiente.
 
 % ── 3.1 ─────────────────────────────────────────────────────
 \section{Modelo inicial de viga simple}
@@ -12,9 +12,7 @@ El desarrollo de la herramienta de análisis estructural se llevó a cabo de for
 Como punto de partida se implementó un modelo de viga de Euler–Bernoulli bajo carga distribuida constante con condiciones de frontera de viga en voladizo, representando la condición real de operación de un ala: empotrada en la raíz y libre en la punta. La ecuación gobernante del problema, expresada en la Ecuación~\ref{eq:euler_bernoulli}, se resolvió mediante integración numérica sucesiva a lo largo de la envergadura, discretizando el dominio en un vector de posiciones $x$ de alta resolución.
 
 % ── 3.2 ─────────────────────────────────────────────────────
-\section{Validación con MDSolid}
 
-Una vez implementado el núcleo de integración numérica, los primeros casos de prueba —viga de sección constante con carga uniforme y con carga puntual en el extremo— fueron verificados contra el software MDSolid, herramienta ampliamente utilizada para análisis estático de vigas. En todos los casos evaluados se obtuvo concordancia en los resultados de deflexión máxima y distribución de momento flector, lo que confirmó la correcta implementación de las condiciones de frontera y del esquema de integración.
 
 % ── 3.3 ─────────────────────────────────────────────────────
 \section{Validación mediante Análisis por Elemento Finito (FEA)}
@@ -22,6 +20,34 @@ Una vez implementado el núcleo de integración numérica, los primeros casos de
 Para los casos de mayor complejidad —sección transversal variable, carga distribuida no uniforme y rigidez $EI(x)$ variable a lo largo de la envergadura— se recurrió a modelos de elemento finito como referencia de validación. La comparación entre los resultados del código y los obtenidos por FEA mostró un desempeño satisfactorio del modelo numérico, con errores dentro de márgenes aceptables para la etapa de diseño conceptual en la que se enmarca el proyecto.
 
 % ── 3.4 ─────────────────────────────────────────────────────
+\section{Diseño de experimentos (Taguchi) para la validación experimental}
+
+Para la validación experimental del análisis estructural se empleó un enfoque tipo Taguchi mediante un cuadro experimental con dos factores de carga puntual aplicados en los dos \textit{ribs} más externos (últimas dos costillas) del perfil alar. En cada factor se consideraron tres niveles de masa (50~g, 100~g y 200~g), evaluando todas las permutaciones posibles (9 combinaciones).
+
+Se ensayaron tres perfiles alares, aplicando las 9 combinaciones de cargas a cada perfil, para un total de 27 corridas experimentales. En cada corrida se registraron las deflexiones experimentales para su comparación con los resultados numéricos.
+
+\begin{table}[H]
+\centering
+\caption{Matriz experimental (dos cargas puntuales en los dos \textit{ribs} finales).}
+\label{tab:taguchi_L9_cargas}
+\begin{tabular}{c c c}
+\hline
+\textbf{Corrida} & \textbf{Carga en rib $n-1$ [g]} & \textbf{Carga en rib $n$ [g]}\\
+\hline
+1 & 50  & 50 \\
+2 & 50  & 100\\
+3 & 50  & 200\\
+4 & 100 & 50 \\
+5 & 100 & 100\\
+6 & 100 & 200\\
+7 & 200 & 50 \\
+8 & 200 & 100\\
+9 & 200 & 200\\
+\hline
+\end{tabular}
+\end{table}
+
+% ── 3.5 ─────────────────────────────────────────────────────
 \section{Estructuración del código en funciones modulares}
 
 Una vez alcanzado un nivel de confianza suficiente en los resultados, el código se reorganizó bajo una arquitectura modular compuesta por las siguientes funciones especializadas, invocadas desde un script principal \texttt{MAIN}:
