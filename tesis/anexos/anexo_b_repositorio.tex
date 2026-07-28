@@ -1,13 +1,13 @@
 % ============================================================
 %  anexos/anexo_b_repositorio.tex
 %
-%  Sección dedicada exclusivamente a describir el repositorio
-%  de GitHub donde se alberga el código de la herramienta.
+%  Sección dedicada a describir el repositorio de GitHub donde
+%  se alberga el código de cálculo utilizado como soporte del análisis.
 % ============================================================
-\chapter{Repositorio de Código: Instalación y Uso}
-\markboth{ANEXO B. REPOSITORIO DE CÓDIGO}{}
+\chapter{Repositorio de C\'odigo (material de apoyo)}
+\markboth{ANEXO B. REPOSITORIO DE C\'ODIGO}{}
 
-El código fuente completo de la herramienta de análisis estructural, incluyendo las funciones documentadas en el Anexo A, se encuentra públicamente disponible en un repositorio de GitHub. Este anexo describe el contenido del repositorio, los requisitos para su ejecución y los pasos necesarios para instalarlo y utilizarlo.
+El c\'odigo fuente utilizado para reproducir los c\'alculos del modelo num\'erico (Anexo A) se encuentra disponible en un repositorio de GitHub. Este anexo documenta su contenido y la forma de ejecuci\'on, con el prop\'osito de respaldar la trazabilidad y reproducibilidad de los resultados; el entregable principal de la tesis es el an\'alisis estructural y su validaci\'on.
 
 % ── B.1 ──────────────────────────────────────────────────────
 \section{Ubicación del repositorio}
@@ -103,18 +103,18 @@ El propio repositorio documenta las siguientes limitaciones del modelo, consiste
     \item No se modela torsión: la carga se asume aplicada en el centroide de la sección, ignorando la excentricidad real entre el centro de presión y el eje estructural.
     \item Se mantienen las hipótesis estándar de la teoría de Euler–Bernoulli (material linealmente elástico, pequeñas deformaciones).
     \item La contribución de rigidez de las costillas se modela como un incremento localizado mediante una función gaussiana, y no como elementos estructurales discretos: es una simplificación de modelado, no una representación física de costillas individuales.
-    \item Los resultados de validación física mediante el prototipo aún no están incorporados al repositorio; a la fecha, la validación se limita a la comparación contra FEA en SolidWorks.
+    \item La incorporaci\'on de datos experimentales al repositorio es opcional y no es necesaria para reproducir el procedimiento de c\'alculo; los resultados experimentales y su discusi\'on se reportan en el cuerpo de esta tesis.
 \end{itemize}
 
 % ── B.7 ──────────────────────────────────────────────────────
 \section{Mantenimiento y trabajo futuro}
 
-El repositorio se mantiene activo como parte del desarrollo continuo de la herramienta. Entre las mejoras planeadas y documentadas en el propio repositorio se incluyen:
+El repositorio puede mantenerse como apoyo para extender el modelo y automatizar nuevos casos de estudio. Como l\'ineas t\'ipicas de mejora se consideran:
 
 \begin{itemize}[leftmargin=1.5cm]
-    \item Incorporación de los datos del ensayo físico del prototipo una vez concluidas las pruebas experimentales.
-    \item Investigación a profundidad de la fuente del error elevado observado en el Caso 5 (perfil NACA 0012).
-    \item Posible extensión del modelo para incluir torsión y el efecto de la excentricidad del centro de presión.
+    \item Integrar rutinas de postproceso para comparar autom\'aticamente predicciones num\'ericas con mediciones experimentales.
+    \item Investigar la fuente de discrepancias elevadas en casos con secciones curvil\'ineas (p.ej. perfiles NACA) asociadas a la discretizaci\'on geom\'etrica.
+    \item Extender el modelo para incluir tors\'ion y el efecto de excentricidad del centro de presi\'on.
 \end{itemize}
 
 El repositorio cuenta con Licensiamiento tipo MIT

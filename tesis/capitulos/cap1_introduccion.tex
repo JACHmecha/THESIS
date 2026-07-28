@@ -4,11 +4,11 @@
 \chapter{Introducción}
 \markboth{I. INTRODUCCIÓN}{}
 
-El proyecto \textit{``Modelado y construcción de prototipo de semi-ala hueca para avión''}, llevado a cabo en las instalaciones del \textit{Instituto Tecnológico de la Laguna}, está enfocado en proponer una herramienta para diseño y modelado estructural temprano de alas de avión.
+El proyecto \textit{``An\'alisis estructural de semi-ala sometida a cargas puntuales: Validaci\'on num\'erica y experimental''}, realizado en el \textit{Instituto Tecnol\'ogico de la Laguna}, se centra en el estudio del comportamiento estructural de una semi-ala y en la validaci\'on del modelo num\'erico mediante comparaciones con simulaci\'on por elemento finito y ensayos f\'isicos.
 
-La herramienta estándar para la validación de diseño de un ala de avión es, además de las pruebas de campo, el \textit{Análisis de Elementos Finitos (FEA)}, que, aunque su funcionalidad y uso ya se encuentran bastante explorados, carece de fluidez y velocidad para la validación de propuestas tempranas de diseño debido al tiempo de mallado de la estructura interna de un ala. Por ello, se propone un software que pueda estimar el rendimiento estructural del ala usando parámetros como el perfil alar, material, distancia entre costillares, posición y geometría de los largueros, entre otros, evitando así el coste computacional y de tiempo de usar un modelo 3D completo y mallarlo para realizar un FEA.
+Como referencia industrial para la verificaci\'on estructural de alas se emplea el \textit{An\'alisis de Elementos Finitos (FEA)}; sin embargo, en etapas tempranas de definici\'on de configuraciones (perfil alar, material, separaci\'on de costillas, posici\'on y geometr\'ia de largueros) el tiempo de preparaci\'on del modelo 3D y el mallado limita la iteraci\'on. Por ello, en esta tesis se plantea y valida un modelo num\'erico de menor costo computacional para estimar deflexiones, cortantes y momentos flectores bajo cargas puntuales, manteniendo coherencia con los resultados de FEA.
 
-El software que compone la herramienta está basado en MATLAB, ya que este lenguaje posee mejores capacidades tanto de modelado como de rendimiento para la naturaleza del proyecto. Asimismo, se realizarán pruebas con un prototipo y FEA para validar la correlación y error que posea el software.
+La implementaci\'on del modelo num\'erico se realiz\'o en MATLAB como entorno de c\'alculo; no obstante, el entregable principal del proyecto es el an\'alisis estructural y su validaci\'on num\'erica/experimental, con el c\'odigo como medio reproducible de c\'alculo.
 
 % ── 1.1 ─────────────────────────────────────────────────────
 \section{Descripción de la empresa}
@@ -18,7 +18,9 @@ El proyecto de residencia se realizó en el Tecnológico de la Laguna, concretam
 % ── 1.2 ─────────────────────────────────────────────────────
 \section{Problemas a resolver}
 
-La resolución del proyecto tiene como objetivo la creación de una herramienta capaz de simular con un grado de exactitud competente el comportamiento estructural de un ala de avión, acelerando el proceso de diseño de cualquier producto de esta índole.
+Los softwares exitentes de análisis estructural están basados en el método de elemento finito, por lo que requieren de tiempos de procesamiento prolongados y en algunos casos de altos recursos computacionales. Por lo cual este trabajo de tesis propone una alternativa de modelado numérico pasado en la teoría de Euler-Bernoulli para estimar el comportamiento estructural de una semi-ala, para acelerar el problema antes mencionado. 
+
+
 
 % ── 1.3 ─────────────────────────────────────────────────────
 \section{Justificación}

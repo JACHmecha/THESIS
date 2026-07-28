@@ -5,14 +5,14 @@
 \markboth{IV. RESULTADOS OBTENIDOS}{}
 
 % ── 4.1 ─────────────────────────────────────────────────────
-\section{Herramienta de análisis estructural en MATLAB}
+\section{Implementaci\'on del modelo num\'erico (MATLAB) como soporte del an\'alisis}
 
-Se desarrolló una herramienta de software modular en MATLAB, compuesta por las funciones \texttt{section\_inertia}, \texttt{section\_inertia\_composite}, \texttt{Beamsolve} y \texttt{Beamplot}, invocadas desde un script principal \texttt{MAIN}. La herramienta es capaz de calcular las distribuciones de cortante $V(x)$, momento flector $M(x)$, pendiente $\theta(x)$ y deflexiones $v(x)$ a lo largo de la envergadura de una semi-ala, a partir de los parámetros geométricos del perfil alar, el material seleccionado y la configuración interna (largueros y costillas).
+El modelo num\'erico empleado en este trabajo se implement\'o de forma modular en MATLAB, mediante las funciones \texttt{section\_inertia}, \texttt{section\_inertia\_composite}, \texttt{Beamsolve} y \texttt{Beamplot}, invocadas desde un script principal \texttt{MAIN}. Esta implementaci\'on se utiliza como medio de c\'alculo para obtener las distribuciones de cortante $V(x)$, momento flector $M(x)$, pendiente $\theta(x)$ y deflexiones $v(x)$ a lo largo de la envergadura, a partir de los par\'ametros geom\'etricos, el material y la configuraci\'on interna (largueros y costillas).
 
 % ── 4.2 ─────────────────────────────────────────────────────
 \section{Resultados y Validación del Modelo Numérico}
 
-{\color{red} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro piezas representativas, cada una sometida a dos tipos de carga (constante y no lineal), generando un total de ocho casos de estudio. Las piezas analizadas fueron: 1) perfil rectangular constante, 2) perfil rectangular con ahusamiento (taper), 3) perfil NACA 0012 sólido, y 4) perfil NACA 0012 estructural (con costillares y largueros). En todos los casos se asumió que la carga (constante y no lineal) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de cada sección transversal se muestran en la figura del modelo 3D al inicio de cada subsección de pieza.
+{\color{black} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro piezas representativas, cada una sometida a dos tipos de carga (constante y no lineal), generando un total de ocho casos de estudio. Las piezas analizadas fueron: 1) perfil rectangular constante, 2) perfil rectangular con ahusamiento (taper), 3) perfil NACA 0012 sólido, y 4) perfil NACA 0012 estructural (con costillares y largueros). En todos los casos se asumió que la carga (constante y no lineal) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de cada sección transversal se muestran en la figura del modelo 3D al inicio de cada subsección de pieza.
 Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas.
 }
 
@@ -235,7 +235,7 @@ La solución obtenida mediante MATLAB es analítica, por lo que se toma como ref
 % ── Caso 6 ──────────────────────────────────────────────────
 \subsubsection{Caso 6: Carga no lineal}
 
-{\color{red}
+{\color{black}
 \textbf{Pendiente:} resultados del Caso 6 (NACA 0012 sólido, carga no lineal) por completar.
 }
 
@@ -268,7 +268,7 @@ La solución obtenida mediante MATLAB es analítica, por lo que se toma como ref
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
 \end{figure}
 
-\textbf{Análisis:} {\color{red}Pendiente.}
+\textbf{Análisis:} {\color{black}Pendiente.}
 
 % ── Pieza 4 ───────────────────────────────────────────────────
 \subsection{Pieza 4: Perfil NACA 0012 estructural (costillares y largueros)}
@@ -285,7 +285,7 @@ Esta pieza corresponde a la sección transversal compuesta descrita en la Secci�
 % ── Caso 7 ──────────────────────────────────────────────────
 \subsubsection{Caso 7: Carga constante}
 
-{\color{red}
+{\color{black}
 \textbf{Pendiente:} resultados del Caso 7 (NACA 0012 estructural, carga constante) por completar.
 }
 
@@ -318,12 +318,12 @@ Esta pieza corresponde a la sección transversal compuesta descrita en la Secci�
     \caption{Distribución de deflexión mediante FEA para carga constante.}
 \end{figure}
 
-\textbf{Análisis:} {\color{red}Pendiente.}
+\textbf{Análisis:} {\color{black}Pendiente.}
 
 % ── Caso 8 ──────────────────────────────────────────────────
 \subsubsection{Caso 8: Carga no lineal}
 
-{\color{red}
+{\color{black}
 \textbf{Pendiente:} resultados del Caso 8 (NACA 0012 estructural, carga no lineal) por completar.
 }
 
@@ -356,7 +356,7 @@ Esta pieza corresponde a la sección transversal compuesta descrita en la Secci�
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
 \end{figure}
 
-\textbf{Análisis:} {\color{red}Pendiente.}
+\textbf{Análisis:} {\color{black}Pendiente.}
 
 % ── Discusión ────────────────────────────────────────────────
 \subsection{Discusión Global}
@@ -365,7 +365,7 @@ Esta pieza corresponde a la sección transversal compuesta descrita en la Secci�
     \item Errores menores al 2\% indican buena concordancia (Piezas 1 y 2, Casos 1–4).
     \item Mayor precisión en geometrías constantes que en geometrías con ahusamiento.
     \item Incremento del error en perfiles curvos (NACA 0012, Pieza 3) frente a perfiles rectangulares, atribuible a la discretización de la sección en el cálculo de la inercia.
-    \item {\color{red}Pendiente: discusión comparativa una vez completados los Casos 6, 7 y 8 (NACA 0012 sólido con carga no lineal, y NACA 0012 estructural en ambas cargas).}
+    \item {\color{black}Pendiente: discusión comparativa una vez completados los Casos 6, 7 y 8 (NACA 0012 sólido con carga no lineal, y NACA 0012 estructural en ambas cargas).}
 \end{itemize}
 
 El modelo en MATLAB demuestra ser adecuado para análisis paramétricos rápidos con menor costo computacional en comparación con FEA.
@@ -379,6 +379,6 @@ Se implementó un modelo de rigidez distribuida $I(x)$ que integra tres contribu
 % ── 4.4 ─────────────────────────────────────────────────────
 \section{Prototipo físico de semi-ala hueca}
 
-Se diseñó y fabricó un prototipo físico de semi-ala hueca con materiales representativos, cuya geometría interna refleja los componentes modelados en la herramienta de software: piel exterior, larguerillos longitudinales y costillas transversales. El prototipo se someterá a pruebas de carga controlada para medir deflexiones experimentales, cuyos resultados se utilizarán para cuantificar la correlación y el error del modelo computacional respecto al comportamiento real de la estructura.
+Se diseñ\'o, fabric\'o y ensay\'o un prototipo f\'isico de semi-ala hueca con materiales representativos, cuya geometr\'ia interna refleja los componentes considerados en el modelo (piel exterior, larguerillos longitudinales y costillas transversales). Las pruebas se realizaron aplicando dos cargas puntuales en las dos \textit{ribs} finales, variando las masas entre 50~g, 100~g y 200~g en 9 combinaciones por perfil, y repitiendo el cuadro experimental para tres perfiles alares.
 
-\textit{[Los resultados experimentales del ensayo serán incluidos en esta sección una vez concluidas las pruebas.]}
+Las deflexiones medidas en cada combinaci\'on se emplean para cuantificar la correlaci\'on y el error del modelo num\'erico respecto al comportamiento observado de la estructura.
