@@ -18,7 +18,32 @@ La teoría de Euler–Bernoulli establece una relación directa entre la carga a
 
 donde $E$ representa el módulo de elasticidad del material, $I$ el segundo momento de área de la sección transversal, $w(x)$ la deflexión y $q(x)$ la carga distribuida. Esta formulación implica que la rigidez a la flexión está determinada por el producto $EI$, de modo que incrementos en cualquiera de estos parámetros reducen la deformación bajo una misma carga. El modelo se basa en hipótesis de pequeñas deformaciones, comportamiento lineal del material, y que las secciones transversales permanecen planas y perpendiculares al eje neutro.
 
+Esta última hipótesis —que las secciones transversales permanecen perpendiculares al eje neutro después de la deformación— implica que la deformación por cortante se desprecia por completo: la única fuente de curvatura es el momento flector. Para perfiles alares esbeltos, con relaciones de aspecto (envergadura/cuerda) elevadas, esta simplificación introduce un error pequeño. Sin embargo, en semi-alas de baja relación de aspecto o con secciones robustas, la contribución de la deformación por cortante a la flecha total deja de ser despreciable, lo que motiva el uso de un modelo de viga que incluya explícitamente este efecto: la teoría de Timoshenko.
+
 % ── 2.2 ─────────────────────────────────────────────────────
+\section{Teoría de Timoshenko}
+
+La teoría de Timoshenko (1921) extiende el modelo de Euler–Bernoulli al incorporar la deformación por cortante y la inercia rotatoria de la sección transversal, relajando la hipótesis de que las secciones permanecen perpendiculares al eje neutro tras la flexión. En su lugar, se permite que la sección transversal rote un ángulo $\phi(x)$ independiente de la pendiente de la deflexión $dw/dx$, de modo que la diferencia entre ambas cantidades representa la distorsión angular por cortante.
+
+El comportamiento estático de la viga de Timoshenko queda descrito por el sistema de ecuaciones diferenciales acopladas:
+
+\begin{equation}
+  \frac{d}{dx}\!\left[\kappa G A\left(\frac{dw(x)}{dx} - \phi(x)\right)\right] + q(x) = 0
+  \label{eq:timoshenko_cortante}
+\end{equation}
+
+\begin{equation}
+  \frac{d}{dx}\!\left[EI(x)\,\frac{d\phi(x)}{dx}\right] + \kappa G A\left(\frac{dw(x)}{dx} - \phi(x)\right) = 0
+  \label{eq:timoshenko_flexion}
+\end{equation}
+
+donde $G$ es el módulo de cortante del material, $A$ el área de la sección transversal, $\phi(x)$ el giro de la sección debido a la flexión, y $\kappa$ el factor de corrección por cortante, un parámetro adimensional que depende de la geometría de la sección y que ajusta la distribución no uniforme del esfuerzo cortante respecto a la hipótesis simplificada de cortante constante. La deflexión total $w(x)$ resulta de la superposición de la contribución flexionante (gobernada por $\phi$) y la contribución por cortante, de manera que $dw/dx = \phi(x) + \gamma(x)$, con $\gamma(x)$ la distorsión angular por cortante.
+
+Cuando la rigidez a cortante $\kappa GA$ tiende a infinito, la distorsión $\gamma(x)$ se anula, $\phi(x)$ converge a $dw/dx$, y el sistema se reduce a la ecuación de Euler–Bernoulli (Ec.~\ref{eq:euler_bernoulli}); la teoría de Timoshenko puede interpretarse, por tanto, como una generalización que recupera el caso clásico como límite. La magnitud de la diferencia entre ambos modelos depende principalmente de la relación de esbeltez de la viga: Dorbath, Nagel y Gollnick (2010) muestran, para el caso específico de semi-alas idealizadas como vigas, que la deflexión adicional atribuible a la deformación por cortante bajo el modelo de Bernoulli puede alcanzar hasta un 20\% en alas de baja relación de aspecto (del orden de 4), mientras que para relaciones de aspecto mayores a 10 la diferencia se reduce por debajo del 3\%. En contraste, Osama et al. (2022) validan experimentalmente que, para un ala rectangular esbelta con perfil NACA 0009 tratada como viga en voladizo, el modelo de Euler–Bernoulli reproduce con buena concordancia las frecuencias naturales obtenidas mediante simulación numérica y medición experimental.
+
+Esta comparación establece un criterio práctico para la selección del modelo: en el presente trabajo, dada la relación de esbeltez de la semi-ala analizada, se opta por el modelo de Euler–Bernoulli como formulación principal, reconociendo la teoría de Timoshenko como el marco de referencia adecuado en caso de que estudios posteriores aborden secciones más robustas o de menor relación de aspecto, donde la deformación por cortante deje de ser despreciable.
+
+% ── 2.3 ─────────────────────────────────────────────────────
 \section{Segundo momento de área}
 
 {\color{black} El segundo momento de área, también conocido como momento de inercia, es fundamental en el análisis estructural porque cuantifica la capacidad de una sección transversal para resistir esfuerzos de flexión. A diferencia del área bruta, que solo mide la cantidad de material, el segundo momento de área considera cómo se distribuye geométricamente ese material respecto al eje neutro. En la fórmula de la flexión de Navier $(\sigma=\frac{Mc}{I})$ el valor de $I$ aparece en el denominador, lo que significa que, para un momento flector $M$ dado, cuanto mayor sea el momento de inercia, menores serán las tensiones normales internas.  \\
@@ -32,7 +57,7 @@ Como se mencionó anteriormente, el momento de inercia depende exclusivamente de
 
 El material ubicado a mayor distancia del eje neutro contribuye de manera más significativa a la rigidez estructural. Esta característica es particularmente relevante en el diseño de estructuras huecas, donde se busca maximizar la eficiencia estructural concentrando el material en las regiones más alejadas del eje neutro.
 
-% ── 2.3 ─────────────────────────────────────────────────────
+% ── 2.4 ─────────────────────────────────────────────────────
 \section{Teorema de ejes paralelos}
 
 Para secciones compuestas o con geometrías complejas, el cálculo del momento de inercia requiere el teorema de ejes paralelos:
@@ -47,7 +72,7 @@ Este teorema, expresado como \ref{eq:steiner}, es crucial porque la resistencia 
 
 {\color{black} Así, este teorema} permite descomponer la sección en elementos simples, sumar sus contribuciones individuales y considerar cavidades internas mediante la sustracción de áreas equivalentes.
 
-% ── 2.4 ─────────────────────────────────────────────────────
+% ── 2.5 ─────────────────────────────────────────────────────
 \section{Distribución de esfuerzos en flexión}
 
 La aplicación de un momento flector genera una distribución de esfuerzos normales descrita por:
@@ -59,7 +84,7 @@ La aplicación de un momento flector genera una distribución de esfuerzos norma
 
 donde $\sigma$ es el esfuerzo, $M$ el momento flector, $y$ la distancia al eje neutro e $I$ el momento de inercia. Los esfuerzos máximos se presentan en las fibras más alejadas del eje neutro.
 
-% ── 2.5 ─────────────────────────────────────────────────────
+% ── 2.6 ─────────────────────────────────────────────────────
 \section{Sustentación aerodinámica}
 
 La sustentación es la fuerza que permite a una aeronave contrarrestar su peso y mantenerse en vuelo, actuando perpendicularmente a la dirección del flujo de aire relativo. La sustentación total generada por un ala se expresa mediante:
@@ -75,7 +100,7 @@ El ángulo de ataque, definido como el ángulo entre la cuerda del perfil alar y
 
 En un ala finita, la sustentación no se distribuye uniformemente a lo largo de la envergadura. Esta variación espacial puede representarse mediante una carga distribuida $q(x)$, que describe la fuerza por unidad de longitud a lo largo del ala. Un aspecto relevante es la presencia de vórtices en las puntas de ala, los cuales generan un flujo descendente conocido como \textit{downwash} y una componente de resistencia inducida.
 
-% ── 2.6 ─────────────────────────────────────────────────────
+% ── 2.7 ─────────────────────────────────────────────────────
 \section{Centro de presión y modelo de viga}
 
 El \textbf{centro de presión} se define como el punto sobre la cuerda del perfil alar en el cual puede considerarse aplicada la resultante de todas las fuerzas aerodinámicas, de tal forma que el momento aerodinámico respecto a ese punto es nulo. Su posición depende del ángulo de ataque y de las condiciones de flujo.
