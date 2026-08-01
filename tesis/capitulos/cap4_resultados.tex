@@ -45,6 +45,26 @@ La solución obtenida mediante MATLAB es analítica, por lo que se toma como ref
 % ── Caso 1 ──────────────────────────────────────────────────
 \subsubsection{Caso 1: Carga constante}
 
+{\color{red} En este primer caso, la semi-ala se idealiza como una viga en voladizo de sección transversal cuadrada de \(1.5 \times 1.5\,\text{m}\) y 40 m de longitud (véase la figura \ref{fig:pieza1_drawing}). La carga total de \(400\,000\,\text{N}\) se aplica de manera uniforme a lo largo de toda la viga, lo que da lugar a una carga distribuida constante \(q(x) = 10\,000\,\text{N/m}\). El material empleado es aluminio 1060, cuyo módulo de elasticidad es \(E = 69\,\text{GPa}\).
+\begin{equation*}
+            y(x) = -\frac{wL^4}{8EI} \qquad \Rightarrow \qquad y(40) = -\frac{(10000)(40)^4}{8(69\times10^9)(\frac{(1.5)^4}{12})} = 0.1099\,m
+\end{equation*}
+}
+{\color{blue} Javier, creo que tiene un error con las dimensiones, pues sus resultados los muestra en mm, deben ser metros.}
+
+{\color{red} La figura \ref{Caso1_Matlab} presenta los resultados calculados mediante MATLAB. En la parte superior izquierda se muestra la distribución de la carga, mientras que a su derecha se representa el diagrama de fuerza cortante. En la fila central, la gráfica izquierda corresponde al momento flector y la derecha a la curvatura de la viga. Finalmente, en la última fila, se muestran, de izquierda a derecha, la pendiente y el desplazamiento (deflexión) de la viga, respectivamente. Los resultados también se compararon con los entregados por el software MDSolids \cite{Philpot2000}. \\
+La figura \ref{Caso1_Solid} presenta los desplazamientos transversales de la viga sometida a carga constante uniformemente distribuida, calculados mediante el software \textit{SolidWorks}. \\
+Al estimar el error en el extremo libre, se encuentra que este es
+
+\begin{equation*}
+\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|-0.1099+0.11|}{|-0.1099|}\times 100\% = 0.091\%
+\end{equation*}
+
+}
+
+{\color{blue} Javier, también revise los resultados de los porcentajes.}
+
+{\color{brown} Quitar todo lo café \\
 \textbf{Descripción:} Viga de sección rectangular uniforme sometida a una carga distribuida constante a lo largo de toda su longitud.\\
 \textbf{Parametros:}
 \begin{itemize}
@@ -61,17 +81,19 @@ La solución obtenida mediante MATLAB es analítica, por lo que se toma como ref
     \item Deflexión máxima (FEA): $\delta_{\text{FEA}} = 0.110mm$
     \item Error relativo: -0.917\%
 \end{itemize}
-
+}
 \textbf{Graficos de resultados:}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
+    \label{Caso1_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCsolid.png}
     \caption{Distribución de deflexión mediante FEA para carga constante.}
+    \label{Caso1_Solid}
 \end{figure}
 
 \textbf{Análisis:} Este caso funciona como referencia base. Se espera alta concordancia debido a la simplicidad del modelo.

@@ -4,12 +4,31 @@
 \chapter{Marco Teórico}
 \markboth{II. MARCO TEÓRICO}{}
 
-El ala de una aeronave constituye un elemento estructural y aerodinámico fundamental, cuya función principal es generar la fuerza de sustentación necesaria para contrarrestar el peso del sistema, al mismo tiempo que mantiene una configuración estructural capaz de resistir las cargas inducidas durante la operación. En el análisis ingenieril, una semi-ala puede idealizarse como una viga en voladizo empotrada en la raíz y libre en la punta, sometida a una distribución de carga a lo largo de su envergadura. Esta aproximación permite emplear herramientas de la teoría clásica de vigas para estimar su comportamiento mecánico bajo condiciones de carga aerodinámica.
+{\color{red}
+
+Los mecanismos FishBAC (Fish-Bone-Active-Camber) proporcionan una arquitectura de diseño alternativa a los conceptos de morfología compliant discutidos anteriormente. Introducido por Woods y Friswell \cite{woods2012preliminary}, este diseño emplea una estructura compliant de inspiración biológica para crear cambios grandes y continuos en la combadura del perfil aerodinámico y sus propiedades aerodinámicas. \\
+
+La estructura consiste en una viga delgada a flexión en el eje longitudinal de la semi-ala, con rigidizadores (stringers) que se ramifican para conectarla a una superficie de piel de matriz compuesta elastomérica (EMC) pretensionada. Tanto el núcleo como la piel están diseñados para exhibir una relación de Poisson cercana a cero en la dirección de la envergadura. El pretensionado de la piel aumenta significativamente la rigidez fuera del plano y elimina el pandeo durante la morfología. \\
+
+Las grandes deflexiones alcanzables y la arquitectura compliant continua hacen que este concepto sea potencialmente aplicable a aplicaciones de alas fijas que van desde pequeños UAV hasta aviones comerciales, y a aplicaciones de alas rotatorias que incluyen turbinas eólicas, helicópteros, tilt rotores y turbinas de corriente de marea.
+
+}
+
+El ala de una aeronave constituye un elemento estructural y aerodinámico fundamental, cuya función principal es generar la fuerza de sustentación necesaria para contrarrestar el peso del sistema, al mismo tiempo que mantiene una configuración estructural capaz de resistir las cargas inducidas durante la operación \cite{Anderson2010}. En el análisis ingenieril, una semi-ala puede idealizarse como una viga en voladizo empotrada en la raíz y libre en la punta, sometida a una distribución de carga a lo largo de su envergadura. Esta aproximación permite emplear herramientas de la teoría clásica de vigas para estimar su comportamiento mecánico bajo condiciones de carga aerodinámica \cite{Megson2012}.
+
+{\color{red} La selección de una teoría estructural adecuada para el modelado de alas y superficies de control morfológicas es un paso crítico que condiciona la precisión y eficiencia del análisis FSI. En este contexto, Dorbath et al. \cite{dorbath2010comparison} realizaron una comparación sistemática entre la teoría de vigas y la teoría de cascarones (shell) para la estimación de masas en etapas de diseño preliminar de alas. Sus resultados demostraron que, si bien los modelos de cascarones ofrecen una representación más detallada de la distribución de esfuerzos y deformaciones en secciones de geometría compleja, los modelos de vigas proporcionan estimaciones suficientemente precisas para los propósitos del diseño conceptual y preliminar, con un costo computacional significativamente menor. Este hallazgo es particularmente relevante para el análisis del FishBAC, donde la estructura morfológica se comporta fundamentalmente como una viga esbelta en flexión, y donde la eficiencia computacional es esencial para permitir múltiples iteraciones en el proceso de diseño. \\
+
+El modelo estructural utilizado en este análisis es analítico y se deriva de la teoría de vigas de Euler-Bernoulli (EB). La baja rigidez de flexión y la alta relación longitud-espesor de la viga de flexión, la baja rigidez en el plano de la piel, y la carga continua a lo largo de la envergadura hacen que la teoría EB sea una buena aproximación inicial para el análisis. Además, los rigidizadores (costillas y largueros) de alta rigidez que se ubican a lo largo de la viga ayudan a mantener la suposición de "las secciones planas permanecen planas y normales", que subyace a la derivación de la teoría de vigas EB \cite{meirovitch2010fundamentals}. La evidencia empírica, en varios de los trabajos antes mencionados, indica que las deformaciones por flexión dominan sobre las deformaciones por cortante. \\
+
+Las deflexiones de flexión de la estructura morfológica se encuentran integrando la distribución de presión aerodinámica para encontrar la distribución de cortante, integrando esto para encontrar la distribución de momento, integrando nuevamente para encontrar la distribución de pendiente, y luego integrando una vez más para encontrar la deflexión del eje neutro. El efecto de los momentos de actuación del sistema de tendones se añade como momento flector adicional durante este proceso de integración.
+
+}
+
 
 % ── 2.1 ─────────────────────────────────────────────────────
 \section{Teoría de Euler–Bernoulli}
 
-La teoría de Euler–Bernoulli establece una relación directa entre la carga aplicada, el momento flector y la deformación de la viga. La ecuación diferencial que gobierna la flexión está dada por:
+La teoría de Euler–Bernoulli establece una relación directa entre la carga aplicada, el momento flector y la deformación de la viga \cite{woods2015fluid}. La ecuación diferencial que gobierna la flexión está dada por:
 
 \begin{equation}
   \frac{d^{2}}{dx^{2}}\!\left[EI(x)\,\frac{d^{2}w(x)}{dx^{2}}\right] = q(x)
@@ -23,7 +42,7 @@ Esta última hipótesis —que las secciones transversales permanecen perpendicu
 % ── 2.2 ─────────────────────────────────────────────────────
 \section{Teoría de Timoshenko}
 
-La teoría de Timoshenko (1921) extiende el modelo de Euler–Bernoulli al incorporar la deformación por cortante y la inercia rotatoria de la sección transversal, relajando la hipótesis de que las secciones permanecen perpendiculares al eje neutro tras la flexión. En su lugar, se permite que la sección transversal rote un ángulo $\phi(x)$ independiente de la pendiente de la deflexión $dw/dx$, de modo que la diferencia entre ambas cantidades representa la distorsión angular por cortante.
+La teoría de Timoshenko (1921) \cite{Timoshenko1921} extiende el modelo de Euler–Bernoulli al incorporar la deformación por cortante y la inercia rotatoria de la sección transversal, relajando la hipótesis de que las secciones permanecen perpendiculares al eje neutro tras la flexión. En su lugar, se permite que la sección transversal rote un ángulo $\phi(x)$ independiente de la pendiente de la deflexión $dw/dx$, de modo que la diferencia entre ambas cantidades representa la distorsión angular por cortante.
 
 El comportamiento estático de la viga de Timoshenko queda descrito por el sistema de ecuaciones diferenciales acopladas:
 
@@ -55,7 +74,7 @@ Como se mencionó anteriormente, el momento de inercia depende exclusivamente de
   \label{eq:inercia}
 \end{equation}
 
-El material ubicado a mayor distancia del eje neutro contribuye de manera más significativa a la rigidez estructural. Esta característica es particularmente relevante en el diseño de estructuras huecas, donde se busca maximizar la eficiencia estructural concentrando el material en las regiones más alejadas del eje neutro.
+El material ubicado a mayor distancia del eje neutro contribuye de manera más significativa a la rigidez estructural \cite{Hibbeler2011}. Esta característica es particularmente relevante en el diseño de estructuras huecas, donde se busca maximizar la eficiencia estructural concentrando el material en las regiones más alejadas del eje neutro.
 
 % ── 2.4 ─────────────────────────────────────────────────────
 \section{Teorema de ejes paralelos}
@@ -82,7 +101,9 @@ La aplicación de un momento flector genera una distribución de esfuerzos norma
   \label{eq:flexion}
 \end{equation}
 
-donde $\sigma$ es el esfuerzo, $M$ el momento flector, $y$ la distancia al eje neutro e $I$ el momento de inercia. Los esfuerzos máximos se presentan en las fibras más alejadas del eje neutro.
+donde $\sigma$ es el esfuerzo, $M$ el momento flector, $y$ la distancia al eje neutro e $I$ el momento de inercia. Los esfuerzos máximos se presentan en las fibras más alejadas del eje neutro. \\
+La expresión anterior solamente es válida cuando la carga pase por el centroide de la sección transversal del elemento y la flexión ocurra en el plano del eje longitudinal del elemento y la carga, de otro modo, ocurrirá flexión y torsión \cite{Megson2012}.
+
 
 % ── 2.6 ─────────────────────────────────────────────────────
 \section{Sustentación aerodinámica}
@@ -94,7 +115,7 @@ La sustentación es la fuerza que permite a una aeronave contrarrestar su peso y
   \label{eq:sustentacion}
 \end{equation}
 
-donde $\rho$ es la densidad del aire, $V$ la velocidad del flujo relativo, $S$ el área alar y $C_{L}$ el coeficiente de sustentación. Esta expresión refleja que la sustentación depende cuadráticamente de la velocidad, lo cual implica que pequeñas variaciones en la velocidad de operación pueden producir cambios significativos en la fuerza generada.
+donde $\rho$ es la densidad del aire, $V$ la velocidad del flujo relativo, $S$ el área alar y $C_{L}$ el coeficiente de sustentación. Esta expresión refleja que la sustentación depende cuadráticamente de la velocidad, lo cual implica que pequeñas variaciones en la velocidad de operación pueden producir cambios significativos en la fuerza generada \cite{Anderson2010}.
 
 El ángulo de ataque, definido como el ángulo entre la cuerda del perfil alar y la dirección del flujo incidente, es uno de los parámetros más influyentes. Para valores pequeños y moderados existe una relación aproximadamente lineal entre el ángulo de ataque y el coeficiente de sustentación. Al alcanzar un ángulo crítico, el flujo sobre la superficie superior se separa, dando lugar a una pérdida abrupta de sustentación conocida como \textit{stall}.
 

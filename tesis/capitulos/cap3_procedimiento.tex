@@ -17,7 +17,7 @@ Como punto de partida se implementó un modelo de viga de Euler–Bernoulli bajo
 % ── 3.3 ─────────────────────────────────────────────────────
 \section{Validación mediante Análisis por Elemento Finito (FEA)}
 
-Para los casos de mayor complejidad —sección transversal variable, carga distribuida no uniforme y rigidez $EI(x)$ variable a lo largo de la envergadura— se recurrió a modelos de elemento finito como referencia de validación. La comparación entre los resultados del código y los obtenidos por FEA mostró un desempeño satisfactorio del modelo numérico, con errores dentro de márgenes aceptables para la etapa de diseño conceptual en la que se enmarca el proyecto.
+Para los casos de mayor complejidad —sección transversal variable, carga distribuida no uniforme y rigidez $EI(x)$ variable a lo largo de la envergadura— se recurrió al uso de métodos numéricos \cite{Chapra2010} y/o modelos de elemento finito para validación. La comparación entre los resultados del código desarrollado y los obtenidos por FEA mostró un desempeño satisfactorio del modelo numérico, con errores dentro de márgenes aceptables para la etapa de diseño conceptual en la que se enmarca el proyecto.
 
 % ── 3.4 ─────────────────────────────────────────────────────
 \section{Diseño de experimentos (Taguchi) para la validación experimental}
@@ -69,4 +69,4 @@ Con la infraestructura modular establecida, se incorporó un modelo de sección 
   \label{eq:inercia_total}
 \end{equation}
 
-La piel del perfil alar, cuya geometría se obtiene directamente del archivo de coordenadas del perfil, escala con la cuarta potencia de la cuerda local $s(x)$. Los larguerillos se modelan mediante \texttt{section\_inertia\_composite}, escalando también con $(s/s_0)^4$ para reflejar el cambio de cuerda. Las costillas se incorporan como incrementos localizados de rigidez mediante una función núcleo gaussiana normalizada, que concentra su aportación en la estación correspondiente sin perturbar el balance global de la distribución de $EI(x)$.
+La piel del perfil alar, cuya geometría se obtiene directamente del archivo de coordenadas del perfil, escala con la cuarta potencia de la cuerda local $s(x)$. Los larguerillos se modelan mediante \texttt{section\_inertia\_composite}, escalando también con $(s/s_0)^4$ para reflejar el cambio de cuerda. Las costillas se incorporan como incrementos localizados de rigidez mediante una función núcleo gaussiana normalizada, que concentra su aportación en la estación correspondiente sin perturbar el balance global de la distribución de $EI(x)$. Los códigos utilizados para la simulación se encuentran en \cite{Castaneda2026} y al final de esta tesis, en los apéndices I y II.
