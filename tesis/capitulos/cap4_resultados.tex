@@ -45,34 +45,27 @@ La solución obtenida mediante MATLAB es analítica, por lo que se toma como ref
 % ── Caso 1 ──────────────────────────────────────────────────
 \subsubsection{Caso 1: Carga constante}
 
-{\color{red} En este primer caso, la semi-ala se idealiza como una viga en voladizo de sección transversal cuadrada de \(1.5 \times 1.5\,\text{m}\) y 40 m de longitud (véase la figura \ref{fig:pieza1_drawing}). La carga total de \(400\,000\,\text{N}\) se aplica de manera uniforme a lo largo de toda la viga, lo que da lugar a una carga distribuida constante \(q(x) = 10\,000\,\text{N/m}\). El material empleado es aluminio 1060, cuyo módulo de elasticidad es \(E = 69\,\text{GPa}\).
+En este primer caso, la semi-ala se idealiza como una viga en voladizo de sección transversal cuadrada de \(1.5 \times 1.5\,\text{m}\) y 40 m de longitud (véase la figura \ref{fig:pieza1_drawing}). La carga total de \(400\,000\,\text{N}\) se aplica de manera uniforme a lo largo de toda la viga, lo que da lugar a una carga distribuida constante \(q(x) = 10\,000\,\text{N/m}\). El material empleado es aluminio 1060, cuyo módulo de elasticidad es \(E = 69\,\text{GPa}\).
 \begin{equation*}
             y(x) = -\frac{wL^4}{8EI} \qquad \Rightarrow \qquad y(40) = -\frac{(10000)(40)^4}{8(69\times10^9)(\frac{(1.5)^4}{12})} = 0.1099\,m
 \end{equation*}
-}
-{\color{blue} Javier, creo que tiene un error con las dimensiones, pues sus resultados los muestra en mm, deben ser metros.}
 
-{\color{red} La figura \ref{Caso1_Matlab} presenta los resultados calculados mediante MATLAB. En la parte superior izquierda se muestra la distribución de la carga, mientras que a su derecha se representa el diagrama de fuerza cortante. En la fila central, la gráfica izquierda corresponde al momento flector y la derecha a la curvatura de la viga. Finalmente, en la última fila, se muestran, de izquierda a derecha, la pendiente y el desplazamiento (deflexión) de la viga, respectivamente. Los resultados también se compararon con los entregados por el software MDSolids \cite{Philpot2000}. \\
-La figura \ref{Caso1_Solid} presenta los desplazamientos transversales de la viga sometida a carga constante uniformemente distribuida, calculados mediante el software \textit{SolidWorks}. \\
-Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso1_Matlab} presenta los resultados calculados mediante MATLAB. En la parte superior izquierda se muestra la distribución de la carga, mientras que a su derecha se representa el diagrama de fuerza cortante. En la fila central, la gráfica izquierda corresponde al momento flector y la derecha a la curvatura de la viga. Finalmente, en la última fila, se muestran, de izquierda a derecha, la pendiente y el desplazamiento (deflexión) de la viga, respectivamente. Los resultados también se compararon con los entregados por el software MDSolids \cite{Philpot2000}. \\
+La figura \ref{Caso1_Solid} presenta los desplazamientos transversales de la viga sometida a carga constante uniformemente distribuida, calculados mediante el software \textit{SolidWorks}. Al estimar el error en el extremo libre, se encuentra que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|-0.1099+0.11|}{|-0.1099|}\times 100\% = 0.091\%
 \end{equation*}
 
-}
-
-{\color{blue} Javier, también revise los resultados de los porcentajes.}
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCmat.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CCmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso1_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CCsolid.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CCsolid.png}
     \caption{Distribución de deflexión mediante FEA para carga constante.}
     \label{Caso1_Solid}
 \end{figure}
@@ -82,12 +75,15 @@ Al estimar el error en el extremo libre, se encuentra que este es
 % ── Caso 2 ──────────────────────────────────────────────────
 \subsubsection{Caso 2: Carga no lineal}
 
-{\color{red} En este segundo caso se conserva la misma viga en voladizo de sección cuadrada constante de \(1.5 \times 1.5\,\text{m}\) y 40 m de longitud descrita en el Caso 1 (véase la figura \ref{fig:pieza1_drawing}), pero se sustituye la carga constante por una carga distribuida no lineal \(q(x) = 25x^{2} - 1000x\,\text{N/m}\), que se anula en ambos extremos de la viga y alcanza su magnitud máxima (\(10\,000\,\text{N/m}\)) a la mitad de la envergadura, emulando de forma simplificada una distribución de sustentación de tipo parabólico. El material empleado es nuevamente aluminio 1060, con \(E = 69\,\text{GPa}\).
+En este segundo caso se conserva la misma viga en voladizo de sección cuadrada constante de \(1.5 \times 1.5\,\text{m}\) y 40 m de longitud descrita en el Caso 1 (véase la figura \ref{fig:pieza1_drawing}), pero se sustituye la carga constante por una carga distribuida no lineal \(q(x) = 25x^{2} - 1000x\,\text{N/m}\), que se anula en ambos extremos de la viga y alcanza su magnitud máxima (\(10\,000\,\text{N/m}\)) a la mitad de la envergadura, emulando de forma simplificada una distribución de sustentación de tipo parabólico. El material empleado es nuevamente aluminio 1060, con \(E = 69\,\text{GPa}\).
 
 Dado que la sección transversal permanece constante, la deflexión en el extremo libre puede obtenerse de forma cerrada mediante integración directa de la ecuación de Euler--Bernoulli con \(q(x) = ax^{2}+bx\) (\(a=25\), \(b=-1000\)) y las condiciones de frontera de empotramiento en la raíz y extremo libre en la punta:
 
 \begin{equation*}
-y(L) = \frac{1}{EI}\left[\frac{13\,a\,L^{6}}{180} + \frac{11\,b\,L^{5}}{120}\right] \qquad \Rightarrow \qquad y(40) = \frac{1}{(69\times10^{9})\left(\frac{(1.5)^4}{12}\right)}\left[\frac{13(25)(40)^{6}}{180} + \frac{11(-1000)(40)^{5}}{120}\right] = 0.0684\,m
+y(L) = \frac{1}{EI}\left[\frac{13\,a\,L^{6}}{180} + \frac{11\,b\,L^{5}}{120}\right] 
+\end{equation*}
+\begin{equation*}
+y(40) = \frac{1}{(69\times10^{9})\left(\frac{(1.5)^4}{12}\right)}\left[\frac{13(25)(40)^{6}}{180} + \frac{11(-1000)(40)^{5}}{120}\right] = 0.0684\,m
 \end{equation*}
 
 La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1 (carga, cortante, momento, curvatura, pendiente y deflexión). La figura \ref{Caso2_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
@@ -95,17 +91,16 @@ La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB,
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.0684 - 0.068506|}{|0.0684|}\times 100\% = 0.1535\%
 \end{equation*}
-}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_CVmat.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CVmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga variable.}
     \label{Caso2_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_CVsolid.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CVsolid.png}
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
     \label{Caso2_Solid}
 \end{figure}
@@ -125,24 +120,23 @@ La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB,
 % ── Caso 3 ──────────────────────────────────────────────────
 \subsubsection{Caso 3: Carga constante}
 
-{\color{red} En este caso la semi-ala se idealiza como una viga en voladizo de sección rectangular con ahusamiento (taper) a lo largo de la envergadura, de acuerdo con la geometría mostrada en la figura \ref{fig:pieza2_drawing}, sometida a la misma carga constante \(q(x) = 10\,000\,\text{N/m}\) empleada en el Caso 1. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). A diferencia de los Casos 1 y 2, en este caso el segundo momento de área \(I(x)\) varía a lo largo de la envergadura debido al ahusamiento de la sección, por lo que la ecuación de Euler--Bernoulli \(\dfrac{d^{2}}{dx^{2}}\!\left[EI(x)\,\dfrac{d^{2}w(x)}{dx^{2}}\right] = q(x)\) no admite una solución cerrada sencilla; en su lugar, la deflexión se obtiene resolviendo la ecuación de forma numérica mediante la implementación en MATLAB descrita en la Sección 4.1, empleando la distribución de \(I(x)\) calculada con \texttt{section\_inertia} en cada estación a lo largo del ala.
+En este caso la semi-ala se idealiza como una viga en voladizo de sección rectangular con ahusamiento (taper) a lo largo de la envergadura, de acuerdo con la geometría mostrada en la figura \ref{fig:pieza2_drawing}, sometida a la misma carga constante \(q(x) = 10\,000\,\text{N/m}\) empleada en el Caso 1. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). A diferencia de los Casos 1 y 2, en este caso el segundo momento de área \(I(x)\) varía a lo largo de la envergadura debido al ahusamiento de la sección, por lo que la ecuación de Euler--Bernoulli \(\dfrac{d^{2}}{dx^{2}}\!\left[EI(x)\,\dfrac{d^{2}w(x)}{dx^{2}}\right] = q(x)\) no admite una solución cerrada sencilla; en su lugar, la deflexión se obtiene resolviendo la ecuación de forma numérica mediante la implementación en MATLAB descrita en la Sección 4.1, empleando la distribución de \(I(x)\) calculada con \texttt{section\_inertia} en cada estación a lo largo del ala.
 
 La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso3_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.186305 - 0.186817|}{|0.186305|}\times 100\% = 0.2748\%
 \end{equation*}
-}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/SQ_VCmat.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_VCmat.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso3_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_VCm.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_VCm.png}
     \caption{Distribución de deflexión mediante FEA para viga con taper y carga constante.}
     \label{Caso3_Solid}
 \end{figure}
@@ -152,14 +146,13 @@ La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB,
 % ── Caso 4 ──────────────────────────────────────────────────
 \subsubsection{Caso 4: Carga no lineal}
 
-{\color{red} En este caso se conserva la misma viga con sección con ahusamiento (taper) del Caso 3 (figura \ref{fig:pieza2_drawing}), pero se sustituye la carga constante por la carga distribuida no lineal \(q(x) = 25x^{2} - 1000x\,\text{N/m}\) empleada en el Caso 2. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). Al combinarse la variación espacial de \(I(x)\) propia del ahusamiento con la variación de la carga a lo largo de la envergadura, este es el caso más exigente para el modelo dentro de la Pieza 2, por lo que, al igual que en el Caso 3, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
+En este caso se conserva la misma viga con sección con ahusamiento (taper) del Caso 3 (figura \ref{fig:pieza2_drawing}), pero se sustituye la carga constante por la carga distribuida no lineal \(q(x) = 25x^{2} - 1000x\,\text{N/m}\) empleada en el Caso 2. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). Al combinarse la variación espacial de \(I(x)\) propia del ahusamiento con la variación de la carga a lo largo de la envergadura, este es el caso más exigente para el modelo dentro de la Pieza 2, por lo que, al igual que en el Caso 3, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
 
 La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso4_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.10952 - 0.109847|}{|0.10952|}\times 100\% = 0.2985\%
 \end{equation*}
-}
 
 \begin{figure}[H]
     \centering
@@ -189,38 +182,37 @@ La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB,
 % ── Caso 5 ──────────────────────────────────────────────────
 \subsubsection{Caso 5: Carga constante}
 
-{\color{red} En este caso la semi-ala se idealiza como una viga en voladizo con perfil aerodinámico NACA 0012 sólido, de 0.16 m de cuerda extruido 0.22 m de envergadura (véase la figura \ref{fig:pieza3_drawing}), sometida a una carga distribuida constante \(q(x) = 20\,\text{N/m}\). El material empleado es PA612-CF15, cuyo módulo de elasticidad es \(E = 5.16\,\text{GPa}\). A diferencia de las Piezas 1 y 2, la sección transversal de esta pieza corresponde al contorno curvo del perfil NACA 0012, por lo que el segundo momento de área \(I\) se obtiene mediante discretización numérica del perfil con \texttt{section\_inertia}, y la deflexión se calcula resolviendo la ecuación de Euler--Bernoulli con la implementación en MATLAB descrita en la Sección 4.1.
+En este caso la semi-ala se idealiza como una viga en voladizo con perfil aerodinámico NACA 0012 totalmente sólido, de 0.16 m de cuerda extruido 0.22 m de envergadura (véase la figura \ref{fig:pieza3_drawing}), sometida a una carga distribuida constante \(q(x) = 20\,\text{N/m}\). El material empleado es PA612-CF15, cuyo módulo de elasticidad es \(E = 5.16\,\text{GPa}\). A diferencia de las Piezas 1 y 2, la sección transversal de esta pieza corresponde al contorno curvo del perfil NACA 0012, por lo que el segundo momento de área \(I\) se obtiene mediante discretización numérica del perfil con \texttt{section\_inertia}, y la deflexión se calcula resolviendo la ecuación de Euler--Bernoulli con la implementación en MATLAB descrita en la Sección 4.1.
 
 La figura \ref{Caso5_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso5_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.0248 - 0.0268|}{|0.0248|}\times 100\% = 8.14\%
 \end{equation*}
-}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{NACA_Cmatlab.png}
+    \includegraphics[width=1.0\textwidth]{NACA_Cmatlab.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso5_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{NACA_Csolid.png}
+    \includegraphics[width=1.0\textwidth]{NACA_Csolid.png}
     \caption{Distribución de deflexión mediante FEA para carga constante.}
     \label{Caso5_Solid}
 \end{figure}
 
-\textbf{Análisis:} El error relativo es notablemente mayor que en los casos rectangulares (Piezas 1 y 2), atribuible a la discretización del perfil curvo en el cálculo de la inercia de sección.
+\textbf{Análisis:} El error relativo es notablemente mayor que en los casos rectangulares (Piezas 1 y 2), atribuible a la discretización del perfil curvo en el cálculo de la inercia de la sección.
 
 % ── Caso 6 ──────────────────────────────────────────────────
 \subsubsection{Caso 6: Carga no lineal}
 
-{\color{black}
+{\color{blue}
 \textbf{Pendiente:} resultados del Caso 6 (NACA 0012 sólido, carga no lineal) por completar.
 }
 
-{\color{red} En este caso se conserva el mismo perfil NACA 0012 sólido del Caso 5 (figura \ref{fig:pieza3_drawing}), pero sometido a una carga distribuida no lineal \(q(x) = \text{XXXXX}\,\text{N/m}\), con el mismo material PA612-CF15 (\(E = 5.16\,\text{GPa}\)). Al igual que en el Caso 5, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1, a partir de la inercia de sección discretizada del perfil curvo.
+{\color{red} En este caso se conserva el mismo perfil NACA 0012 sólido del Caso 5, pero sometido a una carga distribuida no lineal \(q(x) = \text{XXXXX}\,\text{N/m}\), con el mismo material PA612-CF15 (\(E = 5.16\,\text{GPa}\)). Al igual que en el Caso 5, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1, a partir de la inercia de sección discretizada del perfil curvo.
 
 La figura \ref{Caso6_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso6_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
 
@@ -231,18 +223,19 @@ La figura \ref{Caso6_Matlab} presenta los resultados calculados mediante MATLAB,
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
     \caption{Distribución de deflexión mediante Matlab para carga no lineal.}
     \label{Caso6_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
     \label{Caso6_Solid}
 \end{figure}
 
-\textbf{Análisis:} {\color{black}Pendiente.}
+{\color{blue} \textbf{Análisis:} Pendiente.
+}
 
 % ── Pieza 4 ───────────────────────────────────────────────────
 \subsection{Pieza 4: Perfil NACA 0012 estructural (costillares y largueros)}
