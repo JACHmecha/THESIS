@@ -6,7 +6,7 @@
 \chapter{Códigos Fuente de la Herramienta de Análisis Estructural}
 \markboth{ANEXO A. CÓDIGOS FUENTE}{}
 
-Este anexo contiene el código fuente completo de las funciones modulares que conforman la herramienta de análisis estructural desarrollada en MATLAB. Cada función se presenta con su descripción de entradas, salidas y lógica de implementación. Los archivos están organizados en el orden en que son invocados desde el script principal \texttt{MAIN.m} \cite{Castaneda2026}. Asimismo, los métodos numéricos utilizados en algunas de las funciones programadas en estas pueden ser consultados en \cite{Chapra2010}.
+Este anexo contiene el código fuente completo de las funciones modulares que conforman la herramienta de análisis estructural desarrollada en MATLAB. Cada función se presenta con su descripción de entradas, salidas y lógica de implementación. Los archivos están organizados en el orden en que son invocados desde el script principal \texttt{MAIN.m} \cite{Castaneda2026}. Asimismo, los métodos numéricos utilizados en algunas de las funciones programadas en estas pueden ser consultados en \cite{Chapra2010}. Se incluye además, en la Sección~\ref{sec:anexo_medir_deflexion}, el código fuente en Python de la herramienta de medición fotogramétrica empleada en la validación experimental descrita en la Sección~4.4.
 
 % ── A.1 ──────────────────────────────────────────────────────
 \section{Script principal: \texttt{MAIN.m}}
@@ -314,4 +314,501 @@ function Beamplot(res)
     sgtitle('Resultados – Herramienta de análisis estructural de semi-ala', ...
             'FontWeight', 'bold');
 end
+\end{verbatim}
+
+% ── A.6 ──────────────────────────────────────────────────────
+\section{Herramienta de medición fotogramétrica: \texttt{medir\_deflexion.py}}
+\label{sec:anexo_medir_deflexion}
+
+A diferencia de las funciones anteriores (herramienta de análisis estructural en MATLAB), este script en Python corresponde a la herramienta de \textbf{medición experimental} empleada para cuantificar la deflexión de la punta del prototipo físico a partir de video, conforme a la metodología descrita en la Sección~4.4. Procesa uno o varios videos por lote, permite calibración de escala, selección de región de interés (ROI) y umbral de segmentación por interacción manual del operador, realiza seguimiento cuadro-a-cuadro de la punta libre mediante vecino más cercano, y exporta tanto el registro temporal completo de cada ensayo como un resumen comparativo consolidado.
+
+\textbf{Entradas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item \texttt{VIDEO\_PATHS} — Lista de rutas a los archivos de video a procesar.
+    \item Parámetros de configuración (umbral inicial, ventana de estado estacionario, modo de procesamiento rápido, etc.), documentados como comentarios en el bloque \texttt{CONFIG} del script.
+\end{itemize}
+\textbf{Salidas:}
+\begin{itemize}[leftmargin=1.5cm]
+    \item Por video: registro temporal (\texttt{*\_deflexion.csv}), gráfica de deflexión vs.\ tiempo (\texttt{*\_grafica.png}) y overlay de validación visual del esqueleto detectado (\texttt{*\_overlay.png}).
+    \item \texttt{resumen\_comparativo.csv} — Media, mediana y desviación estándar de la deflexión de estado estacionario para cada video procesado en el lote.
+\end{itemize}
+
+\begin{verbatim}
+"""
+Medicion de deflexion en punta de viga en voladizo a partir de video.
+Procesa VARIOS videos en un solo run (uno por ensayo) y consolida los
+resultados en un unico CSV resumen para comparar entre ellos.
+
+Requiere: opencv-python, scikit-image, numpy, matplotlib
+
+Instalar con:
+    pip install opencv-python scikit-image numpy matplotlib
+
+Uso:
+    1. Ajusta VIDEO_PATHS (lista) y FREE_END_SIDE en CONFIG.
+    2. Ejecuta el script. Por CADA video en la lista se abriran EN ORDEN:
+        a) Ventana de ESCALA: click en 2 puntos de distancia real conocida,
+           luego 'q'. Se te pedira la distancia en mm por consola.
+        b) Ventana de ROI: click esquina superior-izquierda y luego
+           inferior-derecha de un rectangulo que cubra la viga Y todo el
+           rango de deflexion esperado. Luego 'q'.
+        c) Ventana de UMBRAL: ajusta con flechas ARRIBA/ABAJO (o '+'/'-')
+           hasta que SOLO la viga aparezca en blanco. Confirma con 'q'.
+        d) Ventana de SELECCION MANUAL DE PUNTA: click sobre el extremo
+           libre real de la viga (evita enganchar la canastilla/gancho).
+    3. Por cada video se generan (en OUTPUT_DIR, con el nombre del video
+       como prefijo):
+        - <nombre>_deflexion.csv
+        - <nombre>_grafica.png
+        - <nombre>_overlay.png
+    4. Al terminar TODOS los videos, se genera un unico archivo:
+        - resumen_comparativo.csv
+       con una fila por video: nombre, deflexion maxima (mm), escala
+       usada, umbral usado, y el ROI seleccionado.
+"""
+
+import cv2
+import numpy as np
+import csv
+import os
+from skimage.morphology import skeletonize
+
+# ============================== CONFIG ==================================
+VIDEO_PATHS = [
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/5050.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/50100.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/50200.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/10050.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/100100.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/100200.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/20050.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/200100.mp4",
+    "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/200200.mp4",
+    # <-- agrega aqui las rutas de tus 9 videos, una por linea, separadas por coma
+]
+
+FREE_END_SIDE = "right"              # "right" o "left": lado del extremo LIBRE de la viga en la imagen
+FRAME_SKIP = 1                        # procesa 1 de cada N cuadros -- solo aplica en MODO_RAPIDO=False
+STEADY_STATE_FRACTION = 1.0           # fraccion final de los cuadros procesados a promediar (1.0 = todos)
+
+MODO_RAPIDO = True                    # True: solo procesa baseline + ventana final (mucho mas rapido)
+VENTANA_FINAL_SEGUNDOS = 2.0          # cuantos segundos ANTES de la zona excluida promediar
+EXCLUIR_ULTIMO_SEGUNDOS = 3.0         # descarta este tramo final del video (ej. pulso al detener grabacion)
+
+MIN_BLOB_AREA = 200                   # area minima (px) para descartar ruido al binarizar
+UMBRAL_GRIS_INICIAL = 80              # punto de partida para el ajuste interactivo de umbral (0-255)
+
+OUTPUT_DIR = "resultados_deflexion"   # carpeta donde se guardan todas las salidas
+RESUMEN_CSV = "resumen_comparativo.csv"
+
+MANUAL_TIP_SELECTION = True           # True: elige manualmente el punto de extremo libre a medir
+MAX_DISPLAY_SIZE = 1000  # ancho/alto maximo de ventana en pantalla (px) para clicks y preview
+# ==========================================================================
+
+
+
+
+# --------- Utilidad compartida: pedir N clicks sobre un frame escalado ---------
+def _pedir_clicks(frame, titulo, n_puntos, color=(0, 0, 255)):
+    """Muestra 'frame' escalado a pantalla, recoge n_puntos clicks, y devuelve
+    esos puntos ya convertidos a coordenadas del frame ORIGINAL (sin escalar)."""
+    h, w = frame.shape[:2]
+    factor = min(MAX_DISPLAY_SIZE / w, MAX_DISPLAY_SIZE / h, 1.0)
+    disp_w, disp_h = int(w * factor), int(h * factor)
+    clone = cv2.resize(frame, (disp_w, disp_h), interpolation=cv2.INTER_AREA) if factor < 1.0 else frame.copy()
+
+    puntos = []
+
+    def _cb(event, x, y, flags, param):
+        if event == cv2.EVENT_LBUTTONDOWN and len(puntos) < n_puntos:
+            puntos.append((x, y))
+            print(f"  Punto {len(puntos)}/{n_puntos} registrado (imagen mostrada): ({x}, {y})")
+
+    cv2.namedWindow(titulo)
+    cv2.setMouseCallback(titulo, _cb)
+
+    while True:
+        display = clone.copy()
+        for pt in puntos:
+            cv2.circle(display, pt, 5, color, -1)
+        if len(puntos) == 2:
+            cv2.line(display, puntos[0], puntos[1], (0, 255, 0), 2)
+        cv2.imshow(titulo, display)
+        key = cv2.waitKey(20) & 0xFF
+        if len(puntos) == n_puntos and key == ord('q'):
+            break
+
+    cv2.destroyAllWindows()
+
+    # convertir de vuelta a coordenadas del frame original
+    return [(px / factor, py / factor) for (px, py) in puntos]
+
+
+# --------- Paso 1: calibracion de escala con 2 clicks ---------
+def calibrar_escala(frame):
+    p1, p2 = _pedir_clicks(
+        frame,
+        "ESCALA - click en 2 puntos de distancia real conocida, luego 'q'",
+        2,
+    )
+    dist_px = np.hypot(p2[0] - p1[0], p2[1] - p1[1])  # en pixeles REALES del video
+    dist_mm = float(220)
+    escala = dist_mm / dist_px  # mm por pixel (resolucion original)
+    print(f"Escala calculada: {escala:.5f} mm/px")
+    return escala
+
+
+# --------- Paso 2: ROI manual (reemplaza la deteccion automatica) ---------
+def seleccionar_roi_manual(frame):
+    """El usuario dibuja el rectangulo (2 clicks: esquina sup-izq e inf-der)
+    que debe cubrir la viga completa Y el rango de deflexion esperado. Esto
+    es mucho mas confiable que auto-detectar el ROI con la segmentacion,
+    sobre todo con fondos no controlados (paredes, manos, cables, etc)."""
+    print("\nSelecciona el ROI: primer click = esquina SUPERIOR-IZQUIERDA, "
+          "segundo click = esquina INFERIOR-DERECHA.")
+    print("Dale margen generoso en la direccion en que se deflecta la punta.")
+    p1, p2 = _pedir_clicks(frame, "ROI - esquina sup-izq, luego inf-der, luego 'q'", 2, color=(255, 0, 0))
+
+    x0, x1 = sorted([p1[0], p2[0]])
+    y0, y1 = sorted([p1[1], p2[1]])
+    H, W = frame.shape[:2]
+    x0, y0 = max(0, int(x0)), max(0, int(y0))
+    x1, y1 = min(W, int(x1)), min(H, int(y1))
+    return (x0, y0, x1, y1)
+
+
+# --------- Paso 3: ajuste interactivo del umbral de gris ---------
+def ajustar_umbral(frame, roi):
+    """Muestra en vivo la mascara binaria dentro del ROI para que el usuario
+    ajuste el umbral con las flechas hasta que SOLO la viga quede en blanco."""
+    x0, y0, x1, y1 = roi
+    sub = frame[y0:y1, x0:x1]
+    gray = cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY)
+
+    umbral = UMBRAL_GRIS_INICIAL
+    titulo = "UMBRAL - flechas ARRIBA/ABAJO para ajustar, 'q' para confirmar"
+    cv2.namedWindow(titulo)
+
+    print("\nAjustando umbral: sube/baja con las flechas (o '+'/'-') hasta que "
+          "SOLO la viga aparezca en blanco. Confirma con 'q'.")
+
+    while True:
+        _, binaria = cv2.threshold(gray, umbral, 255, cv2.THRESH_BINARY_INV)
+        preview = cv2.cvtColor(binaria, cv2.COLOR_GRAY2BGR)
+        cv2.putText(preview, f"umbral = {umbral}", (10, 25),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+        cv2.imshow(titulo, preview)
+        key = cv2.waitKey(30) & 0xFF
+
+        if key == ord('q'):
+            break
+        elif key in (ord('+'), ord('='), 82, 0):  # flecha arriba (codigo varia por SO)
+            umbral = min(255, umbral + 2)
+        elif key in (ord('-'), ord('_'), 84, 1):  # flecha abajo
+            umbral = max(0, umbral - 2)
+
+    cv2.destroyAllWindows()
+    print(f"Umbral de gris confirmado: {umbral}")
+    return umbral
+
+
+# --------- Paso 4: segmentacion + esqueleto + punto de punta ---------
+def _segmentar(gray_roi, umbral):
+    """Umbral FIJO (no adaptativo) + limpieza de blobs. Devuelve mask o None."""
+    _, binaria = cv2.threshold(gray_roi, umbral, 255, cv2.THRESH_BINARY_INV)
+    n_labels, labels, stats, _ = cv2.connectedComponentsWithStats(binaria, connectivity=8)
+    if n_labels <= 1:
+        return None
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    idx_mayor = np.argmax(areas) + 1
+    if areas[idx_mayor - 1] < MIN_BLOB_AREA:
+        return None
+    return (labels == idx_mayor).astype(np.uint8)
+
+
+def seleccionar_punta_manual(frame, roi, esqueleto_local):
+    """Muestra el overlay del ROI con el esqueleto de la viga y permite al
+    usuario elegir manualmente el punto del extremo libre que se usara para
+    medir la deflexion."""
+    x0, y0, x1, y1 = roi
+    overlay = frame[y0:y1, x0:x1].copy()
+    overlay[esqueleto_local] = [0, 0, 255]
+
+    print("\nSelecciona con un click el punto del extremo libre de la viga que se debe usar para medir la deflexion.")
+    puntos = _pedir_clicks(overlay,
+                           "SELECCION MANUAL DE PUNTO - click sobre el extremo libre, luego 'q'",
+                           1,
+                           color=(0, 255, 0))
+    x_sel, y_sel = puntos[0]
+    return int(x_sel), int(y_sel)
+
+
+def extraer_punta(frame, roi, umbral, free_end_side=FREE_END_SIDE, tip_reference_local=None):
+    """roi = (x0, y0, x1, y1) en coordenadas del frame completo. Devuelve:
+    - punta en coordenadas GLOBALES del frame completo
+    - esqueleto local (coordenadas dentro del ROI, para overlay)
+    - punta en coordenadas LOCALES del ROI (para encadenar el tracking
+      cuadro-a-cuadro sin tener que recalcular el offset en el llamador)."""
+    x0, y0, x1, y1 = roi
+    sub = frame[y0:y1, x0:x1]
+    gray = cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY)
+
+    mask = _segmentar(gray, umbral)
+    if mask is None:
+        return None, None, None
+
+    esqueleto_local = skeletonize(mask.astype(bool))
+    ys, xs = np.where(esqueleto_local)
+    if len(xs) == 0:
+        return None, None, None
+
+    if tip_reference_local is not None:
+        x_ref, y_ref = tip_reference_local
+        dist2 = (xs - x_ref) ** 2 + (ys - y_ref) ** 2
+        idx_punta = np.argmin(dist2)
+    elif free_end_side == "right":
+        idx_punta = np.argmax(xs)
+    else:
+        idx_punta = np.argmin(xs)
+
+    punta_x_local, punta_y_local = xs[idx_punta], ys[idx_punta]
+
+    ancho_local = sub.shape[1]
+    MARGEN_ALERTA_PX = 5
+    if free_end_side == "right" and punta_x_local >= ancho_local - MARGEN_ALERTA_PX:
+        print("ADVERTENCIA: la punta detectada esta pegada al borde DERECHO del ROI. "
+              "Vuelve a correr y dibuja el ROI mas ancho hacia la derecha.")
+    elif free_end_side == "left" and punta_x_local <= MARGEN_ALERTA_PX:
+        print("ADVERTENCIA: la punta detectada esta pegada al borde IZQUIERDO del ROI. "
+              "Vuelve a correr y dibuja el ROI mas ancho hacia la izquierda.")
+
+    punta_x = punta_x_local + x0
+    punta_y = punta_y_local + y0
+    return (punta_x, punta_y), esqueleto_local, (int(punta_x_local), int(punta_y_local))
+
+
+# --------- Paso 5: procesar video completo ---------
+def procesar_video(video_path):
+    cap = cv2.VideoCapture(video_path)
+    if not cap.isOpened():
+        raise FileNotFoundError(f"No se pudo abrir el video: {video_path}")
+
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    print(f"Video: fps={fps:.2f}, frames totales reportados={total_frames}")
+
+    ret, primer_frame = cap.read()
+    if not ret:
+        raise RuntimeError("No se pudo leer el primer cuadro del video.")
+
+    escala = calibrar_escala(primer_frame)
+    roi = seleccionar_roi_manual(primer_frame)
+    print(f"ROI seleccionado (x0,y0,x1,y1): {roi} -> tamano: {roi[2]-roi[0]}x{roi[3]-roi[1]} px")
+    umbral = ajustar_umbral(primer_frame, roi)
+
+    punta_baseline, esqueleto_baseline, _ = extraer_punta(primer_frame, roi, umbral)
+    if punta_baseline is None:
+        raise RuntimeError("No se detecto la viga en el primer cuadro con ese umbral/ROI.")
+
+    # tip_actual_local es la referencia de tracking que se ACTUALIZA cuadro a
+    # cuadro (no se queda fija en el baseline). Esto evita que, en deflexiones
+    # grandes, un punto espurio cercano a la posicion ORIGINAL (sin carga)
+    # termine ganandole a la punta real ya desplazada.
+    tip_actual_local = None
+    if MANUAL_TIP_SELECTION:
+        tip_actual_local = seleccionar_punta_manual(primer_frame, roi, esqueleto_baseline)
+        punta_baseline, _, tip_actual_local = extraer_punta(
+            primer_frame, roi, umbral, tip_reference_local=tip_actual_local
+        )
+        if punta_baseline is None:
+            raise RuntimeError("No se pudo determinar la punta manual seleccionada en el primer cuadro.")
+
+    baseline_y = punta_baseline[1]
+
+    resultados = []
+    ultimo_frame = primer_frame
+    ultimo_esqueleto = None
+
+    if MODO_RAPIDO and total_frames > 0:
+        frames_excluidos_final = int(EXCLUIR_ULTIMO_SEGUNDOS * fps)
+        idx_fin_valido = max(0, total_frames - frames_excluidos_final)  # ya NO se usa nada despues de esto
+
+        tail_frames_deseados = int(VENTANA_FINAL_SEGUNDOS * fps)
+        margen_seguridad = int(0.5 * fps)
+        idx_inicio = max(0, idx_fin_valido - tail_frames_deseados - margen_seguridad)
+
+        cap.set(cv2.CAP_PROP_POS_FRAMES, idx_inicio)
+        print(f"Modo rapido: saltando al cuadro {idx_inicio} de {total_frames} "
+              f"(ventana util hasta el cuadro {idx_fin_valido}, excluyendo los ultimos "
+              f"{EXCLUIR_ULTIMO_SEGUNDOS:.1f}s por posible pulso al detener la grabacion)")
+        print("Nota: el primer cuadro procesado tras el salto usa como referencia la punta "
+              "del cuadro BASE (sin carga) -- es el unico punto de la ventana con riesgo de "
+              "enganche espurio. De ahi en adelante, cada cuadro usa como referencia el cuadro "
+              "INMEDIATO ANTERIOR (tracking cuadro-a-cuadro), mucho mas seguro.")
+
+        frame_idx = idx_inicio
+        frame_anterior_hash = None
+        duplicados_consecutivos = 0
+        max_duplicados_consecutivos = 0
+        while frame_idx < idx_fin_valido:
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            # Diagnostico: detectar si cv2 esta devolviendo el mismo cuadro repetido
+            # (puede pasar si el seek cayo mal y no logra avanzar entre keyframes)
+            hash_actual = cv2.cvtColor(cv2.resize(frame, (32, 32)), cv2.COLOR_BGR2GRAY).tobytes()
+            if hash_actual == frame_anterior_hash:
+                duplicados_consecutivos += 1
+                max_duplicados_consecutivos = max(max_duplicados_consecutivos, duplicados_consecutivos)
+            else:
+                duplicados_consecutivos = 0
+            frame_anterior_hash = hash_actual
+
+            punta, esqueleto, punta_local = extraer_punta(
+                frame, roi, umbral, tip_reference_local=tip_actual_local
+            )
+            if punta is not None:
+                deflexion_mm = (punta[1] - baseline_y) * escala
+                tiempo_s = frame_idx / fps
+                resultados.append((frame_idx, tiempo_s, punta[0], punta[1], deflexion_mm))
+                ultimo_frame = frame
+                ultimo_esqueleto = esqueleto
+                if MANUAL_TIP_SELECTION:
+                    tip_actual_local = punta_local  # <-- encadena al cuadro recien procesado
+            frame_idx += 1
+
+        if max_duplicados_consecutivos > 3:
+            print(f"ADVERTENCIA: se detectaron {max_duplicados_consecutivos} cuadros IDENTICOS "
+                  f"consecutivos en la ventana final. El seek probablemente fallo para este video "
+                  f"(std=0 no es una medicion real). Prueba con MODO_RAPIDO=False para este video.")
+
+        min_frame_valido = idx_fin_valido - tail_frames_deseados
+        resultados = [r for r in resultados if r[0] >= min_frame_valido]
+
+        if not resultados:
+            raise RuntimeError(
+                "No se detecto la viga en la ventana final. Prueba aumentar "
+                "VENTANA_FINAL_SEGUNDOS, o revisa ROI/umbral."
+            )
+    else:
+        if MODO_RAPIDO and total_frames <= 0:
+            print("Aviso: no se pudo leer el conteo de frames del video; usando modo completo.")
+
+        frame_idx = 0
+        cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+            if frame_idx % FRAME_SKIP == 0:
+                punta, esqueleto, punta_local = extraer_punta(
+                    frame, roi, umbral, tip_reference_local=tip_actual_local
+                )
+                if punta is not None:
+                    deflexion_mm = (punta[1] - baseline_y) * escala
+                    tiempo_s = frame_idx / fps
+                    resultados.append((frame_idx, tiempo_s, punta[0], punta[1], deflexion_mm))
+                    ultimo_frame = frame
+                    ultimo_esqueleto = esqueleto
+                    if MANUAL_TIP_SELECTION:
+                        tip_actual_local = punta_local  # <-- encadena tambien en modo completo
+            frame_idx += 1
+    cap.release()
+    return resultados, ultimo_frame, ultimo_esqueleto, roi, escala, umbral
+
+
+# --------- Paso 6: guardar resultados ---------
+def guardar_csv(resultados, path):
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["frame", "tiempo_s", "punta_x_px", "punta_y_px", "deflexion_mm"])
+        writer.writerows(resultados)
+    print(f"CSV guardado en: {path}")
+
+
+def graficar(resultados, path):
+    import matplotlib.pyplot as plt
+
+    tiempos = [r[1] for r in resultados]
+    deflexiones = [r[4] for r in resultados]
+
+    n_steady = max(1, int(len(resultados) * STEADY_STATE_FRACTION))
+    ventana = deflexiones[-n_steady:]
+    deflexion_estacionaria = np.mean(ventana)
+    mediana_estacionaria = np.median(ventana)
+    std_estacionaria = np.std(ventana)
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(tiempos, deflexiones, label="Deflexion medida")
+    plt.axhline(deflexion_estacionaria, color="red", linestyle="--",
+                label=f"Estado estacionario: {deflexion_estacionaria:.3f} mm (std={std_estacionaria:.3f})")
+    plt.xlabel("Tiempo (s)")
+    plt.ylabel("Deflexion en la punta (mm)")
+    plt.title("Deflexion de la punta de la viga vs tiempo")
+    plt.legend()
+    plt.grid(True)
+    plt.savefig(path, dpi=150)
+    plt.close()
+    print(f"Grafica guardada en: {path}")
+    print(f">>> Deflexion (media): {deflexion_estacionaria:.4f} mm  |  "
+          f"(mediana): {mediana_estacionaria:.4f} mm  |  std: {std_estacionaria:.4f} mm")
+    if std_estacionaria > 0.5:
+        print(f"    ADVERTENCIA: std alta ({std_estacionaria:.2f} mm) -> es posible que la viga "
+              f"aun estuviera oscilando y no en reposo real. Considera subir VENTANA_FINAL_SEGUNDOS "
+              f"o revisar la grafica completa (MODO_RAPIDO=False) para este video.")
+    if abs(deflexion_estacionaria - mediana_estacionaria) > 1.0:
+        print(f"    ADVERTENCIA: media y mediana difieren {abs(deflexion_estacionaria-mediana_estacionaria):.2f} mm "
+              f"-> probable valor atipico puntual dentro de la ventana (revisa el CSV crudo de este video).")
+
+    return deflexion_estacionaria, std_estacionaria, mediana_estacionaria
+
+
+def guardar_overlay(frame, esqueleto, roi, path):
+    x0, y0, x1, y1 = roi
+    overlay = frame[y0:y1, x0:x1].copy()
+    overlay[esqueleto] = [0, 0, 255]
+    cv2.imwrite(path, overlay)
+    print(f"Overlay de validacion guardado en: {path}")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    resumen_filas = []  # (archivo, deflexion_max_mm, escala_mm_px, umbral_gris, roi, estado)
+
+    for i, video_path in enumerate(VIDEO_PATHS, start=1):
+        nombre = os.path.splitext(os.path.basename(video_path))[0]
+        print(f"\n{'='*70}\nProcesando video {i}/{len(VIDEO_PATHS)}: {nombre}\n{'='*70}")
+
+        try:
+            resultados, ultimo_frame, ultimo_esqueleto, roi, escala, umbral = procesar_video(video_path)
+
+            path_csv = os.path.join(OUTPUT_DIR, f"{nombre}_deflexion.csv")
+            path_plot = os.path.join(OUTPUT_DIR, f"{nombre}_grafica.png")
+            path_overlay = os.path.join(OUTPUT_DIR, f"{nombre}_overlay.png")
+
+            guardar_csv(resultados, path_csv)
+            deflexion_max, std_estacionaria, mediana = graficar(resultados, path_plot)
+            if ultimo_esqueleto is not None:
+                guardar_overlay(ultimo_frame, ultimo_esqueleto, roi, path_overlay)
+
+            resumen_filas.append([nombre, f"{deflexion_max:.4f}", f"{mediana:.4f}", f"{std_estacionaria:.4f}",
+                                   f"{escala:.5f}", umbral, roi, "OK"])
+
+        except Exception as e:
+            print(f"ERROR procesando {nombre}: {e}")
+            resumen_filas.append([nombre, "", "", "", "", "", "", f"ERROR: {e}"])
+            continue
+
+    path_resumen = os.path.join(OUTPUT_DIR, RESUMEN_CSV)
+    with open(path_resumen, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["video", "deflexion_media_mm", "deflexion_mediana_mm", "std_ventana_mm",
+                          "escala_mm_px", "umbral_gris", "roi_x0y0x1y1", "estado"])
+        writer.writerows(resumen_filas)
+
+    print(f"\n{'='*70}\nResumen comparativo guardado en: {path_resumen}\n{'='*70}")
+    for fila in resumen_filas:
+        print(f"  {fila[0]:20s}  media = {fila[1]:>10s} mm   mediana = {fila[2]:>10s}   std = {fila[3]:>8s}   [{fila[7]}]")
+
 \end{verbatim}
