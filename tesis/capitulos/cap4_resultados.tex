@@ -331,7 +331,68 @@ Se implementó un modelo de rigidez distribuida $I(x)$ que integra tres contribu
 
 % ── 4.4 ─────────────────────────────────────────────────────
 \section{Prototipo físico de semi-ala hueca}
-
+ 
 Se diseñ\'o, fabric\'o y ensay\'o un prototipo f\'isico de semi-ala hueca con materiales representativos, cuya geometr\'ia interna refleja los componentes considerados en el modelo (piel exterior, larguerillos longitudinales y costillas transversales). Las pruebas se realizaron aplicando dos cargas puntuales en las dos \textit{ribs} finales, variando las masas entre 50~g, 100~g y 200~g en 9 combinaciones por perfil, y repitiendo el cuadro experimental para tres perfiles alares.
-
+ 
 Las deflexiones medidas en cada combinaci\'on se emplean para cuantificar la correlaci\'on y el error del modelo num\'erico respecto al comportamiento observado de la estructura.
+ 
+\subsection{Metodología de medición: fotogrametría por video}
+ 
+Para cuantificar la deflexión de la punta del prototipo físico bajo cada combinación de carga, se desarrolló un procedimiento de fotogrametría a partir de video, en lugar de instrumentación de contacto directo. La cámara se mantuvo fija durante cada ensayo, con fondo blanco y viga de color oscuro para maximizar el contraste. Para cada video se calibró la escala (mm/píxel) marcando manualmente dos puntos de distancia real conocida (la longitud total de la viga, 220~mm) sobre el primer cuadro (sin carga), y se definió manualmente una región de interés (ROI) que cubriera la viga completa y el rango de deflexión esperado.
+ 
+La segmentación se realizó mediante un umbral de gris fijo, ajustado interactivamente por el operador hasta aislar únicamente la viga del fondo; se optó por un umbral fijo en lugar de un método adaptativo (p. ej.\ Otsu) debido a que el entorno de grabación no correspondía a un fondo perfectamente controlado (pared de azulejo, mano del operador, cables y soporte visibles en el encuadre), lo que provocaba que un umbral adaptativo conectara erróneamente estos elementos con la viga en una sola región. Sobre la máscara binaria resultante se aplicó un esqueletonizado (\textit{skeletonization}) para obtener la línea media de la viga en cada cuadro.
+ 
+La posición de la punta libre se determinó mediante selección manual inicial (para evitar que el algoritmo confundiera la canastilla/gancho de carga con el extremo estructural de la viga) y se rastreó cuadro a cuadro mediante el vecino más cercano respecto a la posición detectada en el cuadro inmediatamente anterior, en lugar de anclar la búsqueda a un único punto de referencia fijo, lo cual demostró ser inestable ante deflexiones grandes. La deflexión de estado estacionario se reportó como la \emph{mediana} (no la media) de una ventana temporal cercana al final de cada grabación, excluyendo explícitamente los últimos segundos del video para evitar un artefacto sistemático de vibración de cámara asociado al instante en que el operador detiene manualmente la grabación.
+ 
+\subsection{Confiabilidad entre sesiones de medición}
+ 
+El protocolo experimental se repitió sobre tres especímenes nominalmente idénticos (identificados como Perfil~1, Perfil~2 y Perfil~3), cada uno sometido a las 9 combinaciones de carga. Si bien la repetibilidad \emph{dentro} de cada sesión de grabación resultó adecuada (desviaciones estándar típicamente menores a 0.6~mm tras las correcciones descritas en la sección anterior), se observaron diferencias sistemáticas de hasta un orden de magnitud \emph{entre} sesiones para la misma combinación de carga. La hipótesis de trabajo adoptada es que la calibración de escala corrige únicamente el mapeo horizontal píxel--milímetro, pero no compensa variaciones en la perpendicularidad de la cámara respecto al plano de deflexión entre sesiones grabadas en días distintos, lo que introduce un escalamiento vertical (foreshortening) diferente por sesión.
+ 
+En consecuencia, el análisis de correlación con el modelo numérico se restringió al conjunto de datos de Perfil~3, por ser el que mostró mayor concordancia con el valor de referencia obtenido mediante FEA (ver Sección~\ref{sec:fea_bracketing}).
+ 
+{\color{blue} Pendiente: confirmar directamente (no solo por inferencia estadística del patrón de resultados) la hipótesis de variación del ángulo de cámara entre sesiones, idealmente mediante una referencia geométrica de perpendicularidad conocida visible en el encuadre de cada grabación.}
+ 
+\subsection{Estudio de convergencia de malla y sensibilidad a la condición de frontera (FEA)}
+\label{sec:fea_bracketing}
+ 
+Para el Caso~200200 (200~g en cada una de las dos posiciones de carga) se realizó un estudio de convergencia de malla en Ansys, empleando elementos sólidos cuadráticos, bajo dos condiciones de frontera representativas del rango físicamente plausible de rigidez del empotramiento atornillado: (a)~toda la cara del \textit{rib} en contacto con el fijador fija, y (b)~únicamente las aristas de los 5 barrenos de sujeción fijas. Los resultados, con módulo de elasticidad $E = 3.98$~GPa, se resumen en la Tabla~\ref{tab:convergencia_malla}.
+ 
+\begin{table}[H]
+\centering
+\caption{Estudio de convergencia de malla para el Caso 200200, dos condiciones de frontera.}
+\label{tab:convergencia_malla}
+\begin{tabular}{ccc}
+\hline
+Tamaño de elemento (mm) & $\delta$ -- Cara completa fija (mm) & $\delta$ -- Bordes de barrenos (mm) \\
+\hline
+5.0 & 1.9256 & 2.30 \\
+2.5 & 2.0485 & 2.5431 \\
+1.2 & 2.1154 & 2.5848 \\
+\hline
+\end{tabular}
+\end{table}
+ 
+Ambas condiciones de frontera muestran convergencia (variación menor al 2.5\% entre las dos mallas más finas), acotando la deflexión predicha por el modelo de elementos finitos entre aproximadamente 2.1 y 2.6~mm para este caso de carga, independientemente del nivel de rigidez asumido en el empotramiento dentro del rango físicamente razonable.
+ 
+{\color{blue} Pendiente: extender este mismo estudio de bracketing de condición de frontera (ambos extremos, malla convergida) a las 8 combinaciones de carga restantes; actualmente solo se cuenta con esta validación completa para el Caso 200200.}
+ 
+\subsection{Caracterización experimental del módulo de elasticidad}
+ 
+Con el fin de verificar si el módulo de elasticidad reportado por el fabricante del material (PA612-CF15, Fiberon) era representativo de las piezas impresas realmente utilizadas, se ensayaron a tensión 7 probetas de larguero sobrantes del mismo lote de impresión empleado en el ensamble de los prototipos, en una máquina universal Instron. El módulo de Young promedio resultante fue $E = 4.69$~GPa, superior al valor de referencia empleado inicialmente en el modelo de FEA (3.98~GPa) y a los valores de módulo de flexión reportados por el fabricante (4.58~GPa en seco, 3.89~GPa en húmedo). Este resultado descarta que un módulo de elasticidad real inferior al de catálogo sea la causa de la brecha remanente entre las predicciones del modelo y las mediciones experimentales.
+ 
+{\color{blue} Pendiente: el ensayo realizado fue de tensión; el modo de carga real de los largueros es flexión. Se recomienda un ensayo de flexión en 3 puntos (ASTM D790) sobre probetas del mismo lote para confirmar si el módulo a flexión difiere significativamente del módulo a tensión medido.}
+ 
+\subsection{Comparación entre el modelo de FEA y las mediciones experimentales}
+ 
+{\color{blue} Pendiente: esta comparación debe rehacerse con los valores finales y consistentes de ambos lados. La corrección de malla (Sección~\ref{sec:fea_bracketing}) revisó sustancialmente a la baja las predicciones de FEA respecto a una corrida preliminar (que había arrojado 7.12~mm con malla lineal sin converger, valor que coincidía dentro de un 5\% con una medición preliminar de Perfil~3 de 6.78~mm por una compensación fortuita de errores no relacionados: rigidez artificial por \textit{shear locking} en la malla, del lado del FEA, y un artefacto de segmentación por enganche de la canastilla de carga, del lado de la medición). Con malla convergida, el FEA predice 2.1--2.6~mm para el Caso~200200, mientras que el pipeline de medición fue revisado posteriormente para corregir el enganche de la canastilla y adoptar seguimiento cuadro-a-cuadro de la punta. Ninguno de los dos valores corregidos ha sido formalmente re-contrastado entre sí a la fecha de este escrito.}
+ 
+\subsection{Limitaciones identificadas y trabajo futuro}
+ 
+\begin{itemize}
+    \item {\color{blue} Confirmación directa de la hipótesis de variación de ángulo de cámara entre las sesiones de Perfil~1, 2 y 3.}
+    \item {\color{blue} Re-medición completa de las 9 combinaciones de carga de Perfil~3 (y, de resolverse la limitación de ángulo de cámara, de Perfiles~1 y 2) con el pipeline de medición corregido (exclusión del artefacto de canastilla, seguimiento cuadro-a-cuadro, exclusión del artefacto de vibración al detener la grabación).}
+    \item {\color{blue} Extensión del estudio de bracketing de condición de frontera y convergencia de malla (Sección~\ref{sec:fea_bracketing}) a las 8 combinaciones de carga restantes.}
+    \item {\color{blue} El Caso~5050 presenta una deflexión esperada del orden de 0.33~mm, comparable a la resolución espacial del método fotogramétrico (\textasciitilde0.35~mm/píxel a la distancia de cámara empleada). Se requiere instrumentación de contacto directo (p.\ ej.\ indicador de carátula) o un encuadre de cámara dedicado de mayor acercamiento para este caso específico.}
+    \item {\color{blue} Ensayo de flexión en 3 puntos (ASTM D790) para confirmar el módulo de elasticidad a flexión del material impreso, complementario al ensayo de tensión ya realizado.}
+    \item {\color{blue} Posible contribución de la flexibilidad de las uniones soldadas larguero--costilla a la deflexión total, no capturada por el modelo de sólido con unión perfectamente rígida entre componentes.}
+\end{itemize}
