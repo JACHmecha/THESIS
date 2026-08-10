@@ -341,9 +341,22 @@ Las deflexiones medidas en cada combinaci\'on se emplean para cuantificar la cor
 Para cuantificar la deflexión de la punta del prototipo físico bajo cada combinación de carga, se desarrolló un procedimiento de fotogrametría a partir de video, en lugar de instrumentación de contacto directo. La cámara se mantuvo fija durante cada ensayo, con fondo blanco y viga de color oscuro para maximizar el contraste. Para cada video se calibró la escala (mm/píxel) marcando manualmente dos puntos de distancia real conocida (la longitud total de la viga, 220~mm) sobre el primer cuadro (sin carga), y se definió manualmente una región de interés (ROI) que cubriera la viga completa y el rango de deflexión esperado.
  
 La segmentación se realizó mediante un umbral de gris fijo, ajustado interactivamente por el operador hasta aislar únicamente la viga del fondo; se optó por un umbral fijo en lugar de un método adaptativo (p. ej.\ Otsu) debido a que el entorno de grabación no correspondía a un fondo perfectamente controlado (pared de azulejo, mano del operador, cables y soporte visibles en el encuadre), lo que provocaba que un umbral adaptativo conectara erróneamente estos elementos con la viga en una sola región. Sobre la máscara binaria resultante se aplicó un esqueletonizado (\textit{skeletonization}) para obtener la línea media de la viga en cada cuadro.
- 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{50100_overlay.png}
+\caption{Esqueleto (\textit{skeleton}) obtenido a partir de la segmentación por umbral de grises en el procedimiento de fotogrametría.}
+\label{fig:fotogrametria_esqueleto}
+\end{figure}
+
 La posición de la punta libre se determinó mediante selección manual inicial (para evitar que el algoritmo confundiera la canastilla/gancho de carga con el extremo estructural de la viga) y se rastreó cuadro a cuadro mediante el vecino más cercano respecto a la posición detectada en el cuadro inmediatamente anterior, en lugar de anclar la búsqueda a un único punto de referencia fijo, lo cual demostró ser inestable ante deflexiones grandes. La deflexión de estado estacionario se reportó como la \emph{mediana} (no la media) de una ventana temporal cercana al final de cada grabación, excluyendo explícitamente los últimos segundos del video para evitar un artefacto sistemático de vibración de cámara asociado al instante en que el operador detiene manualmente la grabación.
- 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{50100_grafica.png}
+\caption{Resultados de medición: deformación vertical $y$ en función del tiempo para 50g de carga en el cuarto perfil alar y 100g en el quinto.}
+\label{fig:tiempo_vs_deformacion_y}
+\end{figure}
+
 \subsection{Confiabilidad entre sesiones de medición}
  
 El protocolo experimental se repitió sobre tres especímenes nominalmente idénticos (identificados como Perfil~1, Perfil~2 y Perfil~3), cada uno sometido a las 9 combinaciones de carga. Si bien la repetibilidad \emph{dentro} de cada sesión de grabación resultó adecuada (desviaciones estándar típicamente menores a 0.6~mm tras las correcciones descritas en la sección anterior), se observaron diferencias sistemáticas de hasta un orden de magnitud \emph{entre} sesiones para la misma combinación de carga. La hipótesis de trabajo adoptada es que la calibración de escala corrige únicamente el mapeo horizontal píxel--milímetro, pero no compensa variaciones en la perpendicularidad de la cámara respecto al plano de deflexión entre sesiones grabadas en días distintos, lo que introduce un escalamiento vertical (foreshortening) diferente por sesión.
@@ -379,13 +392,72 @@ Ambas condiciones de frontera muestran convergencia (variación menor al 2.5\% e
 \subsection{Caracterización experimental del módulo de elasticidad}
  
 Con el fin de verificar si el módulo de elasticidad reportado por el fabricante del material (PA612-CF15, Fiberon) era representativo de las piezas impresas realmente utilizadas, se ensayaron a tensión 7 probetas de larguero sobrantes del mismo lote de impresión empleado en el ensamble de los prototipos, en una máquina universal Instron. El módulo de Young promedio resultante fue $E = 4.69$~GPa, superior al valor de referencia empleado inicialmente en el modelo de FEA (3.98~GPa) y a los valores de módulo de flexión reportados por el fabricante (4.58~GPa en seco, 3.89~GPa en húmedo). Este resultado descarta que un módulo de elasticidad real inferior al de catálogo sea la causa de la brecha remanente entre las predicciones del modelo y las mediciones experimentales.
- 
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\linewidth}
+\centering
+\IfFileExists{Imagenes miscelaneas/PAtest.png}{\includegraphics[width=\linewidth]{Imagenes miscelaneas/PAtest}}{\fbox{\parbox[c][0.22\textheight][c]{\linewidth}{\centering \footnotesize Falta imagen\\\texttt{Imagenes miscelaneas/PAtest.(png|jpg|pdf)}}}}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\centering
+\IfFileExists{Imagenes miscelaneas/PAfail.png}{\includegraphics[width=\linewidth]{Imagenes miscelaneas/PAfail}}{\fbox{\parbox[c][0.22\textheight][c]{\linewidth}{\centering \footnotesize Falta imagen\\\texttt{Imagenes miscelaneas/PAfail.(png|jpg|pdf)}}}}
+\end{minipage}
+\caption{Ensayo de tensión: (izq.) montaje de probeta en la máquina universal; (der.) falla observada en la probeta.}
+\label{fig:ensayo_tension}
+\end{figure}
+
 {\color{blue} Pendiente: el ensayo realizado fue de tensión; el modo de carga real de los largueros es flexión. Se recomienda un ensayo de flexión en 3 puntos (ASTM D790) sobre probetas del mismo lote para confirmar si el módulo a flexión difiere significativamente del módulo a tensión medido.}
- 
+
 \subsection{Comparación entre el modelo de FEA y las mediciones experimentales}
- 
+Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resultados}) incorporando los resultados medidos por fotogrametría y las predicciones por FEA para cada combinación de carga.
+
+\begin{table}[H]
+\centering
+\caption{Matriz experimental (Taguchi $L_9$) con resultados por fotogrametría y FEA.}
+\label{tab:taguchi_L9_resultados}
+\begin{tabular}{c c c c c}
+\hline
+\textbf{Corrida} & \textbf{Carga en rib $4$ [g]} & \textbf{Carga en rib $5$ [g]} & $\boldsymbol{\delta_{y,\text{foto}}}$ \textbf{[mm]} & $\boldsymbol{\delta_{y,\text{FEA}}}$ \textbf{[mm]}\\
+\hline
+1 & 50  & 50  & 0.9221* & 0.646 \\
+2 & 50  & 100 & 1.0675 & 1.0228 \\
+3 & 50  & 200 & 1.8052 & 1.7915 \\
+4 & 100 & 50  & 1.04825 & 0.91579 \\
+5 & 100 & 100 & 1.412 & 1.2924 \\
+6 & 100 & 200 & 2.4755* & 2.0457 \\
+7 & 200 & 50  & 1.4881 & 1.455 \\
+8 & 200 & 100 & 1.8542* & 1.8316 \\
+9 & 200 & 200 & 2.8032* & 2.5848 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+
+
+\centering
+\IfFileExists{Resultados Experimentales/10050fearesult.png}{\includegraphics[width=\linewidth]{Resultados Experimentales/10050fearesult}}{\fbox{\parbox[c][0.22\textheight][c]{\linewidth}{\centering \footnotesize Falta imagen\\\texttt{Resultados Experimentales/10050fearesult.(png|jpg|pdf)}}}}
+\caption{Ejemplos de resultados de FEA para 100g de carga en el cuarto perfil alar y 50g en el quinto.}
+\hfill
+\end{figure}
+\begin{figure}[H]
+\centering
+\IfFileExists{Resultados Experimentales/50100fearesult.png}{\includegraphics[width=\linewidth]{Resultados Experimentales/50100fearesult}}{\fbox{\parbox[c][0.22\textheight][c]{\linewidth}{\centering \footnotesize Falta imagen\\\texttt{Resultados Experimentales/50100fearesult.(png|jpg|pdf)}}}}
+\caption{Ejemplos de resultados de FEA para 50g de carga en el cuarto perfil alar y 100g en el quinto.}
+\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{Resultados Experimentales/200200fearesult.png}{\includegraphics[width=\linewidth]{Resultados Experimentales/200200fearesult}}{\fbox{\parbox[c][0.22\textheight][c]{\linewidth}{\centering \footnotesize Falta imagen\\\texttt{Resultados Experimentales/200200fearesult.(png|jpg|pdf)}}}}
+
+\caption{Ejemplos de resultados de FEA para 200g de carga en el cuarto perfil alar y 200g en el quinto.}
+\label{fig:fea_ejemplos_taguchi}
+\end{figure}
+
 {\color{blue} Pendiente: esta comparación debe rehacerse con los valores finales y consistentes de ambos lados. La corrección de malla (Sección~\ref{sec:fea_bracketing}) revisó sustancialmente a la baja las predicciones de FEA respecto a una corrida preliminar (que había arrojado 7.12~mm con malla lineal sin converger, valor que coincidía dentro de un 5\% con una medición preliminar de Perfil~3 de 6.78~mm por una compensación fortuita de errores no relacionados: rigidez artificial por \textit{shear locking} en la malla, del lado del FEA, y un artefacto de segmentación por enganche de la canastilla de carga, del lado de la medición). Con malla convergida, el FEA predice 2.1--2.6~mm para el Caso~200200, mientras que el pipeline de medición fue revisado posteriormente para corregir el enganche de la canastilla y adoptar seguimiento cuadro-a-cuadro de la punta. Ninguno de los dos valores corregidos ha sido formalmente re-contrastado entre sí a la fecha de este escrito.}
- 
+
 \subsection{Limitaciones identificadas y trabajo futuro}
  
 \begin{itemize}

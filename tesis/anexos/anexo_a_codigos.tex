@@ -384,25 +384,25 @@ VIDEO_PATHS = [
     "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/20050.mp4",
     "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/200100.mp4",
     "D:/PROYECTO SEMIALA/EXPERIMENTALES/PERFIL 2(ROJO)/200200.mp4",
-    # <-- agrega aqui las rutas de tus 9 videos, una por linea, separadas por coma
+    # Se listan aqui las rutas de los 9 videos, una por linea, separadas por coma.
 ]
 
-FREE_END_SIDE = "right"              # "right" o "left": lado del extremo LIBRE de la viga en la imagen
-FRAME_SKIP = 1                        # procesa 1 de cada N cuadros -- solo aplica en MODO_RAPIDO=False
-STEADY_STATE_FRACTION = 1.0           # fraccion final de los cuadros procesados a promediar (1.0 = todos)
+FREE_END_SIDE = "right"              # "right" o "left": lado del extremo LIBRE de la viga en la imagen.
+FRAME_SKIP = 1                        # Se procesa 1 de cada N cuadros (solo aplica si MODO_RAPIDO=False).
+STEADY_STATE_FRACTION = 1.0           # Fraccion final de los cuadros procesados que se promedia (1.0 = todos).
 
-MODO_RAPIDO = True                    # True: solo procesa baseline + ventana final (mucho mas rapido)
-VENTANA_FINAL_SEGUNDOS = 2.0          # cuantos segundos ANTES de la zona excluida promediar
-EXCLUIR_ULTIMO_SEGUNDOS = 3.0         # descarta este tramo final del video (ej. pulso al detener grabacion)
+MODO_RAPIDO = True                    # True: solo se procesa baseline + ventana final (mucho mas rapido).
+VENTANA_FINAL_SEGUNDOS = 2.0          # Segundos ANTES de la zona excluida que se promedian.
+EXCLUIR_ULTIMO_SEGUNDOS = 3.0         # Tramo final del video que se descarta (p. ej., pulso al detener grabacion).
 
-MIN_BLOB_AREA = 200                   # area minima (px) para descartar ruido al binarizar
-UMBRAL_GRIS_INICIAL = 80              # punto de partida para el ajuste interactivo de umbral (0-255)
+MIN_BLOB_AREA = 200                   # Area minima (px) para descartar ruido al binarizar.
+UMBRAL_GRIS_INICIAL = 80              # Punto de partida para el ajuste interactivo de umbral (0-255).
 
-OUTPUT_DIR = "resultados_deflexion"   # carpeta donde se guardan todas las salidas
+OUTPUT_DIR = "resultados_deflexion"   # Carpeta donde se guardan todas las salidas.
 RESUMEN_CSV = "resumen_comparativo.csv"
 
-MANUAL_TIP_SELECTION = True           # True: elige manualmente el punto de extremo libre a medir
-MAX_DISPLAY_SIZE = 1000  # ancho/alto maximo de ventana en pantalla (px) para clicks y preview
+MANUAL_TIP_SELECTION = True           # True: se selecciona manualmente el punto del extremo libre a medir.
+MAX_DISPLAY_SIZE = 1000  # Ancho/alto maximo de ventana en pantalla (px) para clicks y previsualizacion.
 # ==========================================================================
 
 
