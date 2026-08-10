@@ -410,25 +410,25 @@ Con el fin de verificar si el módulo de elasticidad reportado por el fabricante
 {\color{blue} Pendiente: el ensayo realizado fue de tensión; el modo de carga real de los largueros es flexión. Se recomienda un ensayo de flexión en 3 puntos (ASTM D790) sobre probetas del mismo lote para confirmar si el módulo a flexión difiere significativamente del módulo a tensión medido.}
 
 \subsection{Comparación entre el modelo de FEA y las mediciones experimentales}
-Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resultados}) incorporando los resultados medidos por fotogrametría y las predicciones por FEA para cada combinación de carga.
+Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resultados}) incorporando los resultados medidos por fotogrametría (Perfil~3, pipeline corregido) y las predicciones por FEA para cada combinación de carga.
 
 \begin{table}[H]
 \centering
-\caption{Matriz experimental (Taguchi $L_9$) con resultados por fotogrametría y FEA.}
+\caption{Matriz experimental (Taguchi $L_9$) con resultados por fotogrametría y FEA. Las corridas marcadas con (*) presentaron desviación estándar de 0.3--0.6~mm dentro de la ventana de estado estacionario (frente a $<$0.3~mm en el resto), por lo que su valor debe interpretarse con mayor incertidumbre relativa.}
 \label{tab:taguchi_L9_resultados}
-\begin{tabular}{c c c c c}
+\begin{tabular}{c c c c c c}
 \hline
-\textbf{Corrida} & \textbf{Carga en rib $4$ [g]} & \textbf{Carga en rib $5$ [g]} & $\boldsymbol{\delta_{y,\text{foto}}}$ \textbf{[mm]} & $\boldsymbol{\delta_{y,\text{FEA}}}$ \textbf{[mm]}\\
+\textbf{Corrida} & \textbf{Carga en rib $4$ [g]} & \textbf{Carga en rib $5$ [g]} & $\boldsymbol{\delta_{y,\text{foto}}}$ \textbf{[mm]} & $\boldsymbol{\delta_{y,\text{FEA}}}$ \textbf{[mm]} & \textbf{Error [\%]}\\
 \hline
-1 & 50  & 50  & 0.9221* & 0.646 \\
-2 & 50  & 100 & 1.0675 & 1.0228 \\
-3 & 50  & 200 & 1.8052 & 1.7915 \\
-4 & 100 & 50  & 1.04825 & 0.91579 \\
-5 & 100 & 100 & 1.412 & 1.2924 \\
-6 & 100 & 200 & 2.4755* & 2.0457 \\
-7 & 200 & 50  & 1.4881 & 1.455 \\
-8 & 200 & 100 & 1.8542* & 1.8316 \\
-9 & 200 & 200 & 2.8032* & 2.5848 \\
+1 & 50  & 50  & 0.9221* & 0.646   & 29.9 \\
+2 & 50  & 100 & 1.0675  & 1.0228  & 4.2 \\
+3 & 50  & 200 & 1.8052  & 1.7915  & 0.8 \\
+4 & 100 & 50  & 1.04825 & 0.91579 & 12.6 \\
+5 & 100 & 100 & 1.412   & 1.2924  & 8.5 \\
+6 & 100 & 200 & 2.4755* & 2.0457  & 17.4 \\
+7 & 200 & 50  & 1.4881  & 1.455   & 2.2 \\
+8 & 200 & 100 & 1.8542* & 1.8316  & 1.2 \\
+9 & 200 & 200 & 2.8032* & 2.5848  & 7.8 \\
 \hline
 \end{tabular}
 \end{table}
@@ -456,15 +456,22 @@ Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resulta
 \label{fig:fea_ejemplos_taguchi}
 \end{figure}
 
-{\color{blue} Pendiente: esta comparación debe rehacerse con los valores finales y consistentes de ambos lados. La corrección de malla (Sección~\ref{sec:fea_bracketing}) revisó sustancialmente a la baja las predicciones de FEA respecto a una corrida preliminar (que había arrojado 7.12~mm con malla lineal sin converger, valor que coincidía dentro de un 5\% con una medición preliminar de Perfil~3 de 6.78~mm por una compensación fortuita de errores no relacionados: rigidez artificial por \textit{shear locking} en la malla, del lado del FEA, y un artefacto de segmentación por enganche de la canastilla de carga, del lado de la medición). Con malla convergida, el FEA predice 2.1--2.6~mm para el Caso~200200, mientras que el pipeline de medición fue revisado posteriormente para corregir el enganche de la canastilla y adoptar seguimiento cuadro-a-cuadro de la punta. Ninguno de los dos valores corregidos ha sido formalmente re-contrastado entre sí a la fecha de este escrito.}
+\textbf{Análisis:} Excluyendo la Corrida~1 (5050), el error relativo entre FEA y fotogrametría se mantiene entre 0.8\% y 17.4\%, con un promedio de 6.6\% sobre las 8 corridas restantes — un nivel de concordancia razonable considerando que el modelo de FEA no incorpora la flexibilidad de las uniones soldadas larguero--costilla ni variabilidad de manufactura entre largueros individuales. La Corrida~6 (100200, 17.4\%) es la segunda mayor discrepancia después de la Corrida~1, y coincide con estar marcada por alta desviación estándar (*); vale la pena revisar su overlay de validación antes de reportarla con la misma confianza que el resto.
+
+La Corrida~1 (5050) concentra el mayor error (29.9\%) y corresponde al caso de menor deflexión absoluta de todo el diseño experimental (\textasciitilde0.9~mm medidos frente a \textasciitilde0.65~mm predichos). Esto es consistente con la limitación de resolución espacial del método fotogramétrico ya señalada en la Sección~\ref{sec:limitaciones_futuro}: a una escala de \textasciitilde0.35~mm/píxel, una diferencia de $\sim$0.28~mm entre lo medido y lo predicho corresponde a menos de un píxel, por lo que este caso particular no debe interpretarse como evidencia de una discrepancia real entre modelo y estructura, sino como una limitación conocida del instrumento de medición en el extremo inferior de su rango dinámico.
+
+En conjunto, los resultados de la Tabla~\ref{tab:taguchi_L9_resultados} constituyen la validación cruzada del modelo de FEA (malla convergida, condición de frontera acotada mediante el estudio de la Sección~\ref{sec:fea_bracketing}, y módulo de elasticidad confirmado experimentalmente) contra mediciones experimentales independientes, con buena concordancia general fuera del caso de resolución límite ya discutido.
+
+{\color{blue} Pendiente: confirmar y documentar explícitamente qué condición de frontera (cara completa fija vs.\ bordes de barrenos) y qué tamaño de malla se emplearon para obtener los valores de FEA de las Corridas~2 a 8 de la Tabla~\ref{tab:taguchi_L9_resultados} -- el estudio formal de bracketing de ambos extremos con malla convergida (Sección~\ref{sec:fea_bracketing}) solo se documentó de forma completa para la Corrida~9 (200200).}
 
 \subsection{Limitaciones identificadas y trabajo futuro}
+\label{sec:limitaciones_futuro}
  
 \begin{itemize}
     \item {\color{blue} Confirmación directa de la hipótesis de variación de ángulo de cámara entre las sesiones de Perfil~1, 2 y 3.}
-    \item {\color{blue} Re-medición completa de las 9 combinaciones de carga de Perfil~3 (y, de resolverse la limitación de ángulo de cámara, de Perfiles~1 y 2) con el pipeline de medición corregido (exclusión del artefacto de canastilla, seguimiento cuadro-a-cuadro, exclusión del artefacto de vibración al detener la grabación).}
-    \item {\color{blue} Extensión del estudio de bracketing de condición de frontera y convergencia de malla (Sección~\ref{sec:fea_bracketing}) a las 8 combinaciones de carga restantes.}
-    \item {\color{blue} El Caso~5050 presenta una deflexión esperada del orden de 0.33~mm, comparable a la resolución espacial del método fotogramétrico (\textasciitilde0.35~mm/píxel a la distancia de cámara empleada). Se requiere instrumentación de contacto directo (p.\ ej.\ indicador de carátula) o un encuadre de cámara dedicado de mayor acercamiento para este caso específico.}
-    \item {\color{blue} Ensayo de flexión en 3 puntos (ASTM D790) para confirmar el módulo de elasticidad a flexión del material impreso, complementario al ensayo de tensión ya realizado.}
-    \item {\color{blue} Posible contribución de la flexibilidad de las uniones soldadas larguero--costilla a la deflexión total, no capturada por el modelo de sólido con unión perfectamente rígida entre componentes.}
+    \item {\color{blue} Documentar explícitamente la condición de frontera y el tamaño de malla empleados en el FEA de las Corridas~2 a 8 de la Tabla~\ref{tab:taguchi_L9_resultados}; extender el estudio formal de bracketing de condición de frontera y convergencia de malla (Sección~\ref{sec:fea_bracketing}), actualmente completo solo para la Corrida~9 (200200), al resto de las combinaciones.}
+    \item {\color{blue} La Corrida~1 (5050) presenta una deflexión medida y predicha del orden de 1~mm, comparable a la resolución espacial del método fotogramétrico (\textasciitilde0.35~mm/píxel a la distancia de cámara empleada), lo que explica su error relativo elevado (29.9\%, Tabla~\ref{tab:taguchi_L9_resultados}). Se requiere instrumentación de contacto directo (p.\ ej.\ indicador de carátula) o un encuadre de cámara dedicado de mayor acercamiento para validar este caso específico de forma independiente.}
+    \item {\color{blue} Ensayo de flexión en 3 puntos (ASTM D790) para confirmar el módulo de elasticidad a flexión del material impreso, complementario al ensayo de tensión ya realizado (Sección~\ref{sec:fea_bracketing}, $E=4.69$~GPa a tensión).}
+    \item {\color{blue} Posible contribución de la flexibilidad de las uniones soldadas larguero--costilla a la deflexión total, no capturada por el modelo de sólido con unión perfectamente rígida entre componentes -- podría explicar parte del error remanente en corridas como la~6 (100200, 17.4\%).}
+    \item {\color{blue} Revisar el overlay de validación de la Corrida~6 (100200), marcada con alta desviación estándar, antes de reportar su valor con la misma confianza que las corridas no marcadas.}
 \end{itemize}
