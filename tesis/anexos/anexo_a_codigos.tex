@@ -13,7 +13,7 @@ Este anexo contiene el código fuente completo de las funciones modulares que co
 
 El script \texttt{MAIN.m} es el punto de entrada de la herramienta. Define los parámetros geométricos y de material del ala, invoca las funciones modulares en el orden correcto y presenta los resultados mediante \texttt{Beamplot}.
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 % MAIN.m  –  Script principal de la herramienta de análisis estructural
 % Autor  : Javier A. Castañeda Hernández
 % Fecha  : 2026
@@ -76,7 +76,7 @@ results = Beamsolve(x, q, EI);
 
 %% 7. Visualización
 Beamplot(results);
-\end{verbatim}
+\end{Verbatim}
 
 % ── A.2 ──────────────────────────────────────────────────────
 \section{Función \texttt{section\_inertia.m}}
@@ -92,7 +92,7 @@ Calcula el segundo momento de área $I_x$, $I_y$ e $I_{xy}$ de un perfil aerodin
     \item \texttt{Ix}, \texttt{Iy}, \texttt{Ixy} — Segundos momentos de área respecto a los ejes centroidales [m$^4$].
 \end{itemize}
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 function [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
 % SECTION_INERTIA  Propiedades inerciales de un perfil poligonal cerrado.
 %
@@ -140,7 +140,7 @@ function [Ix, Iy, Ixy, xc, yc, A] = section_inertia(coords)
     Iy  = abs(Iy)  / 12;
     Ixy = abs(Ixy) / 24;
 end
-\end{verbatim}
+\end{Verbatim}
 
 % ── A.3 ──────────────────────────────────────────────────────
 \section{Función \texttt{section\_inertia\_composite.m}}
@@ -156,7 +156,7 @@ Extiende \texttt{section\_inertia} al caso de secciones compuestas. Acepta múlt
     \item \texttt{I\_total} — Segundo momento de área total respecto al eje neutro compuesto [m$^4$].
 \end{itemize}
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 function I_total = section_inertia_composite(elementos)
 % SECTION_INERTIA_COMPOSITE  Inercia de sección compuesta por primitivas.
 %
@@ -208,7 +208,7 @@ function Ic = inercia_centroidal(el)
         otherwise,    error('Tipo desconocido: %s', el.tipo);
     end
 end
-\end{verbatim}
+\end{Verbatim}
 
 % ── A.4 ──────────────────────────────────────────────────────
 \section{Función \texttt{Beamsolve.m}}
@@ -226,7 +226,7 @@ Implementa la solución numérica de la ecuación de Euler–Bernoulli mediante 
     \item \texttt{res} — Estructura con campos \texttt{x}, \texttt{V}, \texttt{M}, \texttt{theta}, \texttt{v}.
 \end{itemize}
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 function res = Beamsolve(x, q, EI)
 % BEAMSOLVE  Solución numérica de la viga de Euler–Bernoulli (voladizo).
 %
@@ -273,14 +273,14 @@ function res = Beamsolve(x, q, EI)
     res.EI    = EI;
     res.q     = q;
 end
-\end{verbatim}
+\end{Verbatim}
 
 % ── A.5 ──────────────────────────────────────────────────────
 \section{Función \texttt{Beamplot.m}}
 
 Genera las cuatro gráficas de resultados estructurales a partir de la estructura devuelta por \texttt{Beamsolve}: distribución de carga $q(x)$, diagrama de cortante $V(x)$, diagrama de momento flector $M(x)$, pendiente $\theta(x)$ y deflexión $v(x)$.
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 function Beamplot(res)
 % BEAMPLOT  Visualización de los resultados de Beamsolve.
 
@@ -314,7 +314,7 @@ function Beamplot(res)
     sgtitle('Resultados – Herramienta de análisis estructural de semi-ala', ...
             'FontWeight', 'bold');
 end
-\end{verbatim}
+\end{Verbatim}
 
 % ── A.6 ──────────────────────────────────────────────────────
 \section{Herramienta de medición fotogramétrica: \texttt{medir\_deflexion.py}}
@@ -333,7 +333,7 @@ A diferencia de las funciones anteriores (herramienta de análisis estructural e
     \item \texttt{resumen\_comparativo.csv} — Media, mediana y desviación estándar de la deflexión de estado estacionario para cada video procesado en el lote.
 \end{itemize}
 
-\begin{verbatim}
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 """
 Medicion de deflexion en punta de viga en voladizo a partir de video.
 Procesa VARIOS videos en un solo run (uno por ensayo) y consolida los
@@ -811,4 +811,4 @@ if __name__ == "__main__":
     for fila in resumen_filas:
         print(f"  {fila[0]:20s}  media = {fila[1]:>10s} mm   mediana = {fila[2]:>10s}   std = {fila[3]:>8s}   [{fila[7]}]")
 
-\end{verbatim}
+\end{Verbatim}

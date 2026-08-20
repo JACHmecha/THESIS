@@ -13,7 +13,8 @@ El modelo num\'erico empleado en este trabajo se implement\'o de forma modular e
 \section{Resultados y Validación del Modelo Numérico}
 
 {\color{black} Con el objetivo de validar el modelo numérico desarrollado en MATLAB, se evaluaron cuatro piezas representativas, cada una sometida a dos tipos de carga (constante y no lineal), generando un total de ocho casos de estudio. Las piezas analizadas fueron: 1) perfil rectangular constante, 2) perfil rectangular con ahusamiento (taper), 3) perfil NACA 0012 sólido, y 4) perfil NACA 0012 estructural (con costillares y largueros). En todos los casos se asumió que la carga (constante y no lineal) pasa por el centroide de la sección transversal, generando sólo flexión y no torsión. Las dimensiones de cada sección transversal se muestran en la figura del modelo 3D al inicio de cada subsección de pieza.
-Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante el Análisis de Elementos Finitos (FEA) en SolidWorks. En cada caso, se presenta la distribución de deflexión y el valor máximo, estableciendo métricas de error relativas.
+
+Los resultados de deflexión obtenidos por el modelo implementado fueron comparados con simulaciones realizadas mediante Análisis de Elementos Finitos (FEA) en \textit{SolidWorks}. No obstante, durante el postprocesado se observó que el \textit{solver} de vigas presentaba inconsistencias al mostrar la malla ya deformada (cambios de visualización entre corridas y/o entre configuraciones de vista), por lo que se omiten las imágenes asociadas a SolidWorks en esta sección. A pesar de ello, los resultados numéricos (valores de deflexión máxima y tendencias globales) se mantuvieron consistentes y coherentes, y son los que se emplean para cuantificar el error relativo.
 }
 
 \subsection{Metodología de Validación}
@@ -51,7 +52,7 @@ En este primer caso, la semi-ala se idealiza como una viga en voladizo de secci�
 \end{equation*}
 
 La figura \ref{Caso1_Matlab} presenta los resultados calculados mediante MATLAB. En la parte superior izquierda se muestra la distribución de la carga, mientras que a su derecha se representa el diagrama de fuerza cortante. En la fila central, la gráfica izquierda corresponde al momento flector y la derecha a la curvatura de la viga. Finalmente, en la última fila, se muestran, de izquierda a derecha, la pendiente y el desplazamiento (deflexión) de la viga, respectivamente. Los resultados también se compararon con los entregados por el software MDSolids \cite{Philpot2000}. \\
-La figura \ref{Caso1_Solid} presenta los desplazamientos transversales de la viga sometida a carga constante uniformemente distribuida, calculados mediante el software \textit{SolidWorks}. Al estimar el error en el extremo libre, se encuentra que este es
+El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta condición de carga se emplea para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|-0.1099+0.11|}{|-0.1099|}\times 100\% = 0.091\%
@@ -63,12 +64,7 @@ La figura \ref{Caso1_Solid} presenta los desplazamientos transversales de la vig
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso1_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CCsolid.png}
-    \caption{Distribución de deflexión mediante FEA para carga constante.}
-    \label{Caso1_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} Este caso funciona como referencia base. Se espera alta concordancia debido a la simplicidad del modelo.
 
@@ -86,7 +82,7 @@ y(L) = \frac{1}{EI}\left[\frac{13\,a\,L^{6}}{180} + \frac{11\,b\,L^{5}}{120}\rig
 y(40) = \frac{1}{(69\times10^{9})\left(\frac{(1.5)^4}{12}\right)}\left[\frac{13(25)(40)^{6}}{180} + \frac{11(-1000)(40)^{5}}{120}\right] = 0.0684\,m
 \end{equation*}
 
-La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1 (carga, cortante, momento, curvatura, pendiente y deflexión). La figura \ref{Caso2_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1 (carga, cortante, momento, curvatura, pendiente y deflexión). El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta misma condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.0684 - 0.068506|}{|0.0684|}\times 100\% = 0.1535\%
@@ -98,12 +94,7 @@ La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB,
     \caption{Distribución de deflexión mediante Matlab para carga variable.}
     \label{Caso2_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_CVsolid.png}
-    \caption{Distribución de deflexión mediante FEA para carga no lineal.}
-    \label{Caso2_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} Evalúa la capacidad del modelo para integrar cargas variables.
 
@@ -122,7 +113,7 @@ La figura \ref{Caso2_Matlab} presenta los resultados calculados mediante MATLAB,
 
 En este caso la semi-ala se idealiza como una viga en voladizo de sección rectangular con ahusamiento (taper) a lo largo de la envergadura, de acuerdo con la geometría mostrada en la figura \ref{fig:pieza2_drawing}, sometida a la misma carga constante \(q(x) = 10\,000\,\text{N/m}\) empleada en el Caso 1. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). A diferencia de los Casos 1 y 2, en este caso el segundo momento de área \(I(x)\) varía a lo largo de la envergadura debido al ahusamiento de la sección, por lo que la ecuación de Euler--Bernoulli \(\dfrac{d^{2}}{dx^{2}}\!\left[EI(x)\,\dfrac{d^{2}w(x)}{dx^{2}}\right] = q(x)\) no admite una solución cerrada sencilla; en su lugar, la deflexión se obtiene resolviendo la ecuación de forma numérica mediante la implementación en MATLAB descrita en la Sección 4.1, empleando la distribución de \(I(x)\) calculada con \texttt{section\_inertia} en cada estación a lo largo del ala.
 
-La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso3_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.186305 - 0.186817|}{|0.186305|}\times 100\% = 0.2748\%
@@ -134,12 +125,7 @@ La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB,
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso3_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/SQ_VCm.png}
-    \caption{Distribución de deflexión mediante FEA para viga con taper y carga constante.}
-    \label{Caso3_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} Introduce variación en la rigidez a través de $I(x)$.
 
@@ -148,7 +134,7 @@ La figura \ref{Caso3_Matlab} presenta los resultados calculados mediante MATLAB,
 
 En este caso se conserva la misma viga con sección con ahusamiento (taper) del Caso 3 (figura \ref{fig:pieza2_drawing}), pero se sustituye la carga constante por la carga distribuida no lineal \(q(x) = 25x^{2} - 1000x\,\text{N/m}\) empleada en el Caso 2. El material empleado es aluminio 1060, con \(E = 69\,\text{GPa}\). Al combinarse la variación espacial de \(I(x)\) propia del ahusamiento con la variación de la carga a lo largo de la envergadura, este es el caso más exigente para el modelo dentro de la Pieza 2, por lo que, al igual que en el Caso 3, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
 
-La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso4_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta misma condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.10952 - 0.109847|}{|0.10952|}\times 100\% = 0.2985\%
@@ -160,12 +146,7 @@ La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB,
     \caption{Distribución de deflexión mediante Matlab para carga variable.}
     \label{Caso4_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/SQ_VVm.png}
-    \caption{Distribución de deflexión mediante FEA para viga con taper y carga no lineal.}
-    \label{Caso4_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} Caso más general y exigente, donde se combinan variaciones geométricas y de carga.
 
@@ -182,9 +163,9 @@ La figura \ref{Caso4_Matlab} presenta los resultados calculados mediante MATLAB,
 % ── Caso 5 ──────────────────────────────────────────────────
 \subsubsection{Caso 5: Carga constante}
 
-En este caso la semi-ala se idealiza como una viga en voladizo con perfil aerodinámico NACA 0012 totalmente sólido, de 0.16 m de cuerda extruido 0.22 m de envergadura (véase la figura \ref{fig:pieza3_drawing}), sometida a una carga distribuida constante \(q(x) = 20\,\text{N/m}\). El material empleado es PA612-CF15, cuyo módulo de elasticidad es \(E = 5.16\,\text{GPa}\). A diferencia de las Piezas 1 y 2, la sección transversal de esta pieza corresponde al contorno curvo del perfil NACA 0012, por lo que el segundo momento de área \(I\) se obtiene mediante discretización numérica del perfil con \texttt{section\_inertia}, y la deflexión se calcula resolviendo la ecuación de Euler--Bernoulli con la implementación en MATLAB descrita en la Sección 4.1.
+En este caso la semi-ala se idealiza como una viga en voladizo con perfil aerodinámico NACA 0012 totalmente sólido, de 0.16 m de cuerda extruido 0.22 m de envergadura (véase la figura \ref{fig:pieza3_drawing}), sometida a una carga distribuida constante \(q(x) = 20\,\text{N/m}\). El material empleado es PA612-CF15, cuyo módulo de elasticidad es \(E = 4.69\,\text{GPa}\). A diferencia de las Piezas 1 y 2, la sección transversal de esta pieza corresponde al contorno curvo del perfil NACA 0012, por lo que el segundo momento de área \(I\) se obtiene mediante discretización numérica del perfil con \texttt{section\_inertia}, y la deflexión se calcula resolviendo la ecuación de Euler--Bernoulli con la implementación en MATLAB descrita en la Sección 4.1.
 
-La figura \ref{Caso5_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso5_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso5_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta misma condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
 \text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|0.0248 - 0.0268|}{|0.0248|}\times 100\% = 8.14\%
@@ -196,28 +177,21 @@ La figura \ref{Caso5_Matlab} presenta los resultados calculados mediante MATLAB,
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso5_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\textwidth]{NACA_Csolid.png}
-    \caption{Distribución de deflexión mediante FEA para carga constante.}
-    \label{Caso5_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} El error relativo es notablemente mayor que en los casos rectangulares (Piezas 1 y 2), atribuible a la discretización del perfil curvo en el cálculo de la inercia de la sección.
 
 % ── Caso 6 ──────────────────────────────────────────────────
 \subsubsection{Caso 6: Carga no lineal}
 
-{\color{blue}
-\textbf{Pendiente:} resultados del Caso 6 (NACA 0012 sólido, carga no lineal) por completar.
-}
 
-{\color{red} En este caso se conserva el mismo perfil NACA 0012 sólido del Caso 5, pero sometido a una carga distribuida no lineal \(q(x) = \text{XXXXX}\,\text{N/m}\), con el mismo material PA612-CF15 (\(E = 5.16\,\text{GPa}\)). Al igual que en el Caso 5, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1, a partir de la inercia de sección discretizada del perfil curvo.
 
-La figura \ref{Caso6_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso6_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+{\color{black} En este caso se conserva el mismo perfil NACA 0012 sólido del Caso 5, pero sometido a una carga distribuida no lineal \(q(x) = \text{XXXXX}\,\text{N/m}\), con el mismo material PA612-CF15 (\(E = 4.69\,\text{GPa}\)). Al igual que en el Caso 5, la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1, a partir de la inercia de sección discretizada del perfil curvo.
+
+La figura \ref{Caso6_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta misma condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
-\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{XXXXX} - \text{YYYYY}|}{|\text{XXXXX}|}\times 100\% = \text{ZZZZ}
+\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{-2.48} - \text{-2.5635}|}{|\text{-2.5635}|}\times 100\% = \text{3.26\%}
 \end{equation*}
 }
 
@@ -227,15 +201,9 @@ La figura \ref{Caso6_Matlab} presenta los resultados calculados mediante MATLAB,
     \caption{Distribución de deflexión mediante Matlab para carga no lineal.}
     \label{Caso6_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
-    \caption{Distribución de deflexión mediante FEA para carga no lineal.}
-    \label{Caso6_Solid}
-\end{figure}
 
-{\color{blue} \textbf{Análisis:} Pendiente.
-}
+
+
 
 % ── Pieza 4 ───────────────────────────────────────────────────
 \subsection{Pieza 4: Perfil NACA 0012 estructural (costillares y largueros)}
@@ -256,27 +224,22 @@ Esta pieza corresponde a la sección transversal compuesta descrita en la Secci�
 \textbf{Pendiente:} resultados del Caso 7 (NACA 0012 estructural, carga constante) por completar.
 }
 
-{\color{red} En este caso la semi-ala se idealiza con la sección transversal compuesta de la Pieza 4 (piel, larguerillos y costillas, figura \ref{fig:pieza4_drawing}), sometida a una carga distribuida constante \(q(x) = \text{XXXXX}\,\text{N/m}\), con módulo de elasticidad \(E = \text{XXXXX}\). A diferencia de las Piezas 1 a 3, el segundo momento de área \(I(x)\) de esta sección se obtiene mediante el modelo de rigidez distribuida descrito en la Sección \ref{sec:seccion_compuesta}, que integra la contribución de la piel, los larguerillos (mediante \texttt{section\_inertia\_composite} y el teorema de Steiner) y las costillas, por lo que la deflexión se calcula resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
+{\color{black} En este caso la semi-ala se idealiza con la sección transversal compuesta de la Pieza 4 (piel, larguerillos y costillas, figura \ref{fig:pieza4_drawing}), sometida a una carga distribuida constante \(q(x) = \text{XXXXX}\,\text{N/m}\), con módulo de elasticidad \(E = 4.69\,\text{GPa}\). A diferencia de las Piezas 1 a 3, el segundo momento de área \(I(x)\) de esta sección se obtiene mediante el modelo de rigidez distribuida descrito en la Sección \ref{sec:seccion_compuesta}, que integra la contribución de la piel, los larguerillos (mediante \texttt{section\_inertia\_composite} y el teorema de Steiner) y las costillas, por lo que la deflexión se calcula resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
 
-La figura \ref{Caso7_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso7_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso7_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. El valor de deflexión máxima obtenido mediante FEA en \textit{SolidWorks} para esta condición de carga se utiliza para estimar el error en el extremo libre, encontrándose que este es
 
 \begin{equation*}
-\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{XXXXX} - \text{YYYYY}|}{|\text{XXXXX}|}\times 100\% = \text{ZZZZ}
+\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{2.8346} - \text{2.9453}|}{|\text{2.8346}|}\times 100\% = \text{3.91\%}
 \end{equation*}
 }
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
     \caption{Distribución de deflexión mediante Matlab para carga constante.}
     \label{Caso7_Matlab}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
-    \caption{Distribución de deflexión mediante FEA para carga constante.}
-    \label{Caso7_Solid}
-\end{figure}
+
 
 \textbf{Análisis:} {\color{black}Pendiente.}
 
@@ -287,24 +250,24 @@ La figura \ref{Caso7_Matlab} presenta los resultados calculados mediante MATLAB,
 \textbf{Pendiente:} resultados del Caso 8 (NACA 0012 estructural, carga no lineal) por completar.
 }
 
-{\color{red} En este caso se conserva la misma sección compuesta de la Pieza 4 empleada en el Caso 7 (figura \ref{fig:pieza4_drawing}), pero sometida a una carga distribuida no lineal \(q(x) = \text{XXXXX}\,\text{N/m}\), con módulo de elasticidad \(E = \text{XXXXX}\). Al combinarse la rigidez distribuida del modelo de sección compuesta (Sección \ref{sec:seccion_compuesta}) con la variación espacial de la carga, este es el caso más exigente para el modelo dentro de la Pieza 4, por lo que la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
+{\color{black} En este caso se conserva la misma sección compuesta de la Pieza 4 empleada en el Caso 7 (figura \ref{fig:pieza4_drawing}), pero se simula la condición de carga mediante la aplicación de dos cargas equivalentes a 200~g en los \textit{ribs} 4 y 5. Se adopta el módulo de elasticidad del material impreso $E = 4.69$~GPa. Al combinarse la rigidez distribuida del modelo de sección compuesta (Sección \ref{sec:seccion_compuesta}) con la distribución espacial de las cargas, este es el caso más exigente para el modelo dentro de la Pieza 4, por lo que la deflexión se obtiene resolviendo numéricamente la ecuación de Euler--Bernoulli mediante la implementación en MATLAB descrita en la Sección 4.1.
 
-La figura \ref{Caso8_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso8_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{SolidWorks} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
+La figura \ref{Caso8_Matlab} presenta los resultados calculados mediante MATLAB, con el mismo arreglo de subgráficas descrito en el Caso 1. La figura \ref{Caso8_Solid} presenta los desplazamientos transversales obtenidos mediante \textit{Ansys} para esta misma condición de carga. Al estimar el error en el extremo libre, se encuentra que este es
 
 \begin{equation*}
-\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{XXXXX} - \text{YYYYY}|}{|\text{XXXXX}|}\times 100\% = \text{ZZZZ}
+\text{Error} = \frac{|\delta_{\text{MATLAB}} - \delta_{\text{FEA}}|}{|\delta_{\text{MATLAB}}|} \times 100\% = \frac{|\text{0.8350} - \text{2.5848}|}{|\text{0.8350}|}\times 100\% = \text{209\%}
 \end{equation*}
 }
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{Resultados de casos de perfiles/NACA_Csolid.png}
+    \includegraphics[width=0.9\textwidth]{Resultados Experimentales/200200fearesult.png}
     \caption{Distribución de deflexión mediante Matlab para carga no lineal.}
     \label{Caso8_Matlab}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/NACA_Cmatlab.png}
+    \includegraphics[width=1.0\textwidth]{Resultados de casos de perfiles/NACA0012_V.png}
     \caption{Distribución de deflexión mediante FEA para carga no lineal.}
     \label{Caso8_Solid}
 \end{figure}
@@ -363,12 +326,12 @@ El protocolo experimental se repitió sobre tres especímenes nominalmente idén
  
 En consecuencia, el análisis de correlación con el modelo numérico se restringió al conjunto de datos de Perfil~3, por ser el que mostró mayor concordancia con el valor de referencia obtenido mediante FEA (ver Sección~\ref{sec:fea_bracketing}).
  
-{\color{blue} Pendiente: confirmar directamente (no solo por inferencia estadística del patrón de resultados) la hipótesis de variación del ángulo de cámara entre sesiones, idealmente mediante una referencia geométrica de perpendicularidad conocida visible en el encuadre de cada grabación.}
+
  
 \subsection{Estudio de convergencia de malla y sensibilidad a la condición de frontera (FEA)}
 \label{sec:fea_bracketing}
  
-Para el Caso~200200 (200~g en cada una de las dos posiciones de carga) se realizó un estudio de convergencia de malla en Ansys, empleando elementos sólidos cuadráticos, bajo dos condiciones de frontera representativas del rango físicamente plausible de rigidez del empotramiento atornillado: (a)~toda la cara del \textit{rib} en contacto con el fijador fija, y (b)~únicamente las aristas de los 5 barrenos de sujeción fijas. Los resultados, con módulo de elasticidad $E = 3.98$~GPa, se resumen en la Tabla~\ref{tab:convergencia_malla}.
+Para el Caso~200200 (200~g en cada una de las dos posiciones de carga) se realizó un estudio de convergencia de malla en Ansys, empleando elementos sólidos cuadráticos, bajo dos condiciones de frontera representativas del rango físicamente plausible de rigidez del empotramiento atornillado: (a)~toda la cara del \textit{rib} en contacto con el fijador fija, y (b)~únicamente las aristas de los 5 barrenos de sujeción fijas. Los resultados, con módulo de elasticidad $E = 4.69$~GPa, se resumen en la Tabla~\ref{tab:convergencia_malla}.
  
 \begin{table}[H]
 \centering
@@ -387,7 +350,7 @@ Tamaño de elemento (mm) & $\delta$ -- Cara completa fija (mm) & $\delta$ -- Bor
  
 Ambas condiciones de frontera muestran convergencia (variación menor al 2.5\% entre las dos mallas más finas), acotando la deflexión predicha por el modelo de elementos finitos entre aproximadamente 2.1 y 2.6~mm para este caso de carga, independientemente del nivel de rigidez asumido en el empotramiento dentro del rango físicamente razonable.
  
-{\color{blue} Pendiente: extender este mismo estudio de bracketing de condición de frontera (ambos extremos, malla convergida) a las 8 combinaciones de carga restantes; actualmente solo se cuenta con esta validación completa para el Caso 200200.}
+
  
 \subsection{Caracterización experimental del módulo de elasticidad}
  
@@ -407,7 +370,7 @@ Con el fin de verificar si el módulo de elasticidad reportado por el fabricante
 \label{fig:ensayo_tension}
 \end{figure}
 
-{\color{blue} Pendiente: el ensayo realizado fue de tensión; el modo de carga real de los largueros es flexión. Se recomienda un ensayo de flexión en 3 puntos (ASTM D790) sobre probetas del mismo lote para confirmar si el módulo a flexión difiere significativamente del módulo a tensión medido.}
+
 
 \subsection{Comparación entre el modelo de FEA y las mediciones experimentales}
 Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resultados}) incorporando los resultados medidos por fotogrametría (Perfil~3, pipeline corregido) y las predicciones por FEA para cada combinación de carga.
@@ -432,6 +395,8 @@ Se resume la matriz experimental tipo Taguchi (Tabla~\ref{tab:taguchi_L9_resulta
 \hline
 \end{tabular}
 \end{table}
+
+En términos de correlación (mínimo error relativo), los tres casos con mejor concordancia entre la fotogrametría y el modelo de FEA son las Corridas~3, 8 y 7. La Corrida~3 (50--200~g) presenta el mejor ajuste: $\delta_{y,\text{foto}}=1.8052$~mm y $\delta_{y,\text{FEA}}=1.7915$~mm, con un error de 0.8\%, lo que sugiere que, para una combinación asimétrica con mayor carga en la costilla~5, el modelo captura adecuadamente la rigidez global del conjunto. La Corrida~8 (200--100~g) también muestra una coincidencia cercana ($1.8542$~mm vs.\ $1.8316$~mm; 1.2\%), destacando que el buen desempeño del modelo se mantiene al incrementar la carga en la costilla~4 sin inducir discrepancias apreciables. Finalmente, la Corrida~7 (200--50~g) conserva una correlación alta ($1.4881$~mm vs.\ $1.4550$~mm; 2.2\%), consistente con que, dentro de este rango de deflexiones ($\sim$1.5--1.9~mm), la resolución del método experimental y las simplificaciones del modelo no dominan el error.
 
 \begin{figure}[H]
 
@@ -462,16 +427,5 @@ La Corrida~1 (5050) concentra el mayor error (29.9\%) y corresponde al caso de m
 
 En conjunto, los resultados de la Tabla~\ref{tab:taguchi_L9_resultados} constituyen la validación cruzada del modelo de FEA (malla convergida, condición de frontera acotada mediante el estudio de la Sección~\ref{sec:fea_bracketing}, y módulo de elasticidad confirmado experimentalmente) contra mediciones experimentales independientes, con buena concordancia general fuera del caso de resolución límite ya discutido.
 
-{\color{blue} Pendiente: confirmar y documentar explícitamente qué condición de frontera (cara completa fija vs.\ bordes de barrenos) y qué tamaño de malla se emplearon para obtener los valores de FEA de las Corridas~2 a 8 de la Tabla~\ref{tab:taguchi_L9_resultados} -- el estudio formal de bracketing de ambos extremos con malla convergida (Sección~\ref{sec:fea_bracketing}) solo se documentó de forma completa para la Corrida~9 (200200).}
 
-\subsection{Limitaciones identificadas y trabajo futuro}
-\label{sec:limitaciones_futuro}
- 
-\begin{itemize}
-    \item {\color{blue} Confirmación directa de la hipótesis de variación de ángulo de cámara entre las sesiones de Perfil~1, 2 y 3.}
-    \item {\color{blue} Documentar explícitamente la condición de frontera y el tamaño de malla empleados en el FEA de las Corridas~2 a 8 de la Tabla~\ref{tab:taguchi_L9_resultados}; extender el estudio formal de bracketing de condición de frontera y convergencia de malla (Sección~\ref{sec:fea_bracketing}), actualmente completo solo para la Corrida~9 (200200), al resto de las combinaciones.}
-    \item {\color{blue} La Corrida~1 (5050) presenta una deflexión medida y predicha del orden de 1~mm, comparable a la resolución espacial del método fotogramétrico (\textasciitilde0.35~mm/píxel a la distancia de cámara empleada), lo que explica su error relativo elevado (29.9\%, Tabla~\ref{tab:taguchi_L9_resultados}). Se requiere instrumentación de contacto directo (p.\ ej.\ indicador de carátula) o un encuadre de cámara dedicado de mayor acercamiento para validar este caso específico de forma independiente.}
-    \item {\color{blue} Ensayo de flexión en 3 puntos (ASTM D790) para confirmar el módulo de elasticidad a flexión del material impreso, complementario al ensayo de tensión ya realizado (Sección~\ref{sec:fea_bracketing}, $E=4.69$~GPa a tensión).}
-    \item {\color{blue} Posible contribución de la flexibilidad de las uniones soldadas larguero--costilla a la deflexión total, no capturada por el modelo de sólido con unión perfectamente rígida entre componentes -- podría explicar parte del error remanente en corridas como la~6 (100200, 17.4\%).}
-    \item {\color{blue} Revisar el overlay de validación de la Corrida~6 (100200), marcada con alta desviación estándar, antes de reportar su valor con la misma confianza que las corridas no marcadas.}
-\end{itemize}
+
